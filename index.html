@@ -181,6 +181,9 @@ background:#efe0c2;border:1.5px solid var(--ink);border-radius:2px;box-shadow:0 
 .b-force.allied b{color:var(--nile)}
 .b-force i{font-style:normal;font-size:12px;color:#3a302a;letter-spacing:.5px}
 .b-log{font-size:12.5px;line-height:1.7;color:#3a302a;margin:9px 0 0;min-height:20px}
+.b-legend{display:grid;grid-template-columns:1fr 1fr;gap:1px 9px;font-size:10px;line-height:1.5;color:#5d5347;margin:5px 0 0;padding:4px 7px;border:1px solid rgba(42,35,32,.2);border-radius:3px;background:rgba(42,35,32,.04)}
+.b-legend b{color:#2A2320;font-weight:700}
+.b-legend.hidden{display:none}
 .b-orders{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:7px}
 .b-out{margin-top:2px;padding-top:10px;border-top:2px solid var(--ink)}
 .b-out.hidden{display:none}
@@ -310,7 +313,7 @@ h2,h3{text-wrap:balance}
 <div class="drift-note" id="r-drift"></div>
 <div class="legend">
 <div><b>نفوذ</b> من المعارك وتوسيع الجيش، بيرفع رتبتك آخر الحرب وبيفتح قرارات</div>
-<div id="r-malnote"><b>مال</b> خزينة الحرب، بتتصرف في أوامر المعارك، وبتنزل رتبتك لو خلصت</div>
+<div id="r-malnote"><b>الخزينة</b> بتتصرف في أوامر المعارك، وبتزيد كل دور من اقتصاد البلد، وبتنزل رتبتك لو خلصت</div>
 <div><b>نفوذ</b> القرارات الكبيرة بتتدفع منه، فمش هتقدر تاخد كل المسارات</div>
 </div>
 <div class="warn hide" id="r-warn"></div>
@@ -373,6 +376,7 @@ h2,h3{text-wrap:balance}
 <div class="b-force axis"><b id="b-axis-n"></b><i id="b-axis-s"></i></div>
 <div class="b-force allied"><b id="b-allied-n"></b><i id="b-allied-s"></i></div>
 </div>
+<div class="b-legend hidden" id="b-legend"></div>
 <p class="b-log" id="b-log"></p>
 <div class="b-orders" id="b-orders"></div>
 <div class="b-out hidden" id="b-out"><h3 id="b-out-h"></h3><p id="b-out-b"></p></div>
@@ -441,7 +445,7 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
 <script>
 (function () {
 var C = window.DATA.campaign, M = window.DATA.map_cities, P = window.DATA.progression, CO = window.DATA.coast;
-var LAB = { economy: "اقتصاد", army: "جيش", stability: "استقرار", diplomacy: "دبلوماسية", influence: "نفوذ", capital: "مال", divergence: "انحراف" };
+var LAB = { economy: "اقتصاد", army: "جيش", stability: "استقرار", diplomacy: "دبلوماسية", influence: "نفوذ", capital: "خزينة", divergence: "انحراف" };
 function lab(k) { return LAB[k] || k; }
 var NS = "http://www.w3.org/2000/svg";
 function frontOf(t) {
@@ -636,7 +640,7 @@ drEl.innerHTML = bits.length ? ("تدفّق الدور: " + bits.join("، ")) : 
 drEl.style.display = bits.length ? "block" : "none";
 }
 var mn = document.getElementById("r-malnote");
-if (mn) mn.innerHTML = "<b>مال</b> خزينة الحرب، بتتصرف في الأوامر، وبتزيد " + ar(incomeNow()) + " كل دور من الاقتصاد";
+if (mn) mn.innerHTML = "<b>الخزينة</b> بتتصرف في أوامر المعارك، وبتزيد " + ar(incomeNow()) + " كل دور من الاقتصاد";
 var warn = document.getElementById("r-warn");
 if (warn) {
 var pend = battlesFor(st.turn), totalP = 0;
@@ -1006,7 +1010,7 @@ return "<svg viewBox='0 0 12 12' fill='none' stroke='currentColor' stroke-width=
 function incomeNow() { var e = st.economy || 0; return e >= 70 ? 4 : e >= 55 ? 3 : e >= 40 ? 2 : 1; }
 function statCells(box, gateKeys, base) {
 box.innerHTML = "";
-[["economy", "اقتصاد", st.economy], ["army", "جيش", st.army], ["stability", "استقرار", st.stability], ["diplomacy", "دبلوماسية", st.diplomacy], ["influence", "نفوذ", st.influence], ["capital", "مال", st.capital]].forEach(function (p) {
+[["economy", "اقتصاد", st.economy], ["army", "جيش", st.army], ["stability", "استقرار", st.stability], ["diplomacy", "دبلوماسية", st.diplomacy], ["influence", "نفوذ", st.influence], ["capital", "خزينة", st.capital]].forEach(function (p) {
 var d = document.createElement("div");
 var cn = base ? [base] : [];
 if (gateKeys && gateKeys[p[0]]) cn.push("gate");
@@ -1181,6 +1185,17 @@ document.getElementById("b-axis-n").textContent = b.axis.name;
 document.getElementById("b-axis-s").textContent = "قوة " + ar(bt.axis.strength) + " · إمداد " + ar(bt.axis.supply);
 document.getElementById("b-allied-n").textContent = b.allied.name;
 document.getElementById("b-allied-s").textContent = "قوة " + ar(bt.allied.strength) + " · إمداد " + ar(bt.allied.supply);
+var blg = document.getElementById("b-legend");
+if (blg) {
+var BL = META.battle_legend || [];
+blg.innerHTML = "";
+BL.forEach(function (r) {
+var bd = document.createElement("div");
+bd.innerHTML = "<b>" + r[0] + "</b> " + r[1];
+blg.appendChild(bd);
+});
+if (BL.length) blg.classList.remove("hidden"); else blg.classList.add("hidden");
+}
 document.getElementById("b-log").textContent = bt.log;
 drawBattleMap();
 var ord = document.getElementById("b-orders"), out = document.getElementById("b-out"), nx = document.getElementById("b-next");
@@ -1364,7 +1379,7 @@ function rankName() { return (P.ranks || ["ملازم"])[rankIdx()] || "ملاز
 function renderReport() {
 var box6 = document.getElementById("p-stats");
 box6.innerHTML = "";
-[["اقتصاد", st.economy], ["جيش", st.army], ["استقرار", st.stability], ["دبلوماسية", st.diplomacy], ["نفوذ", st.influence], ["مال", st.capital]].forEach(function (p) {
+[["اقتصاد", st.economy], ["جيش", st.army], ["استقرار", st.stability], ["دبلوماسية", st.diplomacy], ["نفوذ", st.influence], ["خزينة", st.capital]].forEach(function (p) {
 var d = document.createElement("div");
 d.innerHTML = p[0] + "<b>" + ar(p[1]) + "</b>";
 box6.appendChild(d);
