@@ -239,6 +239,12 @@ h2,h3,.headline,.masthead,.file-title,.board-in{font-family:'Amiri',"Noto Naskh 
 .opt.locked .fx{color:#a2978b}
 .opt.locked .why{display:block;margin-top:6px;font-size:11.5px;line-height:1.5;color:var(--crown)}
 .brief-stats div.gate b{color:var(--crown)}
+.legend{margin:7px 0 0;font-size:10.5px;line-height:1.6;color:#7a6f63}
+.legend b{color:var(--crown);font-weight:700}
+#m-numbers .num .bar{display:block;height:3px;width:82%;margin:4px auto 0;background:rgba(42,35,32,.16);border-radius:2px;overflow:hidden}
+#m-numbers .num .bar .fill{display:block;height:100%;background:#6b6157;border-radius:2px}
+#m-numbers .num.low b{color:var(--crown)}
+#m-numbers .num.low .bar .fill{background:var(--crown)}
 .brief-stats .bar{display:block;height:3px;width:84%;margin:4px auto 0;background:rgba(42,35,32,.16);border-radius:2px;overflow:hidden}
 .brief-stats .bar .fill{display:block;height:100%;background:#6b6157;border-radius:2px}
 .brief-stats div.low b{color:var(--crown)}
@@ -295,6 +301,10 @@ h2,h3{text-wrap:balance}
       <p id="r-goal">الهدف: مصر تخرج من الحرب بأرض سليمة وجيش سليم ومقعد في الأمم المتحدة.</p>
       <p id="r-body"></p>
       <div class="brief-stats" id="r-stats"></div>
+      <div class="legend">
+        <div><b>نفوذ</b> من المعارك وتوسيع الجيش، بيرفع رتبتك آخر الحرب وبيفتح قرارات</div>
+        <div><b>مال</b> خزينة الحرب، بتتصرف في أوامر المعارك، وبتنزل رتبتك لو خلصت</div>
+      </div>
       <div class="brief-foot">
         <div class="lbl">أوامرك</div>
         <div id="r-options"></div>
@@ -742,12 +752,7 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
       FBS2[fi].className = "fr" + ((parseInt(FBS2[fi].getAttribute("data-f"), 10) || 0) === (st.frame || 0) ? " on" : "");
     }
     var nums = document.getElementById("m-numbers");
-    nums.innerHTML = "";
-    [["اقتصاد", st.economy], ["جيش", st.army], ["استقرار", st.stability], ["دبلوماسية", st.diplomacy], ["نفوذ", st.influence], ["مال", st.capital]].forEach(function (p) {
-      var d = document.createElement("div"); d.className = "num";
-      d.innerHTML = p[0] + "<b>" + p[1] + "</b>";
-      nums.appendChild(d);
-    });
+    statCells(nums, null, "num");
     show("mapTable");
   }
 
@@ -765,13 +770,14 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
   }
   var CORE = { economy: 1, army: 1, stability: 1, diplomacy: 1 };
   /* الأربعة الأساسية من ٠ إلى ١٠٠ فبتتعرض بمقياس؛ نفوذ ومال عدّادات فبتفضل أرقام */
-  function statCells(box, gateKeys) {
+  function statCells(box, gateKeys, base) {
     box.innerHTML = "";
     [["economy", "اقتصاد", st.economy], ["army", "جيش", st.army], ["stability", "استقرار", st.stability], ["diplomacy", "دبلوماسية", st.diplomacy], ["influence", "نفوذ", st.influence], ["capital", "مال", st.capital]].forEach(function (p) {
       var d = document.createElement("div");
-      var cn = [];
+      var cn = base ? [base] : [];
       if (gateKeys && gateKeys[p[0]]) cn.push("gate");
       if (CORE[p[0]] && (p[2] || 0) < 35) cn.push("low");
+      if (p[0] === "capital" && (p[2] || 0) < 5) cn.push("low");
       if (cn.length) d.className = cn.join(" ");
       var out = p[1] + "<b>" + p[2] + "</b>";
       if (CORE[p[0]]) out += "<span class='bar'><span class='fill' style='width:" + clamp(Math.round(p[2] || 0), 0, 100) + "%'></span></span>";
@@ -1033,7 +1039,7 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
   function scoreNow() {
     var avg = (st.economy + st.army + st.stability + st.diplomacy) / 4;
     var w = hist.b.filter(function (x) { return x.won; }).length;
-    var s = 0.8 * avg + 0.7 * st.influence + 1.5 * hist.m + 2 * w;
+    var s = 0.8 * avg + 0.7 * st.influence + 1.5 * hist.m + 2 * w + 0.3 * Math.min(st.capital, 30);
     return Math.max(0, Math.min(100, Math.round(s)));
   }
   function rankIdx() {
@@ -1220,4 +1226,4 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
 </script>
 
 </body>
-</html>
+  </html>
