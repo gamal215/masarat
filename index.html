@@ -620,8 +620,13 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
     t.options.forEach(function (o, i) {
       var btn = document.createElement("button");
       btn.className = "opt";
-      var fx = Object.keys(o.effects).map(function (k) { return lab(k) + " " + (o.effects[k] > 0 ? "+" : "") + o.effects[k]; }).join(" · ");
-      if (o.cost) { Object.keys(o.cost).forEach(function (k) { fx += " · " + lab(k) + " -" + o.cost[k]; }); }
+      var ck0 = o.cost ? Object.keys(o.cost) : [];
+      var fx = Object.keys(o.effects).filter(function (k) { return ck0.indexOf(k) < 0; })
+        .map(function (k) { return lab(k) + " " + (o.effects[k] > 0 ? "+" : "") + o.effects[k]; }).join(" · ");
+      ck0.forEach(function (k) {
+        var net = (o.effects[k] || 0) - o.cost[k];
+        fx += (fx ? " · " : "") + lab(k) + " " + (net > 0 ? "+" : "") + net;
+      });
       var gate = gateOf(o);
       if (gate) {
         btn.className = "opt locked";
@@ -1304,4 +1309,4 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
 </script>
 
 </body>
-        </html>
+  </html>
