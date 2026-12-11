@@ -22,8 +22,6 @@ body{font-family:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",system-ui,
 .scene{position:relative;min-height:100vh;padding:14px 12px 70px;overflow:hidden}
 .hidden{display:none!important}
 h2,h3,.headline,.masthead,.file-title,.board-in{font-family:'Amiri',"Noto Naskh Arabic",serif;font-weight:700}
-/* paper grain on everything paper */
-/* ink weight */
 .paper,.room-paper,.brief,.filecard,.book{
 background:
 repeating-linear-gradient(0deg,rgba(42,35,32,.035) 0 1px,transparent 1px 3px),
@@ -32,7 +30,6 @@ var(--sand);
 border:1.5px solid var(--ink);border-radius:2px;
 box-shadow:0 6px 0 rgba(30,42,69,.35);
 }
-/* ---------- ١ المكتب ---------- */
 #desk{background:var(--night)}
 .deskwood{position:absolute;inset:0;background:
 repeating-linear-gradient(96deg,#6b4a24 0 6px,#5e4020 6px 13px,#734f27 13px 22px);
@@ -55,7 +52,6 @@ display:block;cursor:pointer;border:none;border-top:6px solid var(--ochre)}
 .file-go{display:block;margin-top:8px;font-size:13px;color:var(--crown)}
 .stamp{position:absolute;top:398px;right:18px;transform:rotate(-12deg);color:var(--crown);
 border:3px solid var(--crown);border-radius:4px;padding:2px 8px;font-size:15px;font-weight:700;opacity:.85}
-/* ---------- ٢ الغرفة: ورقة إحاطة ---------- */
 #room{background:var(--night);display:flex;flex-direction:column;padding:16px 12px 20px}
 .brief{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding:14px 14px 16px;transform:rotate(-.3deg)}
 .brief-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid var(--ink);padding-bottom:8px}
@@ -74,7 +70,6 @@ border:3px solid var(--crown);border-radius:4px;padding:2px 8px;font-size:15px;f
 background:#f3e7cc;border:1.5px solid var(--ink);border-radius:2px;color:var(--ink)}
 .opt .fx{display:block;font-size:11.5px;color:var(--smoke);margin-top:4px}
 .opt:active{background:#e9d9b6}
-/* ---------- ٣ الخريطة ---------- */
 #mapTable{background:var(--khaki)}
 .tablecloth{position:absolute;inset:0;background:
 repeating-linear-gradient(45deg,rgba(42,35,32,.05) 0 3px,transparent 3px 7px),var(--khaki)}
@@ -87,7 +82,6 @@ border:2px solid var(--ink);border-radius:2px}
 .num b{display:block;font-size:16px;font-family:'Amiri',serif}
 .next{position:absolute;bottom:16px;left:12px;right:12px;padding:13px;font:inherit;font-size:15px;font-weight:700;
 background:var(--ochre);color:var(--ink);border:1.5px solid var(--ink);border-radius:2px}
-/* ---------- ٤ الدفتر ---------- */
 #notebook{background:var(--khaki);padding-top:22px}
 #notebook .tablecloth{display:block}
 .book{position:relative;z-index:2;display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden}
@@ -104,7 +98,6 @@ background:var(--ochre);color:var(--ink);border:1.5px solid var(--ink);border-ra
 .delta{color:var(--crown);font-size:12px}
 .srcs{font-size:10px;line-height:1.5;color:var(--smoke)}
 .srcs a{color:var(--smoke);display:block;text-decoration:none;border-bottom:1px dotted var(--smoke);margin-bottom:3px}
-/* ---------- ٥ الشارع ---------- */
 #street{background:var(--night);padding:14px 12px 78px;display:flex;flex-direction:column}
 .frontpage{position:relative;flex:1;display:flex;flex-direction:column;padding:12px 13px 14px;background:var(--sand);border:1.5px solid var(--ink);border-radius:2px;box-shadow:0 6px 0 rgba(30,42,69,.35);
 background-image:repeating-linear-gradient(0deg,rgba(42,35,32,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(42,35,32,.025) 0 1px,transparent 1px 4px)}
@@ -174,7 +167,6 @@ background:#efe0c2;border:1.5px solid var(--ink);border-radius:2px;box-shadow:0 
 #m-note{position:relative;z-index:2;margin:16px 0 0;padding:13px 14px;font-size:13px;line-height:1.7;color:#332a24}
 #m-note b{display:block;font-family:'Amiri',serif;font-size:16px;margin-bottom:4px;color:var(--ink)}
 
-/* ---------- ٤ المعركة ---------- */
 #battle{display:flex;flex-direction:column;max-height:844px}
 .bat{flex:1;display:flex;flex-direction:column;padding:12px 13px 14px}
 .b-top{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:1px;color:#5d544b;border-bottom:1px solid var(--ink);padding-bottom:4px}
@@ -192,7 +184,6 @@ background:#efe0c2;border:1.5px solid var(--ink);border-radius:2px;box-shadow:0 
 .b-out.hidden{display:none}
 .b-out h3{font-family:'Amiri',serif;font-size:22px;margin:9px 0 6px;color:var(--crown)}
 .b-out p{font-size:14.5px;line-height:1.9;margin:0;color:#3a302a}
-/* ---------- ٦ تقرير الحملة ---------- */
 #report .next{position:static;left:auto;right:auto;bottom:auto;width:100%;margin:12px 0 0}
 #report{background:var(--night)}
 .rp{position:relative;z-index:2;padding:13px 13px 12px}
@@ -224,7 +215,6 @@ background:#efe0c2;border:1.5px solid var(--ink);border-radius:2px;box-shadow:0 
 #m-rank b{font-family:'Amiri',serif;font-size:18px}
 #m-rank i{font-style:normal;color:#4a4038;font-size:12px}
 
-/* ===== طبقة الصقل ===== */
 @keyframes sceneIn{from{opacity:0;transform:translateY(14px) scale(.994)}to{opacity:1;transform:none}}
 .scene{animation:sceneIn .46s cubic-bezier(.2,.75,.25,1) both}
 @media (prefers-reduced-motion:reduce){.scene{animation:none}}
@@ -437,13 +427,10 @@ window.DATA=window.DATA||{};window.DATA['progression']={"ranks":["ملازم","�
 
 </script>
 <script>
-window.DATA=window.DATA||{};window.DATA['coast']={"bounds":{"lon0":18.0,"lon1":34.0,"lat0":26.0,"lat1":33.0},"source":"Natural Earth 1:10m coastline (public domain), clipped to the theatre","lines":[[[19.292,30.287],[19.24,30.274],[19.146,30.265],[19.057,30.266],[18.968,30.278],[18.926,30.293],[18.781,30.376],[18.761,30.384],[18.719,30.392],[18.653,30.422],[18.623,30.446],[18.568,30.5],[18.324,30.657],[18.236,30.747],[18.208,30.769],[18.175,30.786],[18.017,30.838],[17.927,30.855],[17.907,30.864],[17.889,30.878],[17.862,30.914],[17.849,30.924]],[[34.178,26.315],[33.955,26.643],[33.98,26.837],[33.921,26.989],[33.832,27.16],[33.763,27.29],[33.633,27.496],[33.507,27.664],[33.592,27.653],[33.556,27.746],[33.476,27.832],[33.583,27.825],[33.366,28.051],[33.249,28.143],[33.125,28.296],[33.042,28.414],[32.869,28.579],[32.673,28.922],[32.66,29.089],[32.557,29.398],[32.338,29.6],[32.473,29.882],[32.572,29.943],[32.578,29.984],[32.584,29.951],[32.605,29.824],[32.683,29.676],[32.729,29.456],[32.741,29.467],[32.855,29.305],[33.007,29.15],[33.079,29.065],[33.171,28.983],[33.181,28.819],[33.219,28.628],[33.256,28.544],[33.423,28.378],[33.644,28.172],[33.701,28.104],[33.807,27.995],[33.988,27.887],[34.2,27.782]],[[33.955,26.79],[33.983,26.734],[33.99,26.72],[34.004,26.708],[34.004,26.708],[34.003,26.732],[33.995,26.752],[33.976,26.79],[33.971,26.791],[33.971,26.791],[33.955,26.79]],[[34.007,27.509],[33.994,27.514],[33.989,27.518],[33.981,27.525],[33.972,27.53],[33.964,27.534],[33.941,27.537],[33.933,27.536],[33.926,27.534],[33.919,27.53],[33.914,27.524],[33.914,27.524],[33.917,27.513],[33.924,27.501],[33.934,27.495],[33.956,27.504],[33.956,27.504],[33.967,27.498],[33.976,27.487],[33.986,27.482],[34.007,27.476],[34.013,27.47],[34.031,27.451],[34.044,27.45],[34.051,27.449],[34.051,27.455],[34.038,27.467],[34.035,27.485],[34.028,27.502],[34.007,27.509]],[[32.979,31.082],[32.989,31.073],[32.987,31.084],[32.983,31.09],[32.977,31.091],[32.97,31.087],[32.975,31.086],[32.979,31.082]],[[34.198,31.313],[33.318,31.101],[33.201,31.06],[33.098,31.192],[33.057,31.101],[32.907,31.086],[32.895,31.137],[32.331,31.271],[32.283,31.137],[32.146,31.08],[32.048,31.095],[32.044,31.196],[31.92,31.203],[31.876,31.233],[31.79,31.321],[31.834,31.41],[31.838,31.465],[31.865,31.512],[32.049,31.371],[32.009,31.417],[31.071,31.565],[31.002,31.48],[30.874,31.435],[30.563,31.39],[30.399,31.491],[30.241,31.271],[30.207,31.221],[30.046,31.314],[29.766,31.122],[28.514,31.052],[27.89,31.155],[27.354,31.336],[26.966,31.45],[25.302,31.507],[24.772,32.017],[23.405,32.191],[23.103,32.428],[22.885,32.69],[21.877,32.903],[20.262,32.34],[20.147,31.217],[19.292,30.287]],[[33.376,31.19],[33.353,31.195],[33.301,31.216],[33.27,31.217],[33.299,31.213],[33.454,31.155],[33.476,31.142],[33.433,31.172],[33.406,31.184],[33.376,31.19]],[[33.079,31.227],[33.067,31.217],[33.015,31.197],[33.001,31.188],[32.989,31.182],[32.97,31.173],[32.946,31.163],[32.935,31.148],[32.956,31.163],[33.076,31.219],[33.103,31.227],[33.119,31.224],[33.153,31.232],[33.183,31.228],[33.213,31.224],[33.243,31.219],[33.256,31.219],[33.262,31.224],[33.105,31.24],[33.079,31.227]]]};
+window.DATA=window.DATA||{};window.DATA['coast']={"bounds":{"lon0":18.0,"lon1":34.0,"lat0":26.0,"lat1":33.0},"source":"Natural Earth 1:10m coastline (public domain), clipped to the theatre","lines":[[[19.292,30.287],[18.926,30.293],[17.849,30.924]],[[33.955,26.79],[34.004,26.708],[33.955,26.79]],[[34.007,27.509],[33.914,27.524],[34.051,27.449],[34.007,27.509]],[[32.979,31.082],[32.979,31.082]],[[34.198,31.313],[33.201,31.06],[33.098,31.192],[33.057,31.101],[32.907,31.086],[32.331,31.271],[32.283,31.137],[32.146,31.08],[31.79,31.321],[31.865,31.512],[32.049,31.371],[31.071,31.565],[30.874,31.435],[30.563,31.39],[30.399,31.491],[30.207,31.221],[30.046,31.314],[29.766,31.122],[28.514,31.052],[27.89,31.155],[26.966,31.45],[25.302,31.507],[24.772,32.017],[23.405,32.191],[22.885,32.69],[21.877,32.903],[20.262,32.34],[20.147,31.217],[19.292,30.287]],[[33.376,31.19],[33.27,31.217],[33.476,31.142],[33.376,31.19]],[[33.079,31.227],[32.935,31.148],[33.262,31.224],[33.079,31.227]]],"seas":[[[32.56,29.95],[32.62,29.78],[32.78,29.58],[33.02,29.4],[33.22,29.05],[33.42,28.65],[33.56,28.25],[33.66,27.85],[33.8,27.92],[33.74,28.22],[33.6,28.62],[33.44,29.02],[33.24,29.42],[33.04,29.62],[32.88,29.8],[32.64,29.98]],[[34.62,29.55],[34.57,29.25],[34.52,28.85],[34.47,28.45],[34.37,28.08],[34.22,27.9],[34.05,27.86],[34.18,28.12],[34.28,28.48],[34.38,28.88],[34.43,29.25],[34.48,29.52]],[[32.95,26.6],[35.9,26.6],[35.9,28.0],[35.3,27.98],[34.9,27.95],[34.62,27.95],[34.4,27.9],[34.25,27.73],[34.05,27.72],[33.85,27.78],[33.66,27.85],[33.4,27.6],[33.15,27.25],[32.98,26.9]]]};
 
 </script>
 <script>
-/* المعارك: نفس الساحل الحقيقي ونفس العدادات الستة.
-الأرقام التاريخية هنا من سجل الحملة نفسه (data/campaign.js) ومصادره.
-أرقام القوة والإمداد مؤشرات لعب من ٠ إلى ١٠٠، مش خسائر. */
 window.DATA = window.DATA || {};
 window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date":"١٣ سبتمبر ١٩٤٠","lon0":24.6,"lon1":28.6,"lat0":29.6,"lat1":32,"front":25.6,"axis":{"name":"الجيش العاشر الإيطالي","strength":100,"supply":58},"allied":{"name":"القوة الصحراوية الغربية","strength":60,"supply":62},"rounds":3,"historical":0,"axis_drain":14,"stall_at":20,"win_at":70,"collapse_at":15,"orders":[{"text":"افتح الطرق والسكة للقوة الصحراوية","supply":15,"state":{"capital":-4,"stability":-2}},{"text":"اقفل الطرق واحفظ الحياد","supply":-13,"state":{"stability":5,"diplomacy":3}},{"text":"أجلِ المدنيين من مرسى مطروح","supply":-3,"state":{"stability":6,"capital":-6}}],"win":{"head":"توقف الهجوم الإيطالي","body":"وقفت القوات الإيطالية عند سيدي براني في ١٦ سبتمبر، والبريطانيون ردّوا في ديسمبر ١٩٤٠. الجيش المصري لم يدخل القتال."},"lose":{"head":"الخط انكسر غرب مرسى مطروح","body":"انسحبت القوة الصحراوية إلى مرسى مطروح، وبقيت الطرق إلى الإسكندرية مفتوحة أمام الجيش العاشر."}},{"turn":3,"title":"كومباس: الرد البريطاني","date":"٩ ديسمبر ١٩٤٠","lon0":19.6,"lon1":26.4,"lat0":30.4,"lat1":33.1,"front":25.2,"axis":{"name":"الجيش العاشر الإيطالي","strength":100,"supply":70},"allied":{"name":"القوة الصحراوية الغربية","strength":90,"supply":65},"rounds":4,"historical":0,"axis_drain":11,"stall_at":12,"win_at":60,"collapse_at":30,"orders":[{"text":"افتح الطرق والسكة والمياه للقوة الصحراوية من مرسى مطروح","supply":14,"state":{"capital":-4,"stability":-2}},{"text":"اقفل الطرق واحفظ الحياد","supply":-12,"state":{"stability":5,"diplomacy":3}},{"text":"أمّن الماء والوقود على محور السلوم–سيدي براني","supply":8,"state":{"capital":-3,"stability":2}},{"text":"أجلِ المدنيين من درنة وبنغازي","supply":-4,"state":{"stability":6,"capital":-6}}],"win":{"head":"برقة وقعت في إيد القوة الصحراوية","body":"الرد بدأ من مرسى مطروح في ٩ ديسمبر ١٩٤٠ وأخذ سيدي براني، وبعدها سقطت طبرق في ٢٢ يناير ١٩٤١، ودخلت القوات درنة في ٣٠ يناير وبنغازي في ٦ فبراير، واستسلم باقي الجيش العاشر في ٧ فبراير. الجيش العاشر خسر أكتر من ١٣٣ ألف أسير، والقوة الصحراوية الغربية خسرت حوالي ١٩٠٠ جندي. والجيش المصري ما قاتلش: اللي عملته مصر هنا كان طرق ومياه ومواصلات."},"lose":{"head":"الرد اتوقف عند سيدي براني","body":"من غير طرق ومياه مضمونة، القوة الصحراوية الغربية ما قدرتش تكمل بعد سيدي براني، والجيش العاشر فضل على الحدود. ده مسار مختلف عن التاريخ، وفيه بريطانيا رجعت تجمع قوتها على حساب وقت كانت محتاجاه في مكان تاني."},"sources":[{"label":"Wikipedia — Operation Compass","url":"https://en.wikipedia.org/wiki/Operation_Compass"},{"label":"Wikipedia — Timeline of the North African campaign","url":"https://en.wikipedia.org/wiki/Timeline_of_the_North_African_campaign"},{"label":"BBC — Battle of Sidi Barrani fact file","url":"https://www.bbc.co.uk/history/ww2peopleswar/timeline/factfiles/nonflash/a1124759.shtml"}]},{"turn":5,"title":"طبرق","date":"٢١ يونيو ١٩٤٢","lon0":22.4,"lon1":26.4,"lat0":30.6,"lat1":32.8,"front":23.9,"axis":{"name":"قوات المحور","strength":100,"supply":72},"allied":{"name":"حامية طبرق","strength":33,"supply":30},"rounds":3,"historical":0,"axis_drain":6,"stall_at":10,"win_at":20,"collapse_at":25,"orders":[{"text":"أرسل النجدة والذخيرة من الإسكندرية","supply":16,"state":{"capital":-6,"stability":-2}},{"text":"اسحب الحامية قبل الحصار","supply":-4,"end":"win","state":{"stability":-3,"diplomacy":-2}},{"text":"اترك القرار للقيادة البريطانية","supply":0,"state":{"stability":2}}],"win":{"head":"الحامية انسحبت قبل الحصار","body":"انسحبت الحامية من طبرق قبل أن يُطبق الحصار، وضاعت المدينة، لكن نحو ٢٥ ألف جندي لم يقعوا في الأسر، ووصلت القوات إلى خط العلمين."},"lose":{"head":"طبرق سقطت في يوم واحد","body":"سقطت طبرق في ٢١ يونيو بعد قتال يوم واحد، ووقع في الأسر نحو ٢٥ ألف جندي، ووقف المحور على الحدود المصرية."}},{"turn":7,"title":"العلمين","date":"٢٣ أكتوبر ١٩٤٢","lon0":27.2,"lon1":31.2,"lat0":29.5,"lat1":31.9,"front":28.95,"axis":{"name":"قوات المحور","strength":78,"supply":40},"allied":{"name":"الجيش الثامن","strength":100,"supply":62},"rounds":3,"historical":0,"axis_drain":4,"stall_at":12,"win_at":45,"collapse_at":30,"orders":[{"text":"افتح السكة والطرق للجيش الثامن","supply":16,"state":{"capital":-4,"stability":-2}},{"text":"اقفل الطرق واحفظ الحياد","supply":-14,"state":{"stability":5,"diplomacy":3}},{"text":"أجلِ القاهرة وأخرج المدنيين","supply":-5,"state":{"stability":7,"capital":-7,"economy":-3}}],"win":{"head":"المحور ينسحب من العلمين","body":"بعد ١٢ يومًا من القتال انسحب المحور غربًا، وخرجت مصر من خطر الاحتلال المباشر. خسائر الجيش الثامن نحو ١٣٥٦٠ جنديًا، وخسائر المحور أضعاف ذلك ومعها أسرى بالآلاف. والجيش المصري لم يقاتل في المعركة."},"lose":{"head":"الجبهة ثبتت والمحور لم ينسحب","body":"ثبت الخط عند العلمين ولم ينسحب المحور. القتال استمر بعد أكتوبر، والقاهرة بقيت تحت الخطر."}}];
 
@@ -466,8 +453,6 @@ influence: 0, capital: START.capital, turn: 0
 var choice = null, causes = [], lastDelta = null;
 var META = (C && C.meta) || {};
 var SAVE_KEY = "masarat_run_" + (META.save_key || "v1"), SAVE_TAG = "MASARAT:";
-/* الهوست بيشغّل اللعبة في إطار sandbox من غير allow-same-origin، فالتخزين بيتقفل.
-بنحاول localStorage وبعده sessionStorage وبعده window.name (ده اللي بيفضل شغال) */
 function storeWrite(s) {
 try { localStorage.setItem(SAVE_KEY, s); return; } catch (e) {}
 try { sessionStorage.setItem(SAVE_KEY, s); return; } catch (e) {}
@@ -522,7 +507,6 @@ st.influence = Math.max(0, st.influence);
 function svg(tag, a, t) { var n = document.createElementNS(NS, tag); for (var k in a) n.setAttribute(k, a[k]); if (t != null) n.textContent = t; return n; }
 function show(id) { ["desk", "room", "mapTable", "battle", "notebook", "street", "report"].forEach(function (s) { document.getElementById(s).classList.toggle("hidden", s !== id); }); window.scrollTo(0, 0); }
 
-/* ---------- drawn pieces ---------- */
 function cityBlock(x, y, w, h, tone) {
 var g = svg("g", {});
 g.appendChild(svg("rect", { x: x, y: y, width: w, height: h, fill: tone, stroke: "#2A2320", "stroke-width": 2 }));
@@ -532,9 +516,6 @@ g.appendChild(svg("rect", { x: x + 8 + c * 26, y: y + 12 + r * 34, width: 12, he
 return g;
 }
 
-/* ---------- ١ المكتب ---------- */
-/* المكتب بيتقصّر على قد محتواه: الورقة، وبعدها كارت الملف، وبعدها الدفاتر —
-عشان زرار البدء يبان في أول شاشة من غير سكرول */
 function layoutDesk() {
 var desk = document.getElementById("desk");
 if (!desk || desk.classList.contains("hidden")) return;
@@ -579,8 +560,6 @@ show("desk");
 layoutDesk();
 }
 
-/* ---------- ٢ الغرفة ---------- */
-/* الخبر بصيغة الصحافة: لكل دور نسخة إخبارية مستقلة عن نسخة الرواية */
 var NEWS_D = [{"h": "مصر وبريطانيا توقّعان معاهدة الصداقة والتحالف في لندن", "s": "المعاهدة تنهي الاحتلال رسميًا وتحتفظ لبريطانيا بقوات في منطقة القناة", "b": "وقّعت مصر وبريطانيا في لندن معاهدة صداقة وتحالف، تعترف فيها بريطانيا باستقلال مصر وتُنهي الاحتلال رسميًا. وتحتفظ بريطانيا بقوات في منطقة قناة السويس لا تزيد على عشرة آلاف جندي وأربعمئة طيار في وقت السلم، وبحق إعادة قواتها إذا نشبت حرب. وتلتزم مصر بتقديم التسهيلات والمواصلات والموانئ.", "bh": "العرش", "bb": "توفي الملك فؤاد في أبريل الماضي، وجلس على العرش ابنه فاروق، وعاد الوفد إلى الحكم."}, {"h": "اتفاق مونترو يلغي الامتيازات الأجنبية", "s": "المحاكم المختلطة تُلغى تدريجيًا، ومصر تتولى القضاء لكل من على أرضها", "b": "وُقّع في مونترو بسويسرا اتفاق إلغاء الامتيازات الأجنبية في مصر. وتُلغى المحاكم المختلطة التي كانت تحكم الأجانب على أرض مصر تدريجيًا، وتصبح مصر لأول مرة مسؤولة عن القضاء لكل من يقيم على أرضها. ويدخل الاتفاق حيز التنفيذ في أكتوبر ١٩٣٧.", "bh": "ملف قديم", "bb": "المحاكم المختلطة استمرت في العمل خلال فترة انتقالية، ولم تنتهِ إلا سنة ١٩٤٩."}, {"h": "الحرب في أوروبا... ومصر تقطع علاقاتها بألمانيا دون إعلان حرب", "s": "الحكومة تصادر أملاك الألمان تحت حراسة قضائية وتتمسك بالحياد العسكري", "b": "أعلنت بريطانيا وفرنسا الحرب على ألمانيا. وقطعت الحكومة المصرية علاقاتها بألمانيا وصادرت أملاك الألمان تحت حراسة قضائية، ولم تعلن حربًا. وتلتزم مصر بمعاهدة ١٩٣٦ بتقديم التسهيلات، لكنها غير ملزمة بإرسال جيشها خارج أرضها.", "bh": "الموقف الرسمي", "bb": "القاهرة تصف موقفها بالحياد، وبريطانيا تطلب التسهيلات لا الجنود."}, {"h": "قوات إيطالية تعبر الحدود إلى الأراضي المصرية", "s": "سلوّم تسقط، وسيدي براني في ١٦ سبتمبر، والقاهرة تقترب من الجبهة", "b": "عبرت قوات إيطالية من ليبيا إلى الأراضي المصرية في ١٣ سبتمبر، وأخذت سلوّم، ووصلت سيدي براني في ١٦ سبتمبر. وتقدمت القوات في الصحراء الغربية قبل أن يتوقف هجومها. والجيش المصري لم يدخل القتال.", "bh": "من لندن", "bb": "الجيش البريطاني في مصر يستعد للرد، والهجوم الإيطالي توقف قبل الدلتا."}, {"h": "دبابات بريطانية تحاصر قصر عابدين", "s": "إنذار السفير البريطاني: حكومة النحاس أو التنازل عن العرش", "b": "قبل الفجر حاصرت دبابات ومشاة بريطانية قصر عابدين، وسلّم السفير البريطاني للملك فاروق إنذارًا: يعيّن النحاس باشا رئيسًا للوزراء أو يتنازل عن العرش. وسمع سكان القاهرة دبابات في الشوارع. ورضخ الملك في اليوم نفسه، وعيّن النحاس باشا.", "bh": "القصر", "bb": "الملك بقي على العرش، لكنه خرج من الأزمة أضعف مما دخلها."}, {"h": "طبرق تسقط في يوم واحد", "s": "نحو ٢٥ ألف أسير، والمحور يقف على الحدود المصرية", "b": "سقطت طبرق في ٢١ يونيو بعد قتال يوم واحد، ووقع في الأسر نحو ٢٥ ألف جندي. ووقف المحور على الحدود المصرية، وعاشت القاهرة أيامًا من القلق: سفارات تحرق أوراقها، وقطارات مزدحمة إلى فلسطين.", "bh": "في الأسبوع نفسه", "bb": "الجيش الثامن ينسحب إلى خط العلمين ويستعد للدفاع عليه."}, {"h": "الجبهة تثبت عند العلمين", "s": "تقدم المحور يتوقف على أرض مصرية بعد شهر من القتال", "b": "ثبّت البريطانيون خطًا عند العلمين بين البحر شمالًا ومنخفض القطارة جنوبًا. وانتهت المعركة الأولى بوقف تقدم المحور، وبقيت الجبهة على أرض مصرية.", "bh": "الخط", "bb": "الخط يمتد من البحر إلى المنخفض، ولا يمكن الالتفاف حوله من الجنوب."}, {"h": "٩٠٠ مدفع تفتح النار في العلمين", "s": "الهجوم بدأ في التاسعة وأربعين دقيقة مساءً", "b": "فتحت نحو ٩٠٠ مدفع نيرانها في اللحظة نفسها عند التاسعة وأربعين دقيقة مساءً، وبدأت المشاة بعدها تفتح ممرات في حقول الألغام. واستمر القتال من ٢٣ أكتوبر إلى ٤ نوفمبر.", "bh": "القادة", "bb": "الجيش الثامن بقيادة مونتجمري، وقوات المحور بقيادة رومل."}, {"h": "المحور ينسحب من العلمين ومصر تخرج من خطر الاحتلال", "s": "١٢ يومًا من القتال تنتهي بانسحاب المحور غربًا", "b": "بعد ١٢ يومًا من القتال انسحب المحور من العلمين غربًا، وخرجت مصر من خطر الاحتلال المباشر. وخسائر الجيش الثامن نحو ١٣٥٦٠ جنديًا، وخسائر المحور أضعاف ذلك ومعها أسرى بالآلاف. والجيش المصري لم يقاتل في المعركة.", "bh": "بعد المعركة", "bb": "القاهرة بقيت قاعدة خلفية للجيش الثامن حتى آخر الحرب."}, {"h": "مصر تعلن الحرب على ألمانيا واليابان", "s": "مجلس النواب يوافق في جلسة مغلقة، ورئيس الوزراء يُغتال في ممر البرلمان", "b": "عرض رئيس الوزراء أحمد ماهر باشا على مجلس النواب إعلان الحرب على ألمانيا واليابان، ووافق المجلس في جلسة مغلقة. وبينما كان يخرج إلى مجلس الشيوخ في ممر البرلمان أُطلق عليه الرصاص ومات. وأعلنت الحكومة التي بعده الحرب في ٢٦ فبراير.", "bh": "من الأسبوع نفسه", "bb": "في ٢٢ مارس وُقّع ميثاق جامعة الدول العربية في القاهرة."}]
 var NEWS = (window.DATA['news'] && DATA['news'].main) || NEWS_D;;
 
@@ -712,20 +691,16 @@ saveGame();
 renderMap();
 }
 
-/* ---------- ٣ طاولة الخريطة ---------- */
-var B = M.bounds, W = 1000, H = 520;
+var B = M.bounds, W = 1000, H = (CO && CO.height) || 520;
 function merc(lat) { var r = lat * Math.PI / 180; return Math.log(Math.tan(Math.PI / 4 + r / 2)); }
 var m0 = merc(B.lat1), m1 = merc(B.lat0);
 function px(lon) { return (lon - B.lon0) / (B.lon1 - B.lon0) * W; }
 function py(lat) { return (merc(lat) - m0) / (m1 - m0) * H; }
 
-/* إطار الخريطة: الشرق هو الإطار الحالي. الإطار الغربي (طبرق - بنغازي - درنة)
-محجوز لفصول الصحراء، وبيشتغل بنفس العدادات الستة من غير أي تغيير في التصميم. */
 var MAP_FRAMES = (META.frames && META.frames.length) ? META.frames : [
 { id: "east", label: "مصر", lon0: 23.0, lon1: 34.0, names: { "طبرق": 1, "السلوم": 1, "العلمين": 1, "الإسكندرية": 1, "بورسعيد": 1, "القاهرة": 1 } },
 { id: "west", label: "برقة وليبيا", lon0: 18.0, lon1: 26.0, names: { "طبرق": 1, "درنة": 1, "بنغازي": 1, "البردية": 1, "السلوم": 1 } }
 ];
-/* زراير الإطارات بتتبني من البيانات: حملة بإطار واحد بيبقى عندها زرار واحد */
 (function () {
 var box = document.getElementById("m-frames");
 if (!box) return;
@@ -774,7 +749,11 @@ var lines = CO.lines || [];
 lines.forEach(function (ln) {
 var pts = ln.slice().sort(function (a, b) { return a[0] - b[0]; });
 if (pts.length < 2) return;
-if (pts[pts.length - 1][0] - pts[0][0] < 0.4) return;
+var lonSpan = pts[pts.length - 1][0] - pts[0][0];
+if (lonSpan < 0.4) return;
+var la = 90, lb = -90;
+ln.forEach(function (q) { if (q[1] < la) la = q[1]; if (q[1] > lb) lb = q[1]; });
+if (lb - la > lonSpan) return;
 var d = "M " + px(pts[0][0]).toFixed(1) + " " + py(pts[0][1]).toFixed(1);
 pts.forEach(function (p) { d += " L " + px(p[0]).toFixed(1) + " " + py(p[1]).toFixed(1); });
 d += " L " + px(pts[pts.length - 1][0]).toFixed(1) + " 0 L " + px(pts[0][0]).toFixed(1) + " 0 Z";
@@ -817,6 +796,52 @@ if (ftxt.getBBox().x < vx + 6) { ftxt.setAttribute("x", fx + 16); ftxt.setAttrib
 }
 }
 var KEEP = F.names;
+var placedRects = [];
+function rectHits(r) {
+for (var i = 0; i < placedRects.length; i++) {
+var q = placedRects[i];
+if (r.x0 < q.x1 + 5 && r.x1 > q.x0 - 5 && r.y0 < q.y1 + 3 && r.y1 > q.y0 - 3) return true;
+}
+return false;
+}
+var measCtx = (function () { try { var cv = document.createElement("canvas"); return cv.getContext("2d"); } catch (e) { return null; } })();
+function textW(txt, fs) {
+if (measCtx) { measCtx.font = fs + "px Amiri, serif"; return measCtx.measureText(txt).width; }
+return txt.length * fs * 0.5;
+}
+function placeLabel(txt, x, y, fs, pref) {
+var w = textW(txt, fs), hh = fs * 1.55;
+var dx = (pref && pref.dx) || 0, dy = (pref && pref.dy) || 0;
+var base = y + fs * 0.35;
+var c = [];
+if (pref && pref.side === "left") {
+c.push({ x: x - 12 + dx, y: base + dy, a: "start" });
+c.push({ x: x + 12 + dx, y: base + dy, a: "end" });
+} else {
+c.push({ x: x + 12 + dx, y: base + dy, a: "end" });
+c.push({ x: x - 12 + dx, y: base + dy, a: "start" });
+}
+c.push({ x: x, y: y - 10 + dy, a: "middle" });
+c.push({ x: x, y: y + 14 + fs + dy, a: "middle" });
+c.push({ x: x - 10, y: y - 8 + dy, a: "start" });
+c.push({ x: x + 10, y: y - 8 + dy, a: "end" });
+c.push({ x: x - 10, y: y + 12 + fs + dy, a: "start" });
+c.push({ x: x + 10, y: y + 12 + fs + dy, a: "end" });
+c.push({ x: x, y: y - 22 - fs * 0.5 + dy, a: "middle" });
+c.push({ x: x, y: y + 26 + fs * 1.5 + dy, a: "middle" });
+c.push({ x: x - 28, y: base + dy, a: "start" });
+c.push({ x: x + 28, y: base + dy, a: "end" });
+var best = null, bestD = 1e9;
+for (var i = 0; i < c.length; i++) {
+var cand = c[i];
+var x0 = cand.a === "end" ? cand.x : (cand.a === "start" ? cand.x - w : cand.x - w / 2);
+var r = { x0: x0, x1: x0 + w, y0: cand.y - hh * 0.78, y1: cand.y + hh * 0.24 };
+if (!rectHits(r)) { placedRects.push(r); return cand; }
+if (i < bestD) { bestD = i; best = { cand: cand, r: r }; }
+}
+placedRects.push(best.r);
+return best.cand;
+}
 var inView = M.cities.filter(function (c) { return c.lon >= VIEW0 - 0.05 && c.lon <= VIEW1 + 0.05 && KEEP[c.name]; })
 .sort(function (a, b) { return a.lon - b.lon; });
 var ROWS = CO.label_rows || [44, 100], rowEnd = [-1e9, -1e9];
@@ -837,10 +862,10 @@ else if (x - w / 2 < vx + 8) { anchor = "start"; cx2 = Math.max(x + 8, vx + 6); 
 s.appendChild(svg("line", { x1: x, y1: y - 7, x2: cx2, y2: ly + 7, stroke: "#E8D9BE", "stroke-width": 1.5, "stroke-dasharray": "3 4", opacity: 0.5 }));
 s.appendChild(svg("text", { x: cx2, y: ly, "text-anchor": anchor, fill: "#E8D9BE", "font-size": fs, "font-family": "Amiri,serif", "paint-order": "stroke", stroke: "#1E2A45", "stroke-width": 4, "stroke-linejoin": "round" }, c.name));
 } else {
-var left = (c.side === "left");
-var lx = x + (left ? -12 : 12) + (c.dx || 0);
-var ly2 = y + fs * 0.35 + (c.dy || 0);
-s.appendChild(svg("text", { x: lx, y: ly2, "text-anchor": left ? "end" : "start", fill: "#2A2320", "font-size": Math.round(fs * 1.2), "font-family": "Amiri,serif", "paint-order": "stroke", stroke: "#E8D9BE", "stroke-width": 5.5, "stroke-linejoin": "round" }, c.name));
+var dfz = Math.round(fs * 1.2);
+var at = placeLabel(c.name, x, y, dfz, c);
+var light = (c.ink === "light");
+s.appendChild(svg("text", { x: at.x, y: at.y, "text-anchor": at.a, fill: light ? "#EFE2C6" : "#2A2320", "font-size": dfz, "font-family": "Amiri,serif", "paint-order": "stroke", stroke: light ? "#1E2A45" : "#E8D9BE", "stroke-width": light ? 6 : 5.5, "stroke-linejoin": "round" }, c.name));
 }
 });
 M.cities.forEach(function (c) {
@@ -853,8 +878,8 @@ s.appendChild(svg("circle", { cx: x, cy: y, r: big ? 5.5 : 3.5, fill: "#2A2320",
 var x = px(p2.lon), y = py(p2.lat);
 s.appendChild(svg("path", { d: "M " + x + " " + (y - 8) + " L " + (x + 7) + " " + (y + 5) + " L " + (x - 7) + " " + (y + 5) + " Z", fill: "#2A2320", stroke: "#E8D9BE", "stroke-width": 2 }));
 if (!p2.name) return;
-var pl = (p2.side === "left");
-s.appendChild(svg("text", { x: x + (pl ? -13 : 13) + (p2.dx || 0), y: y + 8 + (p2.dy || 0), "text-anchor": pl ? "end" : "start", fill: "#2A2320", "font-size": 22, "font-family": "Amiri,serif", "paint-order": "stroke", stroke: "#E8D9BE", "stroke-width": 5.5, "stroke-linejoin": "round" }, p2.name));
+var pat = placeLabel(p2.name, x, y, 22, p2);
+s.appendChild(svg("text", { x: pat.x, y: pat.y, "text-anchor": pat.a, fill: "#2A2320", "font-size": 22, "font-family": "Amiri,serif", "paint-order": "stroke", stroke: "#E8D9BE", "stroke-width": 5.5, "stroke-linejoin": "round" }, p2.name));
 });
 var lg = document.getElementById("m-legend");
 if (lg && !lg.querySelector(".lg-extra")) {
@@ -894,13 +919,11 @@ statCells(nums, null, "num");
 show("mapTable");
 }
 
-/* ---------- ٤ المعركة ---------- */
 var BAT = (window.DATA && DATA.battles) || [];
 function battleIndex(t) { for (var i = 0; i < BAT.length; i++) if (BAT[i].turn === t) return i; return -1; }
 function battlesFor(t) { var out = []; for (var i = 0; i < BAT.length; i++) if (BAT[i].turn === t) out.push(i); return out; }
 function playedBattle(i) { for (var k = 0; k < hist.b.length; k++) if (hist.b[k].i === i) return true; return false; }
 function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
-/* القرارات المقفولة: القرار محتاج حد أدنى في عداد، والقرار التاريخي مفتوح دايمًا */
 function gateOf(o) {
 if (o.historical) return null;
 var g = o.requires;
@@ -914,9 +937,7 @@ return { key: ck, min: o.cost[ck], why: "قرار زي ده بيتدفع من ر
 return null;
 }
 var CORE = { economy: 1, army: 1, stability: 1, diplomacy: 1 };
-/* مقياس كل عداد: الأربعة الأساسية من ١٠٠، ونفوذ من ٢٠، والخزينة من ٣٠ */
 var SCALE = { economy: 100, army: 100, stability: 100, diplomacy: 100, influence: 20, capital: 30 };
-/* أيقونة لكل عداد، مرسومة بنفس الخط، عشان الستة يتقروا كعيلة واحدة */
 var ICONS = {
 economy: "<path d='M1.5 9.6 L4.5 5.9 L6.4 7.7 L10.4 2.9 M7.9 2.9 H10.4 V5.4'/>",
 army: "<path d='M1.4 2.2 H10.6 V6.1 C10.6 8.5 8.7 10.3 6 10.9 C3.3 10.3 1.4 8.5 1.4 6.1 Z'/>",
@@ -928,9 +949,7 @@ capital: "<path d='M1.6 3.5 H10.4 V8.6 H1.6 Z M6 4.6 A1.3 1.3 0 1 1 6 7.2 A1.3 1
 function icIcon(k) {
 return "<svg viewBox='0 0 12 12' fill='none' stroke='currentColor' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'>" + (ICONS[k] || "") + "</svg>";
 }
-/* مال بيدخل كل دور من الاقتصاد: الحرب بقت مقاولات وتموين وضرايب على أرض مصر */
 function incomeNow() { var e = st.economy || 0; return e >= 70 ? 4 : e >= 55 ? 3 : e >= 40 ? 2 : 1; }
-/* الأربعة الأساسية من ٠ إلى ١٠٠ فبتتعرض بمقياس؛ نفوذ ومال عدّادات فبتفضل أرقام */
 function statCells(box, gateKeys, base) {
 box.innerHTML = "";
 [["economy", "اقتصاد", st.economy], ["army", "جيش", st.army], ["stability", "استقرار", st.stability], ["diplomacy", "دبلوماسية", st.diplomacy], ["influence", "نفوذ", st.influence], ["capital", "مال", st.capital]].forEach(function (p) {
@@ -983,7 +1002,6 @@ bg2.appendChild(svg("stop", { offset: "1", "stop-color": "#DAC5A0" }));
 bdefs.appendChild(bg2);
 s.appendChild(bdefs);
 
-/* الأرض، والبحر فوق الساحل، كله مقصوص على الإطار */
 s.appendChild(svg("rect", { x: x0, y: y0, width: w, height: h, fill: "url(#bland)" }));
 var clip = svg("clipPath", { id: "bclip" });
 clip.appendChild(svg("rect", { x: x0, y: y0, width: w, height: h }));
@@ -1028,7 +1046,6 @@ s.appendChild(svg("text", { x: bx + barW / 2, y: ply + 8.5 * u, "text-anchor": "
 
 var by = {}; M.cities.forEach(function (c) { by[c.name] = c; });
 
-/* الطريق الساحلي داخل الإطار */
 var road = M.coast_road_order.map(function (n) { return by[n]; })
 .filter(function (c) { return c && c.lat > 30.4 && c.lon > b.lon0 - 0.05 && c.lon < b.lon1 + 0.05; });
 if (road.length > 1) {
@@ -1038,7 +1055,6 @@ fill: "none", stroke: "#C08A3E", "stroke-width": 2.4 * u, "stroke-dasharray": (4
 }));
 }
 
-/* المدن: نقطة على الساحل واسمها في البحر */
 var placed = [];
 M.coast_road_order.forEach(function (n) {
 var c = by[n];
@@ -1053,13 +1069,11 @@ s.appendChild(svg("line", { x1: cx, y1: cy2 - 5 * u, x2: lx, y2: ly + 5 * u, str
 s.appendChild(svg("text", { x: lx, y: ly, "text-anchor": "middle", fill: "#E8D9BE", "font-size": 13 * u, "font-family": "Amiri,serif", "paint-order": "stroke", stroke: "#1E2A45", "stroke-width": 2.6 * u, "stroke-linejoin": "round" }, c.name));
 });
 
-/* خط المواجهة */
 var total = (bt.axis.strength + bt.allied.strength) || 1;
 var fx = x0 + w * (0.25 + 0.5 * (bt.axis.strength / total));
 s.appendChild(svg("line", { x1: fx, y1: y0 + h * 0.42, x2: fx, y2: y0 + h * 0.74 + 27 * u, stroke: "#A63A2E", "stroke-width": 11 * u, opacity: 0.13, "stroke-linecap": "round" }));
 s.appendChild(svg("line", { x1: fx, y1: y0 + h * 0.42, x2: fx, y2: y0 + h * 0.74 + 27 * u, stroke: "#A63A2E", "stroke-width": 3.4 * u }));
 
-/* القوتان */
 var cy = y0 + h * 0.74, bw = 54 * u, bh = 34 * u;
 function unitChip(left, fill, strength, name) {
 s.appendChild(svg("rect", { x: left, y: cy - bh / 2, width: bw, height: bh, rx: 3 * u, fill: fill, stroke: "#241E1B", "stroke-width": 1.6 * u }));
@@ -1140,7 +1154,6 @@ function battleOrder(k) {
 var bt = st.bt, b = BAT[bt.i], o = b.orders[k];
 if (orderBlocked(k)) { renderBattle(); return; }
 bt.allied.supply = clamp(bt.allied.supply + (o.supply || 0), 5, 100);
-/* الأمر بيأثر على العدادات مرة واحدة في المعركة، والإمداد بس هو اللي بيتكرر كل جولة */
 bt.used = bt.used || {};
 var pr = orderPrice(o);
 if (pr) {
@@ -1175,7 +1188,6 @@ recordBattle();
 renderBattle();
 }
 
-/* ---------- ٤ الدفتر ---------- */
 function renderNotebook() {
 var t = C.turns[st.turn];
 document.getElementById("n-real").textContent = t.what_happened;
@@ -1207,7 +1219,6 @@ ruleEl.classList.remove("hide");
 var src = document.getElementById("n-srcs");
 src.innerHTML = "";
 t.sources.forEach(function (x) { var a = document.createElement("a"); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = x.label; src.appendChild(a); });
-/* سجل قراراتك: المسار اللي مشيته لحد الدور الحالي، وعلامة ≠ على اللي خرج عن اللي حصل فعلًا */
 var logBox = document.getElementById("n-logbox"), logEl = document.getElementById("n-log");
 logEl.innerHTML = "";
 var rows = [];
@@ -1241,7 +1252,6 @@ logEl.appendChild(li);
 show("notebook");
 }
 
-/* ---------- ٥ الرتبة وتقرير الحملة ---------- */
 function scoreNow() {
 var avg = (st.economy + st.army + st.stability + st.diplomacy) / 4;
 var w = hist.b.filter(function (x) { return x.won; }).length;
@@ -1324,7 +1334,6 @@ for (var fbi = 0; fbi < FBS.length; fbi++) {
 FBS[fbi].onclick = function () { st.frame = parseInt(this.getAttribute("data-f"), 10) || 0; renderMap(); };
 }
 
-/* ---------- ٥ الشارع ---------- */
 function renderStreet() {
 var t = C.turns[st.turn];
 var n = NEWS[st.turn] || NEWS[0];
@@ -1368,7 +1377,6 @@ document.getElementById("s-bb3").textContent = n3[1];
 document.getElementById("s-next").textContent = (st.turn < C.turns.length - 1) ? "الدور اللي بعده ←" : "تقرير الحملة ←";
 show("street");
 
-/* كل القياس بعد ما الخطوط تتحمل، عشان الأرقام ما تتغيرش من مرة للتانية */
 function fit() {
 var capEl = document.getElementById("s-cap");
 var briefsEl = document.getElementById("s-briefs");
@@ -1396,7 +1404,6 @@ var tallest = capEl.getBoundingClientRect().height;
 ccols.forEach(function (c) { tallest = Math.max(tallest, c.getBoundingClientRect().height); });
 var lines = Math.round(tallest / lh) * (ccols.length || 1);
 
-/* نكبر نوع العمود، وبعدها نضيف الخبر التالت */
 var size = parseFloat(getComputedStyle(capEl).fontSize), steps = 0;
 while (airNow() > 40 && !over() && steps < 3) { size += 1.4; capEl.style.fontSize = size + "px"; steps++; }
 if (over()) { capEl.style.fontSize = ""; }
@@ -1441,4 +1448,4 @@ else if (q === "street") { renderRoom(); pick(0); document.getElementById("m-nex
 </script>
 
 </body>
-  </html>
+</html>
