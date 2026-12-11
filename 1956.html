@@ -1174,9 +1174,8 @@ unitChip(fx + 6 * u, "#4E6E4E", bt.allied.strength, b.allied.tag || "الحلف�
 
 function renderBattle() {
 var bt = st.bt, b = BAT[bt.i];
-document.getElementById("b-date").textContent = b.operation ? (b.operation + " · " + b.date) : b.date;
-var tf = battlesFor(b.turn), tpos = tf.length > 1 ? ("معركة " + ar(tf.indexOf(bt.i) + 1) + " من " + ar(tf.length) + " · ") : "";
-document.getElementById("b-round").textContent = tpos + (bt.done ? "انتهت" : "الجولة " + ar(bt.round) + " من " + ar(b.rounds)) +
+document.getElementById("b-date").textContent = b.date;
+document.getElementById("b-round").textContent = (bt.done ? "انتهت" : "الجولة " + ar(bt.round) + " من " + ar(b.rounds)) +
 " · الخزينة " + ar(Math.round(st.capital));
 document.getElementById("b-title").textContent = b.title;
 document.getElementById("b-axis-n").textContent = b.axis.name;
@@ -1548,4 +1547,4 @@ else if (q === "street") { renderRoom(); pick(0); document.getElementById("m-nex
 </script>
 
 </body>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 </html>
+     </html>
