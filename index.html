@@ -261,6 +261,8 @@ b i.dv{font-style:normal;font-size:9.5px;margin-right:4px;vertical-align:middle}
 .stat-ic{display:inline-block;width:12.5px;height:12.5px;margin-left:5px;vertical-align:-2px;color:#6b6157}
 .stat-ic svg{display:block;width:100%;height:100%}
 .low .stat-ic{color:var(--crown)}
+.rate{font-style:normal;font-size:9.5px;color:#6b6157;margin-right:3px;letter-spacing:0}
+.low .rate{color:var(--crown)}
 .next{background-image:linear-gradient(180deg,#D5A052,#B87C31);box-shadow:0 3px 0 rgba(42,35,32,.5),inset 0 1px 0 rgba(255,255,255,.35);letter-spacing:.6px;transition:transform .12s,box-shadow .12s}
 .next:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(42,35,32,.5)}
 h2,h3{text-wrap:balance}
@@ -315,7 +317,7 @@ h2,h3{text-wrap:balance}
       <div class="brief-stats" id="r-stats"></div>
       <div class="legend">
         <div><b>نفوذ</b> من المعارك وتوسيع الجيش، بيرفع رتبتك آخر الحرب وبيفتح قرارات</div>
-        <div><b>مال</b> خزينة الحرب، بتتصرف في أوامر المعارك، وبتنزل رتبتك لو خلصت</div>
+        <div id="r-malnote"><b>مال</b> خزينة الحرب، بتتصرف في أوامر المعارك، وبتنزل رتبتك لو خلصت</div>
         <div><b>نفوذ</b> القرارات الكبيرة بتتدفع منه، فمش هتقدر تاخد كل المسارات</div>
       </div>
       <div class="warn hide" id="r-warn"></div>
@@ -620,6 +622,8 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
     var gk = {};
     t.options.forEach(function (o) { if (o.requires && !o.historical) gk[o.requires.key] = true; });
     statCells(stats, gk);
+    var mn = document.getElementById("r-malnote");
+    if (mn) mn.innerHTML = "<b>مال</b> خزينة الحرب: بتتصرف في أوامر المعارك، وبتزيد " + incomeNow() + " كل دور من الاقتصاد";
     var warn = document.getElementById("r-warn");
     if (warn) {
       var pend = battlesFor(st.turn), totalP = 0;
@@ -842,15 +846,15 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
   var SCALE = { economy: 100, army: 100, stability: 100, diplomacy: 100, influence: 20, capital: 30 };
   /* أيقونة لكل عداد، مرسومة بنفس الخط، عشان الستة يتقروا كعيلة واحدة */
   var ICONS = {
-    economy: "M1.5 9.6 L4.5 5.9 L6.4 7.7 L10.4 2.9 M7.9 2.9 H10.4 V5.4",
-    army: "M6 1.4 L10 3 V5.9 C10 8.5 8.2 10.3 6 10.9 C3.8 10.3 2 8.5 2 5.9 V3 Z",
-    stability: "M2.3 10 H9.7 M3.6 10 V4.3 M6 10 V4.3 M8.4 10 V4.3 M2.3 4.3 H9.7",
-    diplomacy: "M3.2 1.5 V10.8 M3.2 2.1 H9.4 L7.9 4.5 L9.4 6.9 H3.2 Z",
-    influence: "M6 1.4 L7.5 4.4 L10.7 4.8 L8.4 7.1 L8.9 10.4 L6 8.8 L3.1 10.4 L3.6 7.1 L1.3 4.8 L4.5 4.4 Z",
-    capital: "M1.6 3.5 H10.4 V8.6 H1.6 Z M6 4.6 A1.3 1.3 0 1 1 6 7.2 A1.3 1.3 0 1 1 6 4.6"
+    economy: "<path d='M1.5 9.6 L4.5 5.9 L6.4 7.7 L10.4 2.9 M7.9 2.9 H10.4 V5.4'/>",
+    army: "<path d='M2 2.3 H10 V6.2 C10 8.5 8.3 10.3 6 10.9 C3.7 10.3 2 8.5 2 6.2 Z M6 2.3 L7.3 3.8 L6 5.2 L4.7 3.8 Z' fill='currentColor' fill-rule='evenodd' stroke='none'/>",
+    stability: "<path d='M2.3 10 H9.7 M3.6 10 V4.3 M6 10 V4.3 M8.4 10 V4.3 M2.3 4.3 H9.7'/>",
+    diplomacy: "<path d='M3.2 1.5 V10.8 M3.2 2.1 H9.4 L7.9 4.5 L9.4 6.9 H3.2 Z'/>",
+    influence: "<path d='M6 1.4 L7.5 4.4 L10.7 4.8 L8.4 7.1 L8.9 10.4 L6 8.8 L3.1 10.4 L3.6 7.1 L1.3 4.8 L4.5 4.4 Z'/>",
+    capital: "<path d='M1.6 3.5 H10.4 V8.6 H1.6 Z M6 4.6 A1.3 1.3 0 1 1 6 7.2 A1.3 1.3 0 1 1 6 4.6'/>"
   };
   function icIcon(k) {
-    return "<svg viewBox='0 0 12 12' fill='none' stroke='currentColor' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'><path d='" + (ICONS[k] || "") + "'/></svg>";
+    return "<svg viewBox='0 0 12 12' fill='none' stroke='currentColor' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'>" + (ICONS[k] || "") + "</svg>";
   }
   /* مال بيدخل كل دور من الاقتصاد: الحرب بقت مقاولات وتموين وضرايب على أرض مصر */
   function incomeNow() { var e = st.economy || 0; return e >= 70 ? 4 : e >= 55 ? 3 : e >= 40 ? 2 : 1; }
@@ -866,7 +870,8 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
       if (cn.length) d.className = cn.join(" ");
       var dv = (lastDelta && lastDelta[p[0]]) ? lastDelta[p[0]] : 0;
       var chip = dv ? "<i class='dv " + (dv > 0 ? "up" : "dn") + "'>" + (dv > 0 ? "+" : "") + dv + "</i>" : "";
-      var out = (base === "num" ? "<span class='stat-ic'>" + icIcon(p[0]) + "</span>" : "") + p[1] + "<b>" + p[2] + chip + "</b>";
+      var rate = (base === "num" && p[0] === "capital") ? "<i class='rate'>+" + incomeNow() + "/دور</i>" : "";
+      var out = (base === "num" ? "<span class='stat-ic'>" + icIcon(p[0]) + "</span>" : "") + p[1] + rate + "<b>" + p[2] + chip + "</b>";
       var sc = SCALE[p[0]] || 100;
       out += "<span class='bar'><span class='fill' style='width:" + clamp(Math.round((p[2] || 0) / sc * 100), 0, 100) + "%'></span></span>";
       d.innerHTML = out;
@@ -1120,10 +1125,10 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
     var ruleEl = document.getElementById("n-rule");
     if (ruleEl) {
       if (battlesFor(st.turn).length) {
-        ruleEl.textContent = "أوامر المعركة بتتصرف من الخزينة كل مرة تستخدمها، وتأثيرها على باقي العدادات مرة واحدة في المعركة. والخزينة بتزيد " + incomeNow() + " كل دور من الاقتصاد.";
+        ruleEl.textContent = "أوامر المعركة بتتصرف من الخزينة كل مرة تستخدمها، وتأثيرها على باقي العدادات مرة واحدة في المعركة. والخزينة بتزيد " + incomeNow() + " كل دور من الاقتصاد (أقل من 40 بيدّي 1).";
         ruleEl.classList.remove("hide");
       } else {
-        ruleEl.textContent = "الخزينة بتزيد " + incomeNow() + " كل دور من اقتصاد البلد، وبتتصرف في أوامر المعارك.";
+        ruleEl.textContent = "الخزينة بتزيد " + incomeNow() + " كل دور من اقتصاد البلد (أقل من 40 بيدّي 1)، وبتتصرف في أوامر المعارك.";
         ruleEl.classList.remove("hide");
       }
     }
@@ -1360,4 +1365,4 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
 </script>
 
 </body>
-         </html>
+  </html>
