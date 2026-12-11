@@ -57,6 +57,8 @@ display:block;cursor:pointer;border:none;border-top:6px solid var(--ochre)}
 .file-goal.hide{display:none}
 .file-goal b{color:var(--ink)}
 .file-note{display:block;margin-top:7px;font-size:10.5px;line-height:1.5;color:var(--smoke)}
+.file-scope{display:block;margin-top:8px;font-size:11px;line-height:1.5;color:#4a4038}
+.file-scope.hide{display:none}
 .file-note.hide{display:none}
 .stamp{position:absolute;top:398px;right:18px;transform:rotate(-12deg);color:var(--crown);
 border:3px solid var(--crown);border-radius:4px;padding:2px 8px;font-size:15px;font-weight:700;opacity:.85}
@@ -309,6 +311,7 @@ h2,h3{text-wrap:balance}
 <span class="file-title" id="d-file-title"></span>
 <span class="file-goal" id="d-file-goal"></span>
 <span class="file-go">افتح الملف ←</span>
+<span class="file-scope" id="d-file-scope"></span>
 <span class="file-note" id="d-file-note"></span>
 </button>
 <div class="notebook">
@@ -612,6 +615,15 @@ if (nameEl && !st.turn && META.game_name) nameEl.textContent = META.game_name;
 if (go) {
 go.textContent = st.turn ? ("كمّل من الدور " + ar(st.turn + 1) + " ←") : "ابدأ الحملة ←";
 go.classList.toggle("start", !st.turn);
+}
+var scopeEl = document.getElementById("d-file-scope");
+if (scopeEl) {
+if (st.turn) { scopeEl.classList.add("hide"); scopeEl.textContent = ""; }
+else {
+var mins = Math.max(5, Math.round((C.turns.length * 0.5 + BAT.length * 0.6) / 5) * 5);
+scopeEl.textContent = ar(C.turns.length) + " دور · " + ar(BAT.length) + " معارك · حوالي " + ar(mins) + " دقايق";
+scopeEl.classList.remove("hide");
+}
 }
 var noteEl = document.getElementById("d-file-note");
 if (noteEl) {
