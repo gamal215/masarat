@@ -258,7 +258,7 @@ b i.dv{font-style:normal;font-size:9.5px;margin-right:4px;vertical-align:middle}
 .brief-stats .bar .fill{display:block;height:100%;background:#6b6157;border-radius:2px}
 .brief-stats div.low b{color:var(--crown)}
 .brief-stats div.low .bar .fill{background:var(--crown)}
-.stat-ic{display:inline-block;width:11px;height:11px;margin-left:5px;vertical-align:-1px;color:#6b6157}
+.stat-ic{display:inline-block;width:12.5px;height:12.5px;margin-left:5px;vertical-align:-2px;color:#6b6157}
 .stat-ic svg{display:block;width:100%;height:100%}
 .low .stat-ic{color:var(--crown)}
 .next{background-image:linear-gradient(180deg,#D5A052,#B87C31);box-shadow:0 3px 0 rgba(42,35,32,.5),inset 0 1px 0 rgba(255,255,255,.35);letter-spacing:.6px;transition:transform .12s,box-shadow .12s}
@@ -842,15 +842,15 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
   var SCALE = { economy: 100, army: 100, stability: 100, diplomacy: 100, influence: 20, capital: 30 };
   /* أيقونة لكل عداد، مرسومة بنفس الخط، عشان الستة يتقروا كعيلة واحدة */
   var ICONS = {
-    economy: "M1.6 9.3 L4.6 5.7 L6.6 7.5 L10.2 3.1 M10.2 3.1 H7.9 M10.2 3.1 V5.4",
-    army: "M6 1.4 L9.8 2.9 V6 C9.8 8.4 8.1 10.1 6 10.7 C3.9 10.1 2.2 8.4 2.2 6 V2.9 Z",
-    stability: "M6 2 V9.5 M2.2 4.6 H9.8 M2.2 4.6 L1.1 7.2 H3.3 Z M9.8 4.6 L8.7 7.2 H10.9 Z M3.8 9.5 H8.2",
-    diplomacy: "M3.4 1.9 V10.6 M3.4 2.2 H9.1 L7.7 4.5 L9.1 6.8 H3.4",
-    influence: "M6 1.5 L7.4 4.3 L10.4 4.7 L8.2 6.9 L8.7 9.9 L6 8.5 L3.3 9.9 L3.8 6.9 L1.6 4.7 L4.6 4.3 Z",
-    capital: "M2.5 4.3 C2.5 3.6 4.1 3 6 3 C7.9 3 9.5 3.6 9.5 4.3 V8.2 C9.5 8.9 7.9 9.5 6 9.5 C4.1 9.5 2.5 8.9 2.5 8.2 Z M2.5 6.2 C2.5 6.9 4.1 7.5 6 7.5 C7.9 7.5 9.5 6.9 9.5 6.2"
+    economy: "M1.5 9.6 L4.5 5.9 L6.4 7.7 L10.4 2.9 M7.9 2.9 H10.4 V5.4",
+    army: "M6 1.4 L10 3 V5.9 C10 8.5 8.2 10.3 6 10.9 C3.8 10.3 2 8.5 2 5.9 V3 Z",
+    stability: "M2.3 10 H9.7 M3.6 10 V4.3 M6 10 V4.3 M8.4 10 V4.3 M2.3 4.3 H9.7",
+    diplomacy: "M3.2 1.5 V10.8 M3.2 2.1 H9.4 L7.9 4.5 L9.4 6.9 H3.2 Z",
+    influence: "M6 1.4 L7.5 4.4 L10.7 4.8 L8.4 7.1 L8.9 10.4 L6 8.8 L3.1 10.4 L3.6 7.1 L1.3 4.8 L4.5 4.4 Z",
+    capital: "M1.6 3.5 H10.4 V8.6 H1.6 Z M6 4.6 A1.3 1.3 0 1 1 6 7.2 A1.3 1.3 0 1 1 6 4.6"
   };
   function icIcon(k) {
-    return "<svg viewBox='0 0 12 12' fill='none' stroke='currentColor' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round'><path d='" + (ICONS[k] || "") + "'/></svg>";
+    return "<svg viewBox='0 0 12 12' fill='none' stroke='currentColor' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'><path d='" + (ICONS[k] || "") + "'/></svg>";
   }
   /* مال بيدخل كل دور من الاقتصاد: الحرب بقت مقاولات وتموين وضرايب على أرض مصر */
   function incomeNow() { var e = st.economy || 0; return e >= 70 ? 4 : e >= 55 ? 3 : e >= 40 ? 2 : 1; }
@@ -1360,4 +1360,4 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
 </script>
 
 </body>
-  </html>
+         </html>
