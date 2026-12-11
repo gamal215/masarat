@@ -1027,12 +1027,28 @@ function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١�
 function sgn(v) { return v > 0 ? "+" : (v < 0 ? "−" : ""); }
 function sv(v) { return sgn(v) + ar(Math.abs(v)); }
 
+function battleStats(b) {
+var rows = (b.strength_table || []).filter(function (r) {
+return (r.turn == null || r.turn <= st.turn) && (r.army_min == null || st.army >= r.army_min);
+});
+if (!rows.length) return { axis: b.axis, allied: b.allied };
+rows.sort(function (x, y) {
+return ((y.turn == null ? 0 : y.turn) - (x.turn == null ? 0 : x.turn)) ||
+((y.army_min == null ? 0 : y.army_min) - (x.army_min == null ? 0 : x.army_min));
+});
+var r = rows[0];
+return {
+axis: { name: b.axis.name, tag: b.axis.tag, strength: r.axis.strength, supply: r.axis.supply },
+allied: { name: b.allied.name, tag: b.allied.tag, strength: r.allied.strength, supply: r.allied.supply }
+};
+}
+
 function startBattle(i) {
-var b = BAT[i];
+var b = BAT[i], bs = battleStats(b);
 st.bt = {
 i: i, round: 1, log: "", done: false, won: false,
-axis: { strength: b.axis.strength, supply: b.axis.supply },
-allied: { strength: b.allied.strength, supply: b.allied.supply }
+axis: { strength: bs.axis.strength, supply: bs.axis.supply },
+allied: { strength: bs.allied.strength, supply: bs.allied.supply }
 };
 renderBattle();
 }
@@ -1518,4 +1534,4 @@ else if (q === "street") { renderRoom(); pick(0); document.getElementById("m-nex
 </script>
 
 </body>
-  </html>
+                                                         </html>
