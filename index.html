@@ -388,7 +388,7 @@ h2,h3{text-wrap:balance}
 <div class="rp-rank"><span id="p-ranklab">رتبتك في آخر الحرب</span><b id="p-rank">ملازم</b><i id="p-score">٠ / ١٠٠</i></div>
 <p class="rp-money" id="p-money"></p>
 <div class="rp-stats" id="p-stats"></div>
-<div class="rp-hist" id="p-hist"><div><b id="p-h1">0</b><span>زي التاريخ</span></div><div><b id="p-h2">0</b><span>خالفت</span></div><div><b id="p-h3">0</b><span>قرار حر</span></div></div>
+<div class="rp-hist" id="p-hist"><div><b id="p-h1">٠</b><span>زي التاريخ</span></div><div><b id="p-h2">٠</b><span>خالفت</span></div><div><b id="p-h3">٠</b><span>قرار حر</span></div></div>
 <div class="lbl">المعارك اللي دخلتها</div>
 <div class="rp-battles" id="p-battles"></div>
 <div class="lbl">آخر المشهد</div>
@@ -619,7 +619,7 @@ var goalEl = document.getElementById("r-goal");
 if (goalEl && META.goal) goalEl.textContent = META.goal;
 document.getElementById("r-date").textContent = t.date;
 document.getElementById("r-place").textContent = "الجبهة: " + nearestCity();
-document.getElementById("r-turnno").textContent = "الدور " + (st.turn + 1) + " من " + C.turns.length;
+document.getElementById("r-turnno").textContent = "الدور " + ar(st.turn + 1) + " من " + ar(C.turns.length);
 document.getElementById("r-title").textContent = t.title;
 document.getElementById("r-body").textContent = t.body;
 var stats = document.getElementById("r-stats");
@@ -635,7 +635,7 @@ drEl.innerHTML = bits.length ? ("تدفّق الدور: " + bits.join("، ")) : 
 drEl.style.display = bits.length ? "block" : "none";
 }
 var mn = document.getElementById("r-malnote");
-if (mn) mn.innerHTML = "<b>مال</b> خزينة الحرب، بتتصرف في الأوامر، وبتزيد " + incomeNow() + " كل دور من الاقتصاد";
+if (mn) mn.innerHTML = "<b>مال</b> خزينة الحرب، بتتصرف في الأوامر، وبتزيد " + ar(incomeNow()) + " كل دور من الاقتصاد";
 var warn = document.getElementById("r-warn");
 if (warn) {
 var pend = battlesFor(st.turn), totalP = 0;
@@ -645,11 +645,11 @@ pend.forEach(function (bi) {
 var cap = Math.round(st.capital);
 if (pend.length && totalP) {
 if (cap < totalP) {
-warn.textContent = "بعد قرارك فيه معركة: أوامرها بتكلف " + totalP + " من الخزينة وعندك " + cap +
-" — مش هتكفي، وبعض الأوامر هتتقفل.";
+warn.textContent = "أوامر المعركة اللي جاية بتكلّف " + ar(totalP) + " من الخزينة، ومعاك " + ar(cap) +
+" بس. لو الخزينة ما كفتش، بعض الأوامر هتتقفل.";
 warn.className = "warn";
 } else {
-warn.textContent = "بعد قرارك فيه معركة: أوامرها بتكلف " + totalP + " من الخزينة، وهيفضل معاك " + (cap - totalP) + ".";
+warn.textContent = "أوامر المعركة اللي جاية بتكلّف " + ar(totalP) + " من الخزينة، وهيفضل معاك " + ar(cap - totalP) + ".";
 warn.className = "warn calm";
 }
 warn.classList.remove("hide");
@@ -662,17 +662,17 @@ var btn = document.createElement("button");
 btn.className = "opt";
 var ck0 = o.cost ? Object.keys(o.cost) : [];
 var fx = Object.keys(o.effects).filter(function (k) { return ck0.indexOf(k) < 0; })
-.map(function (k) { return lab(k) + " " + (o.effects[k] > 0 ? "+" : "") + o.effects[k]; }).join(" · ");
+.map(function (k) { return lab(k) + " " + sv(o.effects[k]); }).join(" · ");
 ck0.forEach(function (k) {
 var net = (o.effects[k] || 0) - o.cost[k];
-fx += (fx ? " · " : "") + lab(k) + " " + (net > 0 ? "+" : "") + net;
+fx += (fx ? " · " : "") + lab(k) + " " + sv(net);
 });
 var gate = gateOf(o);
 if (gate) {
 btn.className = "opt locked";
 btn.disabled = true;
 btn.innerHTML = "<span>" + o.text + "</span><span class='fx'>" + fx + "</span><span class='why'>" +
-"مقفول · محتاج " + lab(gate.key) + " " + gate.min + " وعندك " + Math.round(st[gate.key] || 0) + " — " + gate.why + "</span>";
+"مقفول · محتاج " + lab(gate.key) + " " + ar(gate.min) + " وعندك " + ar(Math.round(st[gate.key] || 0)) + ". " + gate.why + "</span>";
 } else {
 btn.innerHTML = "<span>" + o.text + "</span><span class='fx'>" + fx + "</span>";
 btn.onclick = function () { pick(i); };
@@ -1013,9 +1013,9 @@ if (CORE[p[0]] && (p[2] || 0) < 35) cn.push("low");
 if (p[0] === "capital" && (p[2] || 0) < 5) cn.push("low");
 if (cn.length) d.className = cn.join(" ");
 var dv = (lastDelta && lastDelta[p[0]]) ? lastDelta[p[0]] : 0;
-var chip = dv ? "<i class='dv " + (dv > 0 ? "up" : "dn") + "'>" + (dv > 0 ? "+" : "") + dv + "</i>" : "";
-var rate = (base === "num" && p[0] === "capital") ? "<i class='rate'>+" + incomeNow() + "/دور</i>" : "";
-var out = (base === "num" ? "<span class='stat-ic'>" + icIcon(p[0]) + "</span>" : "") + p[1] + rate + "<b>" + p[2] + chip + "</b>";
+var chip = dv ? "<i class='dv " + (dv > 0 ? "up" : "dn") + "'>" + sv(dv) + "</i>" : "";
+var rate = (base === "num" && p[0] === "capital") ? "<i class='rate'>+" + ar(incomeNow()) + "/دور</i>" : "";
+var out = (base === "num" ? "<span class='stat-ic'>" + icIcon(p[0]) + "</span>" : "") + p[1] + rate + "<b>" + ar(p[2]) + chip + "</b>";
 var sc = SCALE[p[0]] || 100;
 out += "<span class='bar'><span class='fill' style='width:" + clamp(Math.round((p[2] || 0) / sc * 100), 0, 100) + "%'></span></span>";
 d.innerHTML = out;
@@ -1023,6 +1023,8 @@ box.appendChild(d);
 });
 }
 function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+function sgn(v) { return v > 0 ? "+" : (v < 0 ? "−" : ""); }
+function sv(v) { return sgn(v) + ar(Math.abs(v)); }
 
 function startBattle(i) {
 var b = BAT[i];
@@ -1179,14 +1181,14 @@ nx.classList.add("hidden");
 b.orders.forEach(function (o, k) {
 var btn = document.createElement("button");
 btn.className = "opt";
-var fx = o.supply > 0 ? "إمداد +" + o.supply : (o.supply < 0 ? "إمداد " + o.supply : "بدون إمداد");
+var fx = o.supply > 0 ? "إمداد " + sv(o.supply) : (o.supply < 0 ? "إمداد " + sv(o.supply) : "بدون إمداد");
 var pr = orderPrice(o);
-if (pr) fx += " · من الخزينة " + pr;
+if (pr) fx += " · من الخزينة " + ar(pr);
 if (orderBlocked(k)) {
 btn.className = "opt locked";
 btn.disabled = true;
 btn.innerHTML = "<span>" + o.text + "</span><span class='fx'>" + fx + "</span><span class='why'>" +
-"مقفول · محتاج مال " + pr + " وعندك " + Math.round(st.capital) + " — الخزينة مش مكفية</span>";
+"مقفول · محتاج مال " + ar(pr) + " وعندك " + ar(Math.round(st.capital)) + ". الخزينة مش مكفية</span>";
 } else {
 btn.innerHTML = "<span>" + o.text + "</span><span class='fx'>" + fx + "</span>";
 btn.onclick = function () { battleOrder(k); };
@@ -1262,23 +1264,23 @@ mineEl.textContent = choice ? choice.text : "لسه ما اخترتش. اقرأ 
 mineEl.className = choice ? "" : "empty";
 document.getElementById("n-delta").textContent = choice ? choice.outcome : "";
 document.getElementById("n-date").textContent = t.date || "";
-document.getElementById("n-turnno").textContent = "الدور " + (st.turn + 1) + " من " + C.turns.length;
+document.getElementById("n-turnno").textContent = "الدور " + ar(st.turn + 1) + " من " + ar(C.turns.length);
 var fxEl = document.getElementById("n-fx");
 fxEl.innerHTML = "";
 if (choice && choice.effects) {
 Object.keys(choice.effects).forEach(function (k) {
 var i = document.createElement("i");
-i.textContent = lab(k) + " " + (choice.effects[k] > 0 ? "+" : "") + choice.effects[k];
+i.textContent = lab(k) + " " + sv(choice.effects[k]);
 fxEl.appendChild(i);
 });
 }
 var ruleEl = document.getElementById("n-rule");
 if (ruleEl) {
 if (battlesFor(st.turn).length) {
-ruleEl.textContent = "أوامر المعركة بتتصرف من الخزينة كل مرة تستخدمها، وتأثيرها على باقي العدادات مرة واحدة في المعركة. والخزينة بتزيد " + incomeNow() + " كل دور من الاقتصاد (أقل من 40 بيدّي 1).";
+ruleEl.textContent = "أوامر المعركة بتتصرف من الخزينة كل مرة تستخدمها، وتأثيرها على باقي العدادات مرة واحدة في المعركة. والخزينة بتزيد " + ar(incomeNow()) + " كل دور من الاقتصاد (أقل من ٤٠ بيدّي ١).";
 ruleEl.classList.remove("hide");
 } else {
-ruleEl.textContent = "الخزينة بتزيد " + incomeNow() + " كل دور من اقتصاد البلد (أقل من 40 بيدّي 1)، وبتتصرف في أوامر المعارك.";
+ruleEl.textContent = "الخزينة بتزيد " + ar(incomeNow()) + " كل دور من اقتصاد البلد (أقل من ٤٠ بيدّي ١)، وبتتصرف في أوامر المعارك.";
 ruleEl.classList.remove("hide");
 }
 }
@@ -1336,19 +1338,19 @@ var box6 = document.getElementById("p-stats");
 box6.innerHTML = "";
 [["اقتصاد", st.economy], ["جيش", st.army], ["استقرار", st.stability], ["دبلوماسية", st.diplomacy], ["نفوذ", st.influence], ["مال", st.capital]].forEach(function (p) {
 var d = document.createElement("div");
-d.innerHTML = p[0] + "<b>" + p[1] + "</b>";
+d.innerHTML = p[0] + "<b>" + ar(p[1]) + "</b>";
 box6.appendChild(d);
 });
 document.getElementById("p-rank").textContent = rankName();
 var moneyEl = document.getElementById("p-money");
 if (moneyEl) {
-moneyEl.textContent = "الخزينة خلصت الحملة على " + Math.round(st.capital) + "، وساهمت بـ " +
-Math.round(Math.min(st.capital, 30) * 0.3) + " نقطة في رتبتك.";
+moneyEl.textContent = "الخزينة خلصت الحملة على " + ar(Math.round(st.capital)) + "، وساهمت بـ " +
+ar(Math.round(Math.min(st.capital, 30) * 0.3)) + " نقطة في رتبتك.";
 }
-document.getElementById("p-score").textContent = scoreNow() + " من 100";
-document.getElementById("p-h1").textContent = hist.m;
-document.getElementById("p-h2").textContent = hist.d;
-document.getElementById("p-h3").textContent = hist.f;
+document.getElementById("p-score").textContent = ar(scoreNow()) + " من ١٠٠";
+document.getElementById("p-h1").textContent = ar(hist.m);
+document.getElementById("p-h2").textContent = ar(hist.d);
+document.getElementById("p-h3").textContent = ar(hist.f);
 var bb = document.getElementById("p-battles");
 bb.innerHTML = "";
 BAT.forEach(function (b, i) {
