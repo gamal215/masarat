@@ -478,7 +478,7 @@ storeWrite(JSON.stringify({
 v: 1, turn: st.turn,
 economy: st.economy, army: st.army, stability: st.stability, diplomacy: st.diplomacy,
 influence: st.influence, capital: st.capital,
-picks: st.picks || [], inc: st.inc || {}, hist: hist
+picks: st.picks || [], inc: st.inc || {}, drifted: st.drifted || {}, hist: hist
 }));
 } catch (e) {}
 }
@@ -494,6 +494,7 @@ if (typeof s[k] === "number") st[k] = s[k];
 });
 st.picks = s.picks || [];
 st.inc = s.inc || {};
+st.drifted = s.drifted || {};
 if (s.hist && s.hist.b) hist = s.hist;
 return true;
 } catch (e) { return false; }
@@ -1157,7 +1158,8 @@ unitChip(fx + 6 * u, "#4E6E4E", bt.allied.strength, b.allied.tag || "الحلف�
 function renderBattle() {
 var bt = st.bt, b = BAT[bt.i];
 document.getElementById("b-date").textContent = b.date;
-document.getElementById("b-round").textContent = bt.done ? "انتهت" : "الجولة " + ar(bt.round) + " من " + ar(b.rounds);
+document.getElementById("b-round").textContent = (bt.done ? "انتهت" : "الجولة " + ar(bt.round) + " من " + ar(b.rounds)) +
+" · الخزينة " + ar(Math.round(st.capital));
 document.getElementById("b-title").textContent = b.title;
 document.getElementById("b-axis-n").textContent = b.axis.name;
 document.getElementById("b-axis-s").textContent = "قوة " + ar(bt.axis.strength) + " · إمداد " + ar(bt.axis.supply);
@@ -1188,7 +1190,7 @@ if (orderBlocked(k)) {
 btn.className = "opt locked";
 btn.disabled = true;
 btn.innerHTML = "<span>" + o.text + "</span><span class='fx'>" + fx + "</span><span class='why'>" +
-"مقفول · محتاج مال " + ar(pr) + " وعندك " + ar(Math.round(st.capital)) + ". الخزينة مش مكفية</span>";
+"مقفول · الأمر بيكلّف " + ar(pr) + " من الخزينة، ومعاك " + ar(Math.round(st.capital)) + " بس.</span>";
 } else {
 btn.innerHTML = "<span>" + o.text + "</span><span class='fx'>" + fx + "</span>";
 btn.onclick = function () { battleOrder(k); };
