@@ -865,7 +865,7 @@ if (i < bestD) { bestD = i; best = { cand: cand, r: r }; }
 placedRects.push(best.r);
 return best.cand;
 }
-var inView = M.cities.filter(function (c) { return c.lon >= VIEW0 - 0.05 && c.lon <= VIEW1 + 0.05 && KEEP[c.name]; })
+var inView = M.cities.filter(function (c) { return c.lon >= VIEW0 - 0.05 && c.lon <= VIEW1 + 0.05 && KEEP[c.name] && c.label !== false; })
 .sort(function (a, b) { return a.lon - b.lon; });
 var ROWS = CO.label_rows || [44, 100], rowEnd = [-1e9, -1e9];
 inView.forEach(function (c) {
@@ -883,12 +883,12 @@ var anchor = "middle", cx2 = x;
 if (x + w / 2 > vx + vw - 8) { anchor = "start"; cx2 = Math.min(x - 8, vx + vw - 6); }
 else if (x - w / 2 < vx + 8) { anchor = "end"; cx2 = Math.max(x + 8, vx + 6); }
 s.appendChild(svg("line", { x1: x, y1: y - 7, x2: cx2, y2: ly + 7, stroke: "#E8D9BE", "stroke-width": 1.5, "stroke-dasharray": "3 4", opacity: 0.5 }));
-s.appendChild(svg("text", { x: cx2, y: ly, "text-anchor": anchor, fill: "#E8D9BE", "font-size": fs, "font-family": "Amiri,serif", "paint-order": "stroke", stroke: "#1E2A45", "stroke-width": 4, "stroke-linejoin": "round" }, c.name));
+s.appendChild(svg("text", { x: cx2, y: ly, "text-anchor": anchor, fill: "#E8D9BE", "font-size": fs, "font-family": "Amiri,serif", "white-space": "nowrap", "paint-order": "stroke", stroke: "#1E2A45", "stroke-width": 4, "stroke-linejoin": "round" }, c.name));
 } else {
 var dfz = Math.round(fs * 1.2);
 var at = placeLabel(c.name, x, y, dfz, c);
 var light = (c.ink === "light");
-s.appendChild(svg("text", { x: at.x, y: at.y, "text-anchor": at.a, fill: light ? "#EFE2C6" : "#2A2320", "font-size": dfz, "font-family": "Amiri,serif", "paint-order": "stroke", stroke: light ? "#1E2A45" : "#E8D9BE", "stroke-width": light ? 6 : 5.5, "stroke-linejoin": "round" }, c.name));
+s.appendChild(svg("text", { x: at.x, y: at.y, "text-anchor": at.a, fill: light ? "#EFE2C6" : "#2A2320", "font-size": dfz, "font-family": "Amiri,serif", "white-space": "nowrap", "paint-order": "stroke", stroke: light ? "#1E2A45" : "#E8D9BE", "stroke-width": light ? 6 : 5.5, "stroke-linejoin": "round" }, c.name));
 }
 });
 M.cities.forEach(function (c) {
@@ -902,7 +902,7 @@ var x = px(p2.lon), y = py(p2.lat);
 s.appendChild(svg("path", { d: "M " + x + " " + (y - 8) + " L " + (x + 7) + " " + (y + 5) + " L " + (x - 7) + " " + (y + 5) + " Z", fill: "#2A2320", stroke: "#E8D9BE", "stroke-width": 2 }));
 if (!p2.name) return;
 var pat = placeLabel(p2.name, x, y, 22, p2);
-s.appendChild(svg("text", { x: pat.x, y: pat.y, "text-anchor": pat.a, fill: "#2A2320", "font-size": 22, "font-family": "Amiri,serif", "paint-order": "stroke", stroke: "#E8D9BE", "stroke-width": 5.5, "stroke-linejoin": "round" }, p2.name));
+s.appendChild(svg("text", { x: pat.x, y: pat.y, "text-anchor": pat.a, fill: "#2A2320", "font-size": 22, "font-family": "Amiri,serif", "white-space": "nowrap", "paint-order": "stroke", stroke: "#E8D9BE", "stroke-width": 5.5, "stroke-linejoin": "round" }, p2.name));
 });
 var lg = document.getElementById("m-legend");
 if (lg && !lg.querySelector(".lg-extra")) {
@@ -1151,7 +1151,7 @@ if (Math.abs(lx - placed[k].x) < gap) lx = placed[k].x + gap;
 if (lx + tw / 2 > x1 - 3 * u) return;
 placed.push({ x: lx, w: tw });
 s.appendChild(svg("line", { x1: cx, y1: cy2 - 5 * u, x2: lx, y2: rowY + 4 * u, stroke: "#E8D9BE", "stroke-width": 1 * u, "stroke-dasharray": (2 * u) + " " + (2.5 * u), opacity: 0.6 }));
-s.appendChild(svg("text", { x: lx, y: rowY, "text-anchor": "middle", fill: "#F2E4C7", "font-size": fs, "font-family": "Amiri,serif", "paint-order": "stroke", stroke: "#1E2A45", "stroke-width": 2.8 * u, "stroke-linejoin": "round" }, c.name));
+s.appendChild(svg("text", { x: lx, y: rowY, "text-anchor": "middle", fill: "#F2E4C7", "font-size": fs, "font-family": "Amiri,serif", "white-space": "nowrap", "paint-order": "stroke", stroke: "#1E2A45", "stroke-width": 2.8 * u, "stroke-linejoin": "round" }, c.name));
 });
 
 var total = (bt.axis.strength + bt.allied.strength) || 1;
