@@ -1196,23 +1196,33 @@ nx.classList.remove("hidden");
 ord.classList.remove("hidden");
 out.classList.add("hidden");
 nx.classList.add("hidden");
+var anyOn = false;
 b.orders.forEach(function (o, k) {
 var btn = document.createElement("button");
 btn.className = "opt";
 var fx = o.supply > 0 ? "إمداد " + sv(o.supply) : (o.supply < 0 ? "إمداد " + sv(o.supply) : "بدون إمداد");
 var pr = orderPrice(o);
 if (pr) fx += " · من الخزينة " + ar(pr);
+if (o.hit) fx += " · ضرر +" + ar(o.hit);
 if (orderBlocked(k)) {
 btn.className = "opt locked";
 btn.disabled = true;
 btn.innerHTML = "<span>" + o.text + "</span><span class='fx'>" + fx + "</span><span class='why'>" +
 "مقفول · الأمر بيكلّف " + ar(pr) + " من الخزينة، ومعاك " + ar(Math.round(st.capital)) + " بس.</span>";
 } else {
+anyOn = true;
 btn.innerHTML = "<span>" + o.text + "</span><span class='fx'>" + fx + "</span>";
 btn.onclick = function () { battleOrder(k); };
 }
 ord.appendChild(btn);
 });
+if (!anyOn) {
+var fb = document.createElement("button");
+fb.className = "opt";
+fb.innerHTML = "<span>كمّل من غير أمر جديد</span><span class='fx'>الخزينة مش مكفية · الجولة بتعدّي بخسائرها</span>";
+fb.onclick = function () { battleOrder(-1); };
+ord.appendChild(fb);
+}
 }
 show("battle");
 }
@@ -1237,17 +1247,17 @@ return st.capital < orderPrice(o);
 }
 
 function battleOrder(k) {
-var bt = st.bt, b = BAT[bt.i], o = b.orders[k];
-if (orderBlocked(k)) { renderBattle(); return; }
-bt.allied.supply = clamp(bt.allied.supply + (o.supply || 0), 5, 100);
+var bt = st.bt, b = BAT[bt.i], o = (k >= 0) ? b.orders[k] : null;
+if (o && orderBlocked(k)) { renderBattle(); return; }
+if (o) bt.allied.supply = clamp(bt.allied.supply + (o.supply || 0), 5, 100);
 bt.used = bt.used || {};
-var pr = orderPrice(o);
+var pr = o ? orderPrice(o) : 0;
 if (pr) {
 st.capital = Math.max(0, st.capital - pr);
 lastDelta = lastDelta || {};
 lastDelta.capital = (lastDelta.capital || 0) - pr;
 }
-if (o.state && !bt.used[k]) {
+if (o && o.state && !bt.used[k]) {
 bt.used[k] = 1;
 lastDelta = lastDelta || {};
 Object.keys(o.state).forEach(function (key) {
@@ -1257,15 +1267,15 @@ lastDelta[key] = (lastDelta[key] || 0) + o.state[key];
 });
 }
 norm();
-var dAxis = Math.round(bt.allied.strength * (0.35 + bt.allied.supply / 300) * 0.28 * (1 - bt.axis.supply / 250));
+var dAxis = Math.round(bt.allied.strength * (0.35 + bt.allied.supply / 300) * 0.28 * (1 - bt.axis.supply / 250)) + ((o && o.hit) || 0);
 var dAllied = Math.round(bt.axis.strength * (0.35 + bt.axis.supply / 300) * 0.28 * (1 - bt.allied.supply / 250));
 bt.axis.strength = Math.max(0, bt.axis.strength - dAxis);
 bt.allied.strength = Math.max(0, bt.allied.strength - dAllied);
 bt.axis.supply = clamp(bt.axis.supply - (b.axis_drain || 10), 0, 100);
 bt.allied.supply = clamp(bt.allied.supply - 3, 0, 100);
-bt.log = "الجولة " + ar(bt.round) + ": خسائر المحور " + ar(dAxis) + " · خسائر " + b.allied.name + " " + ar(dAllied);
+bt.log = "الجولة " + ar(bt.round) + (o ? "" : " (من غير أمر: الخزينة مش مكفية)") + ": خسائر المحور " + ar(dAxis) + " · خسائر " + b.allied.name + " " + ar(dAllied);
 bt.round++;
-if (o.end === "win") { bt.won = true; bt.done = true; recordBattle(); renderBattle(); return; }
+if (o && o.end === "win") { bt.won = true; bt.done = true; recordBattle(); renderBattle(); return; }
 if (bt.allied.strength <= (b.collapse_at || 25) || bt.axis.strength <= (b.win_at || 45) || bt.axis.supply <= (b.stall_at || 15) || bt.round > b.rounds) {
 bt.won = bt.allied.strength > (b.collapse_at || 25) && (bt.axis.strength <= (b.win_at || 45) || bt.axis.supply <= (b.stall_at || 15));
 bt.done = true;
@@ -1523,7 +1533,9 @@ if (q === "room") renderRoom();
 else if (q === "map") { renderRoom(); pick(0); }
 else if (q === "book") { renderRoom(); pick(0); document.getElementById("m-next").onclick(); }
 else if (q === "battle") {
-renderRoom(); pick(0); var f0 = battlesFor(st.turn); startBattle(f0.length ? f0[0] : 0);
+renderRoom(); pick(0); var f0 = battlesFor(st.turn);
+var qb = parseInt((location.search.match(/b=(\d+)/) || [])[1] || "0", 10);
+startBattle(f0.length ? f0[Math.min(qb, f0.length - 1)] : 0);
 var qp = parseInt((location.search.match(/p=(\d+)/) || [])[1] || "0", 10);
 for (var pi = 0; pi < qp && st.bt && !st.bt.done; pi++) battleOrder(BAT[st.bt.i].historical);
 }
@@ -1534,4 +1546,4 @@ else if (q === "street") { renderRoom(); pick(0); document.getElementById("m-nex
 </script>
 
 </body>
-                                                         </html>
+  </html>
