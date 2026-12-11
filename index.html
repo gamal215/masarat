@@ -623,7 +623,7 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
     t.options.forEach(function (o) { if (o.requires && !o.historical) gk[o.requires.key] = true; });
     statCells(stats, gk);
     var mn = document.getElementById("r-malnote");
-    if (mn) mn.innerHTML = "<b>مال</b> خزينة الحرب: بتتصرف في أوامر المعارك، وبتزيد " + incomeNow() + " كل دور من الاقتصاد";
+    if (mn) mn.innerHTML = "<b>مال</b> خزينة الحرب، بتتصرف في الأوامر، وبتزيد " + incomeNow() + " كل دور من الاقتصاد";
     var warn = document.getElementById("r-warn");
     if (warn) {
       var pend = battlesFor(st.turn), totalP = 0;
@@ -1365,4 +1365,4 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
 </script>
 
 </body>
-  </html>
+    </html>
