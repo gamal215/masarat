@@ -22,8 +22,6 @@ body{font-family:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",system-ui,
 .scene{position:relative;min-height:100vh;padding:14px 12px 70px;overflow:hidden}
 .hidden{display:none!important}
 h2,h3,.headline,.masthead,.file-title,.board-in{font-family:'Amiri',"Noto Naskh Arabic",serif;font-weight:700}
-/* paper grain on everything paper */
-/* ink weight */
 .paper,.room-paper,.brief,.filecard,.book{
 background:
 repeating-linear-gradient(0deg,rgba(42,35,32,.035) 0 1px,transparent 1px 3px),
@@ -32,7 +30,6 @@ var(--sand);
 border:1.5px solid var(--ink);border-radius:2px;
 box-shadow:0 6px 0 rgba(30,42,69,.35);
 }
-/* ---------- ١ المكتب ---------- */
 #desk{background:var(--night)}
 .deskwood{position:absolute;inset:0;background:
 repeating-linear-gradient(96deg,#6b4a24 0 6px,#5e4020 6px 13px,#734f27 13px 22px);
@@ -55,7 +52,6 @@ display:block;cursor:pointer;border:none;border-top:6px solid var(--ochre)}
 .file-go{display:block;margin-top:8px;font-size:13px;color:var(--crown)}
 .stamp{position:absolute;top:398px;right:18px;transform:rotate(-12deg);color:var(--crown);
 border:3px solid var(--crown);border-radius:4px;padding:2px 8px;font-size:15px;font-weight:700;opacity:.85}
-/* ---------- ٢ الغرفة: ورقة إحاطة ---------- */
 #room{background:var(--night);display:flex;flex-direction:column;padding:16px 12px 20px}
 .brief{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding:14px 14px 16px;transform:rotate(-.3deg)}
 .brief-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid var(--ink);padding-bottom:8px}
@@ -74,7 +70,6 @@ border:3px solid var(--crown);border-radius:4px;padding:2px 8px;font-size:15px;f
 background:#f3e7cc;border:1.5px solid var(--ink);border-radius:2px;color:var(--ink)}
 .opt .fx{display:block;font-size:11.5px;color:var(--smoke);margin-top:4px}
 .opt:active{background:#e9d9b6}
-/* ---------- ٣ الخريطة ---------- */
 #mapTable{background:var(--khaki)}
 .tablecloth{position:absolute;inset:0;background:
 repeating-linear-gradient(45deg,rgba(42,35,32,.05) 0 3px,transparent 3px 7px),var(--khaki)}
@@ -87,7 +82,6 @@ border:2px solid var(--ink);border-radius:2px}
 .num b{display:block;font-size:16px;font-family:'Amiri',serif}
 .next{position:absolute;bottom:16px;left:12px;right:12px;padding:13px;font:inherit;font-size:15px;font-weight:700;
 background:var(--ochre);color:var(--ink);border:1.5px solid var(--ink);border-radius:2px}
-/* ---------- ٤ الدفتر ---------- */
 #notebook{background:var(--khaki);padding-top:22px}
 #notebook .tablecloth{display:block}
 .book{position:relative;z-index:2;display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden}
@@ -104,7 +98,6 @@ background:var(--ochre);color:var(--ink);border:1.5px solid var(--ink);border-ra
 .delta{color:var(--crown);font-size:12px}
 .srcs{font-size:10px;line-height:1.5;color:var(--smoke)}
 .srcs a{color:var(--smoke);display:block;text-decoration:none;border-bottom:1px dotted var(--smoke);margin-bottom:3px}
-/* ---------- ٥ الشارع ---------- */
 #street{background:var(--night);padding:14px 12px 78px;display:flex;flex-direction:column}
 .frontpage{position:relative;flex:1;display:flex;flex-direction:column;padding:12px 13px 14px;background:var(--sand);border:1.5px solid var(--ink);border-radius:2px;box-shadow:0 6px 0 rgba(30,42,69,.35);
 background-image:repeating-linear-gradient(0deg,rgba(42,35,32,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(42,35,32,.025) 0 1px,transparent 1px 4px)}
@@ -174,7 +167,6 @@ background:#efe0c2;border:1.5px solid var(--ink);border-radius:2px;box-shadow:0 
 #m-note{position:relative;z-index:2;margin:16px 0 0;padding:13px 14px;font-size:13px;line-height:1.7;color:#332a24}
 #m-note b{display:block;font-family:'Amiri',serif;font-size:16px;margin-bottom:4px;color:var(--ink)}
 
-/* ---------- ٤ المعركة ---------- */
 #battle{display:flex;flex-direction:column;max-height:844px}
 .bat{flex:1;display:flex;flex-direction:column;padding:12px 13px 14px}
 .b-top{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:1px;color:#5d544b;border-bottom:1px solid var(--ink);padding-bottom:4px}
@@ -192,7 +184,6 @@ background:#efe0c2;border:1.5px solid var(--ink);border-radius:2px;box-shadow:0 
 .b-out.hidden{display:none}
 .b-out h3{font-family:'Amiri',serif;font-size:22px;margin:9px 0 6px;color:var(--crown)}
 .b-out p{font-size:14.5px;line-height:1.9;margin:0;color:#3a302a}
-/* ---------- ٦ تقرير الحملة ---------- */
 #report .next{position:static;left:auto;right:auto;bottom:auto;width:100%;margin:12px 0 0}
 #report{background:var(--night)}
 .rp{position:relative;z-index:2;padding:13px 13px 12px}
@@ -224,7 +215,6 @@ background:#efe0c2;border:1.5px solid var(--ink);border-radius:2px;box-shadow:0 
 #m-rank b{font-family:'Amiri',serif;font-size:18px}
 #m-rank i{font-style:normal;color:#4a4038;font-size:12px}
 
-/* ===== طبقة الصقل ===== */
 @keyframes sceneIn{from{opacity:0;transform:translateY(14px) scale(.994)}to{opacity:1;transform:none}}
 .scene{animation:sceneIn .46s cubic-bezier(.2,.75,.25,1) both}
 @media (prefers-reduced-motion:reduce){.scene{animation:none}}
@@ -425,11 +415,11 @@ h2,h3{text-wrap:balance}
 </section>
 </div>
 <script>
-window.DATA=window.DATA||{};window.DATA['campaign']={"project":"مسارات","title":"لعبة تعليمية عن مصر من ١٩٥٢ لـ ١٩٥٦","version":1,"timeframe":"1952-1957","first_theatre":"Suez Canal and Sinai","copyright":"© جمال أيمن","meta":{"save_key":"1956","goal":"الهدف: القناة تفضل مصرية، والجيش يصمد، ومصر تخرج من غير وصاية.","era":"١٩٥٢ — ١٩٥٧","report_title":"١٩٥٦: القناة بقت مصرية","rank_label":"رتبتك في آخر الحملة","frames":[{"id":"canal","label":"القناة وسيناء","lon0":30.5,"lon1":35.9,"names":{"القاهرة":1,"الإسماعيلية":1,"بورسعيد":1,"السويس":1,"العريش":1,"رفح":1,"شرم الشيخ":1,"أم كتف":1}}],"close":"القناة فضلت مصرية، وقوات الطوارئ الدولية وقفت على الحدود، وإسرائيل انسحبت من سيناء وغزة في ٨ مارس ١٩٥٧. اللي اتكسر في بورسعيد كان بيوت وناس، واللي فضل إن قرار مصر في قناتها بقى واقع. والحملة دي كانت أول مرة تحارب مصر بجيشها في حرب نظامية كاملة، ومعاها مقاومة شعبية في مدينة محتلة.","sources":[["UN Peacekeeping — UNEF I background","https://peacekeeping.un.org/sites/default/files/past/unef1backgr1.html"],["BBC — Timeline: The Suez Crisis","http://news.bbc.co.uk/2/hi/middle_east/5194576.stm"]],"desk_notes":["٢٣ يوليو ١٩٥٢ — القاهرة","الجيش: بيان أول","الملك بيسيب مصر"]},"turns":[{"historical_option_index":0,"date":"٢٣ يوليو ١٩٥٢","title":"ليلة ٢٣ يوليو: الجيش بيتحرك","body":"بعد منتصف الليل تحركت وحدات من الجيش بقيادة اللجنة الحرة وسيطرت على القيادة العامة ومبنى الإذاعة ومطار القاهرة، والبيان الأول اتقرا بصوت اللواء محمد نجيب. الملك فاروق كان في الإسكندرية، والقيادة القديمة ما لقيتش وحدات تنفّذ أوامرها.","options":[{"text":"حرّك كتيبتك وسلّم مطار القاهرة للضباط الأحرار","historical":true,"effects":{"army":8,"stability":4,"diplomacy":-2},"outcome":"المطار وقع في إيد الحركة من غير طلقة، والطيران ما اتحركش ضدها، والقيادة القديمة فقدت آخر ورقة."},{"text":"نفّذ أمر القيادة العامة ووقف الحركة","historical":false,"effects":{"army":-10,"stability":-8,"diplomacy":2,"divergence":1},"outcome":"لو الحركة اتوقفت في ليلتها كان الجيش رجع لنقطة الصفر، والضباط اللي حرّكوها كان مصيرهم المحاكمة العسكرية."},{"text":"اقفل الثكنة وانتظر مين هيكسب","historical":false,"effects":{"stability":-4,"diplomacy":-2,"influence":-2,"divergence":1},"outcome":"الحياد في ليلة زي دي بيسيب الجيش من غير موقف، وأي طرف بيكسب بيعتبرك طرف تاني."}],"what_happened":"حركة ٢٣ يوليو ١٩٥٢ سيطرت على القيادة العامة ومبنى الإذاعة ومطار القاهرة، ومحمد نجيب أعلن البيان الأول. فاروق تنازل عن العرش في ٢٦ يوليو ١٩٥٢ وسافر من الإسكندرية، ومجلس قيادة الثورة مسك السلطة.","sources":[{"label":"Wikipedia — Egyptian revolution of 1952","url":"https://en.wikipedia.org/wiki/Egyptian_revolution_of_1952"}],"front":null},{"historical_option_index":0,"date":"١٨ يونيو ١٩٥٣","title":"الجمهورية بدل الملكية","body":"بعد شهور من الخلاف بين مجلس قيادة الثورة والحكومة، أُعلنت الجمهورية في ١٨ يونيو ١٩٥٣، ومحمد نجيب بقى أول رئيس. الملكية اتلغت، والسؤال الحقيقي بقى مين بيحكم: المجلس ولا الحكومة المدنية.","options":[{"text":"أعلن الجمهورية وسلّم الصلاحيات لمجلس قيادة الثورة","historical":true,"effects":{"stability":4,"army":4,"diplomacy":2},"outcome":"الجمهورية اتعلنت، والسلطة الفعلية فضلت في إيد مجلس قيادة الثورة، والحكومة المدنية بقت تنفّذ."},{"text":"خلّي الملكية شكلية وسيب ولي العهد على العرش","historical":false,"effects":{"stability":-6,"diplomacy":4,"divergence":1},"outcome":"ملكية بلا سلطة كانت هتخلي البلد في حالة غموض دستوري، وكل طرف كان هيتكئ على التاج في صراعه."},{"text":"أعلن الجمهورية وادّي الحكومة المدنية الصلاحيات","historical":false,"effects":{"stability":2,"diplomacy":6,"army":-4,"divergence":1},"outcome":"ده كان أقرب لنموذج مدني، لكنه كان هيدخل الجيش في صراع مباشر مع الأحزاب من أول يوم."}],"what_happened":"في ١٨ يونيو ١٩٥٣ أُعلنت الجمهورية، ومحمد نجيب بقى رئيس الجمهورية ورئيس الوزراء. الخلاف بين نجيب ومجلس قيادة الثورة اتطور بعد كده لأزمة مارس ١٩٥٤، واتحل بتثبيت عبد الناصر في السلطة.","sources":[{"label":"Wikipedia — Egyptian revolution of 1952","url":"https://en.wikipedia.org/wiki/Egyptian_revolution_of_1952"}],"front":null},{"historical_option_index":0,"date":"١٩ أكتوبر ١٩٥٤","title":"اتفاقية الجلاء","body":"بعد سنة من المفاوضات وقّعت مصر وبريطانيا اتفاقية في ١٩ أكتوبر ١٩٥٤: جلاء القوات البريطانية من منطقة القناة خلال ٢٠ شهرًا، ومصر تلتزم بصيانة القاعدة وتسمح بعودتها لو اتعرضت دولة عربية أو تركيا لهجوم في حرب.","options":[{"text":"وقّع الاتفاق وابدأ في بناء الجيش بعد الجلاء","historical":true,"effects":{"diplomacy":8,"stability":4,"army":2},"outcome":"الاتفاقية اتوقعت، وآخر جندي بريطاني خرج من منطقة القناة في يونيو ١٩٥٦."},{"text":"ارفض الاتفاق وطالب بجلاء فوري من غير شروط","historical":false,"effects":{"diplomacy":-6,"stability":4,"influence":2,"divergence":1},"outcome":"الشروط كانت في صالح بريطانيا، لكن رفضها كان هيطوّل الجلاء سنين، ومصر كانت هتفضل قاعدة محتلة."},{"text":"سيب المفاوضات للجامعة العربية","historical":false,"effects":{"diplomacy":-4,"stability":-2,"divergence":1},"outcome":"ملف زي ده بيتحل بين دولتين، والوسيط بيفضل وسيط؛ القاعدة كانت هتفضل في إيد بريطانيا أكتر."}],"what_happened":"اتفاقية ١٩ أكتوبر ١٩٥٤ نصّت على جلاء القوات البريطانية من منطقة القناة خلال ٢٠ شهرًا. الجلاء اكتمل في يونيو ١٩٥٦، والقاعدة اللي كانت أكبر قاعدة عسكرية بريطانية بره الجزر البريطانية خرجت من إيد لندن.","sources":[{"label":"Hansard, مجلس العموم، ٢٥ أكتوبر ١٩٥٤ — Suez Canal Zone Base (Agreement)","url":"https://api.parliament.uk/historic-hansard/commons/1954/oct/25/suez-canal-zone-base-agreement"},{"label":"National Army Museum — Suez Canal Zone","url":"https://www.nam.ac.uk/explore/suez-canal-zone"}],"front":null},{"historical_option_index":0,"date":"٢٤ فبراير ١٩٥٥","title":"حلف بغداد والضغط على مصر","body":"العراق وتركيا وقّعوا حلفًا في بغداد في ٢٤ فبراير ١٩٥٥، وبريطانيا وباكستان وإيران انضموا بعدهم. الحلف ده كان جزء من سلسلة تحالفات غربية على حدود الاتحاد السوفييتي، ومصر اتضغط عليها تنضم وهي لسه بتتفاوض على الجلاء والسلاح.","options":[{"text":"ارفض الحلف واربط نفسك بالسعودية وسوريا","historical":true,"effects":{"diplomacy":6,"stability":2,"influence":3},"outcome":"الرفض ده بنى سياسة مصرية: تحالفات عربية بدل تحالفات غربية، ومصر بقت رأس معسكر في المنطقة."},{"text":"انضم للحلف وخُد سلاح وتمويل من الغرب","historical":false,"effects":{"diplomacy":-8,"economy":6,"army":4,"divergence":1},"outcome":"الانضمام كان هيدخل مصر في الحلف الغربي، والشارع المصري كان بيرفضه، وده كان هيحوّل الجيش لقوة تحت قيادة أجنبية."},{"text":"سيب القرار للحكومة المدنية وقف على الحياد","historical":false,"effects":{"stability":-2,"diplomacy":2,"influence":-2,"divergence":1},"outcome":"الحياد في ملف زي ده معناه إن القرار هيتاخد من غيرك، والبلد هتلاقي نفسها في حلف وهي مش عارفة."}],"what_happened":"حلف بغداد اتوقّع في ٢٤ فبراير ١٩٥٥ بين العراق وتركيا، وبريطانيا وباكستان وإيران انضموا في الشهور اللي بعدها. مصر رفضت الانضمام، والحلف بقى اسمه بعد ١٩٥٩ منظمة المعاهدة المركزية (CENTO) بعد ما العراق خرج منه.","sources":[{"label":"Wikipedia — Baghdad Pact / CENTO","url":"https://en.wikipedia.org/wiki/Baghdad_Pact"}],"front":null},{"historical_option_index":0,"date":"١٨ أبريل ١٩٥٥","title":"باندونغ: عالم تاني بيتكلم","body":"في باندونغ بإندونيسيا اتجمعت ٢٩ دولة آسيوية وأفريقية من ١٨ لـ ٢٤ أبريل ١٩٥٥، ومصر كانت من اللي دعت للمؤتمر. القاعة كلها كانت بتتكلم عن الاستعمار وحق تقرير المصير، ورفض الانضمام للتحالفات العسكرية الكبيرة.","options":[{"text":"روح باندونغ واربط مصر بحركة الحياد الإيجابي","historical":true,"effects":{"diplomacy":8,"influence":4,"stability":2},"outcome":"المؤتمر خرج بإعلان ضد الاستعمار ودعم الحياد، ومصر طلعت منه صوت في العالم النامي، وباب للسلاح والتمويل من غير شروط غربية."},{"text":"روح المؤتمر بس دافع عن التزاماتك مع الغرب","historical":false,"effects":{"diplomacy":2,"economy":2,"influence":-2},"outcome":"القاعة كانت بتقرأ الحياد بجدية، والدفاع عن الغرب جواها كان هيضعف موقفك ويخسّرك أصوات كنت محتاجها."},{"text":"اعتذر ومتبعتش حد","historical":false,"effects":{"diplomacy":-6,"influence":-3,"divergence":1},"outcome":"مؤتمر بحجم ده كان فرصة تتكلم فيها لدول مش بتسمعك في مجلس الأمن، والغياب معناه إن غيرك هيتكلم باسمك."}],"what_happened":"مؤتمر باندونغ اتعقد من ١٨ لـ ٢٤ أبريل ١٩٥٥ بمشاركة ٢٩ دولة، وخرج بإعلان عن حق تقرير المصير ورفض الاستعمار والتحالفات العسكرية. من المؤتمر ده خرجت بعد سنين حركة عدم الانحياز في بلغراد ١٩٦١.","sources":[{"label":"Wikipedia — Bandung Conference","url":"https://en.wikipedia.org/wiki/Bandung_Conference"}],"front":null},{"historical_option_index":0,"date":"٢٧ سبتمبر ١٩٥٥","title":"صفقة السلاح","body":"بعد سنين من الرفض الغربي لتسليح مصر بشروط مقبولة، أعلنت الحكومة في ٢٧ سبتمبر ١٩٥٥ عن صفقة أسلحة مع تشيكوسلوفاكيا: دبابات وطيارات ومدفعية بالتقسيط. الصفقة كانت أول كسر لاحتكار السلاح الغربي على المنطقة.","options":[{"text":"امضي الصفقة الشرقية وابنِ الجيش على سلاح جديد","historical":true,"effects":{"army":12,"diplomacy":-6,"capital":-6},"outcome":"الصفقة اتعلنت، والجيش بدأ يستلم سلاح مختلف، وبريطانيا وفرنسا بقوا بيتعاملوا مع مصر كتهديد لمصالحهم في القناة."},{"text":"استنى عرض غربي أفضل بشروط سياسية","historical":false,"effects":{"diplomacy":4,"army":-2},"outcome":"العروض الغربية كانت مربوطة بشروط سياسية وقيود على استخدام السلاح، وانتظارها كان بيخلي الجيش زي ما هو."},{"text":"وزّع الصفقة على أكتر من مصدر ولو أغلى","historical":false,"effects":{"army":6,"economy":-4,"diplomacy":2,"divergence":1},"outcome":"تنويع المصادر بيمنع التبعية، لكنه بيكلّف أكتر ويطوّل مواعيد التسليم في وقت الجيش محتاج سلاح بسرعة."}],"what_happened":"في ٢٧ سبتمبر ١٩٥٥ أعلن عبد الناصر صفقة أسلحة مع تشيكوسلوفاكيا. الصفقة كسرت احتكار السلاح الغربي، وبقت من أسباب توتر العلاقة مع واشنطن ولندن في السنة اللي بعدها.","sources":[{"label":"Wikipedia — History of republican Egypt","url":"https://en.wikipedia.org/wiki/History_of_republican_Egypt"}],"front":null},{"historical_option_index":0,"date":"١٩ يوليو ١٩٥٦","title":"سحب تمويل السد العالي","body":"الولايات المتحدة وبريطانيا سحبوا عرضهم لتمويل السد العالي في ١٩ يوليو ١٩٥٦، والبنك الدولي سحب عرضه بعدهم بأيام. السبب المعلن كان اقتصاد مصر، والسبب الحقيقي عند كتير من المراقبين إن مصر بتشتري سلاح من الشرق واعترفت بالصين.","options":[{"text":"دوّر على تمويل بديل وكمّل السد بالمصريين","historical":false,"effects":{"economy":4,"stability":2,"influence":2},"outcome":"التمويل البديل معناه سد أبطأ وأغلى، لكنه سد من غير شروط، وده اللي حصل فعلًا بعد ١٩٦٠ بتمويل سوفييتي."},{"text":"فاوض على شروط جديدة مع البنك الدولي","historical":false,"effects":{"diplomacy":4,"stability":-4,"capital":4},"outcome":"الرجوع للطاولة كان معناه قبول إشراف على الاقتصاد المصري، وده كان هيتقري في الشارع كتراجع كبير."},{"text":"سيب السد دلوقتي وركّز على الجيش","historical":false,"effects":{"army":4,"economy":-6,"stability":-4,"divergence":1},"outcome":"تأجيل السد معناه تأجيل الكهرباء والأرض الزراعية الجديدة، والبلد كانت محتاجة الاتنين مش الجيش بس."}],"what_happened":"في ١٩ يوليو ١٩٥٦ سحبت الولايات المتحدة وبريطانيا عرض تمويل السد العالي، والبنك الدولي سحب عرضه بعدهم. مصر ردت بعد أسبوع بتأميم شركة قناة السويس، والسد اتبنى بعد كده بتمويل سوفييتي واكتمل في ١٩٧٠.","sources":[{"label":"Wikipedia — Aswan High Dam","url":"https://en.wikipedia.org/wiki/Aswan_Dam"}],"front":null},{"historical_option_index":0,"date":"٢٦ يوليو ١٩٥٦","title":"تأميم قناة السويس","body":"في خطاب الإسكندرية في ٢٦ يوليو ١٩٥٦ أعلن عبد الناصر تأميم شركة قناة السويس العالمية، وإن رسوم القناة هتموّل السد العالي. بريطانيا وفرنسا شافوا في القرار ضربة لمصالحهم، ومصر شافت إن القناة على أرضها وحق سيادي.","options":[{"text":"أمّم القناة وأعلنها في الخطاب","historical":true,"effects":{"influence":6,"stability":8,"diplomacy":-8,"capital":10,"economy":2},"outcome":"التأميم اتعلن، ورسوم القناة بقت تدخل خزينة الدولة، والعالم اتقسم على القرار، وأسهم الشركة اتجمّدت في بورصات لندن وباريس."},{"text":"فاوض على شراكة دولية في إدارة القناة","historical":false,"effects":{"diplomacy":6,"stability":-6,"influence":-4,"capital":4},"outcome":"شراكة دولية كانت هتخلي القناة تحت إشراف أجنبي جزئيًا، وده كان هيتقري في الشارع المصري كتراجع عن السيادة."},{"text":"أجّل القرار لحد ما السد يخلص","historical":false,"effects":{"stability":-2,"diplomacy":2,"capital":-2,"divergence":1},"outcome":"التأجيل معناه إن تمويل السد يفضل ملف مفتوح في إيد لندن وواشنطن، والقناة تفضل شركة أجنبية على أرض مصرية."}],"what_happened":"في ٢٦ يوليو ١٩٥٦ أعلن عبد الناصر تأميم شركة قناة السويس في خطاب الإسكندرية. بريطانيا وفرنسا بدأوا التحضير للتدخل العسكري، ومصر ردت على سحب تمويل السد برسوم القناة.","sources":[{"label":"BBC — Timeline: The Suez Crisis","url":"http://news.bbc.co.uk/2/hi/middle_east/5194576.stm"},{"label":"Wikipedia — Suez Crisis","url":"https://en.wikipedia.org/wiki/Suez_Crisis"}],"front":null},{"historical_option_index":0,"date":"٢٩ أكتوبر ١٩٥٦","title":"العدوان الثلاثي: سيناء","body":"في ٢٩ أكتوبر ١٩٥٦ نزلت قوات إسرائيلية في سيناء وهاجمت المواقع المصرية، وبريطانيا وفرنسا بعتوا إنذارًا لمصر. الجيش المصري قاتل في سيناء، والقرار الصعب كان إزاي يوازن بين القتال والانسحاب للقناة قبل ما يتقطع عليه الطريق.","options":[{"text":"قاتل في سيناء واسحب للقناة في نفس الوقت","historical":true,"effects":{"army":6,"stability":2,"diplomacy":-2},"outcome":"الوحدات قاتلت في أم كتف ورفح، والانسحاب المنظم أنقذ جزء كبير من الجيش للدفاع عن القناة."},{"text":"ثبّت الجيش في سيناء لحد آخر طلقة","historical":false,"effects":{"army":-8,"stability":4,"influence":3,"divergence":1},"outcome":"التثبيت بلا خط انسحاب معناه خسارة الوحدات كلها، والقناة كانت هتفضل من غير جيش يدافع عنها."},{"text":"اسحب كل القوات للقناة من أول يوم","historical":false,"effects":{"army":2,"stability":-4,"diplomacy":2,"divergence":1},"outcome":"الانسحاب من غير قتال بيحفظ الوحدات، لكنه بيسيب سيناء من غير مقاومة وبيدّي المهاجم وقت أكتر."}],"what_happened":"في ٢٩ أكتوبر ١٩٥٦ هاجمت إسرائيل سيناء، وأخذت أم كتف وأبو عجيلة ورفح والعريش، ووصلت للقناة. والجيش المصري انسحب بمعظم وحداته للقناة وقاتل في مواقع ثابتة.","sources":[{"label":"Steven's Balagan — Timeline for the 1956 Arab-Israeli War","url":"https://balagan.info/timeline-for-the-1956-arab-israeli-war"},{"label":"UN Peacekeeping — UNEF I background","url":"https://peacekeeping.un.org/sites/default/files/past/unef1backgr1.html"}],"front":34.05},{"historical_option_index":0,"date":"٥ نوفمبر ١٩٥٦","title":"بورسعيد: الإنزال","body":"في فجر ٥ نوفمبر ١٩٥٦ نزلت قوات بريطانية وفرنسية في بورسعيد: نحو ٦٦٨ مظلي بريطاني في مطار الجَميل و٤٧٠ مظلي فرنسي على كوبري الرسوة. المدينة ملهاش حامية كبيرة، واللي وقف في وش الإنزال كان الجيش والمقاومة الشعبية والمدنيين.","options":[{"text":"سلّح المقاومة الشعبية في الأحياء","historical":true,"effects":{"stability":6,"capital":-6,"influence":4},"outcome":"المقاومة الشعبية قاتلت في الشوارع، والمدينة ما سلمتش بسرعة، والخسائر المدنية كانت غالية."},{"text":"أخلِ المدنيين من المدينة الأول","historical":false,"effects":{"stability":4,"capital":-4,"army":2},"outcome":"الإخلاء بيقلل الخسائر، لكنه بيسيب المدينة فاضية في وش الإنزال وبيدّي صورة إن الناس سابت البلد."},{"text":"اطلب وقف نار فوري من مجلس الأمن","historical":false,"effects":{"diplomacy":6,"stability":-2,"influence":-2,"divergence":1},"outcome":"مجلس الأمن كان معطّل بالفيتو البريطاني والفرنسي، والملف راح للجمعية العامة، ووقف النار جالهم من هناك مش من المجلس."}],"what_happened":"الإنزال في بورسعيد بدأ في ٥ نوفمبر ١٩٥٦، والمدينة وقعت، ووقف إطلاق النار دخل حيز التنفيذ في ٧ نوفمبر. قوات الطوارئ الدولية وصلت أول وحداتها في ٢١ نوفمبر.","sources":[{"label":"BBC — Timeline: The Suez Crisis","url":"http://news.bbc.co.uk/2/hi/middle_east/5194576.stm"}],"front":32.3},{"historical_option_index":0,"date":"٧ نوفمبر ١٩٥٦","title":"وقف النار والانسحاب","body":"وقف إطلاق النار دخل حيز التنفيذ في ٧ نوفمبر ١٩٥٦، وبريطانيا وفرنسا بدأوا الانسحاب تحت ضغط أمريكي وسوفييتي. إسرائيل فضلت في سيناء وغزة، والانسحاب منها اتربط بقوات طوارئ دولية على الحدود.","options":[{"text":"اقبل قوات الطوارئ على الحدود واسحب الجيش للقناة","historical":true,"effects":{"diplomacy":8,"stability":4},"outcome":"قوات الطوارئ الدولية (UNEF) انتشرت على الحدود، والانسحاب الإسرائيلي اكتمل في ٨ مارس ١٩٥٧."},{"text":"ارفض أي قوات أجنبية على الأرض المصرية","historical":false,"effects":{"diplomacy":-6,"stability":6,"influence":4,"divergence":1},"outcome":"الرفض مبدئي ومنطقي، لكنه كان هيطوّل وجود القوات الإسرائيلية في سيناء وغزة من غير حاجز بينها وبين القناة."},{"text":"سلّم الملف للجامعة العربية","historical":false,"effects":{"diplomacy":2,"stability":-2,"influence":-2,"divergence":1},"outcome":"الملف ده كان في إيد الأمم المتحدة، والجامعة العربية مكانت هتقدر تفرض انسحاب على دولة محتلة."}],"what_happened":"وقف إطلاق النار في ٧ نوفمبر ١٩٥٦، والقوات البريطانية والفرنسية خرجت من القناة في ديسمبر ١٩٥٦، وقوات الطوارئ الدولية انتشرت في يناير وفبراير ١٩٥٧، والانسحاب الإسرائيلي من سيناء وغزة اكتمل في ٨ مارس ١٩٥٧.","sources":[{"label":"UN Peacekeeping — UNEF I background","url":"https://peacekeeping.un.org/sites/default/files/past/unef1backgr1.html"},{"label":"BBC — Timeline: The Suez Crisis","url":"http://news.bbc.co.uk/2/hi/middle_east/5194576.stm"}],"front":null}]};
+window.DATA=window.DATA||{};window.DATA['campaign']={"project":"مسارات","title":"لعبة تعليمية عن مصر من ١٩٥٢ لـ ١٩٥٦","version":1,"timeframe":"1952-1957","first_theatre":"Suez Canal and Sinai","copyright":"© جمال أيمن","meta":{"save_key":"1956","goal":"الهدف: القناة تفضل مصرية، والجيش يصمد، ومصر تخرج من غير وصاية.","era":"١٩٥٢ — ١٩٥٧","report_title":"١٩٥٦: القناة بقت مصرية","rank_label":"رتبتك في آخر الحملة","frames":[{"id":"canal","label":"القناة وسيناء","lon0":30.5,"lon1":35.9,"names":{"القاهرة":1,"الإسماعيلية":1,"بورسعيد":1,"السويس":1,"العريش":1,"رفح":1,"شرم الشيخ":1,"أم كتف":1,"القنطرة":1,"الطور":1,"رأس سدر":1,"أبو زنيمة":1,"الجدي":1}}],"close":"القناة فضلت مصرية، وقوات الطوارئ الدولية وقفت على الحدود، وإسرائيل انسحبت من سيناء وغزة في ٨ مارس ١٩٥٧. اللي اتكسر في بورسعيد كان بيوت وناس، واللي فضل إن قرار مصر في قناتها بقى واقع. والحملة دي كانت أول مرة تحارب مصر بجيشها في حرب نظامية كاملة، ومعاها مقاومة شعبية في مدينة محتلة.","sources":[["UN Peacekeeping — UNEF I background","https://peacekeeping.un.org/sites/default/files/past/unef1backgr1.html"],["BBC — Timeline: The Suez Crisis","http://news.bbc.co.uk/2/hi/middle_east/5194576.stm"]],"desk_notes":["٢٣ يوليو ١٩٥٢ — القاهرة","الجيش: بيان أول","الملك بيسيب مصر"]},"turns":[{"historical_option_index":0,"date":"٢٣ يوليو ١٩٥٢","title":"ليلة ٢٣ يوليو: الجيش بيتحرك","body":"بعد منتصف الليل تحركت وحدات من الجيش بقيادة اللجنة الحرة وسيطرت على القيادة العامة ومبنى الإذاعة ومطار القاهرة، والبيان الأول اتقرا بصوت اللواء محمد نجيب. الملك فاروق كان في الإسكندرية، والقيادة القديمة ما لقيتش وحدات تنفّذ أوامرها.","options":[{"text":"حرّك كتيبتك وسلّم مطار القاهرة للضباط الأحرار","historical":true,"effects":{"army":8,"stability":4,"diplomacy":-2},"outcome":"المطار وقع في إيد الحركة من غير طلقة، والطيران ما اتحركش ضدها، والقيادة القديمة فقدت آخر ورقة."},{"text":"نفّذ أمر القيادة العامة ووقف الحركة","historical":false,"effects":{"army":-10,"stability":-8,"diplomacy":2,"divergence":1},"outcome":"لو الحركة اتوقفت في ليلتها كان الجيش رجع لنقطة الصفر، والضباط اللي حرّكوها كان مصيرهم المحاكمة العسكرية."},{"text":"اقفل الثكنة وانتظر مين هيكسب","historical":false,"effects":{"stability":-4,"diplomacy":-2,"influence":-2,"divergence":1},"outcome":"الحياد في ليلة زي دي بيسيب الجيش من غير موقف، وأي طرف بيكسب بيعتبرك طرف تاني."}],"what_happened":"حركة ٢٣ يوليو ١٩٥٢ سيطرت على القيادة العامة ومبنى الإذاعة ومطار القاهرة، ومحمد نجيب أعلن البيان الأول. فاروق تنازل عن العرش في ٢٦ يوليو ١٩٥٢ وسافر من الإسكندرية، ومجلس قيادة الثورة مسك السلطة.","sources":[{"label":"Wikipedia — Egyptian revolution of 1952","url":"https://en.wikipedia.org/wiki/Egyptian_revolution_of_1952"}],"front":null},{"historical_option_index":0,"date":"١٨ يونيو ١٩٥٣","title":"الجمهورية بدل الملكية","body":"بعد شهور من الخلاف بين مجلس قيادة الثورة والحكومة، أُعلنت الجمهورية في ١٨ يونيو ١٩٥٣، ومحمد نجيب بقى أول رئيس. الملكية اتلغت، والسؤال الحقيقي بقى مين بيحكم: المجلس ولا الحكومة المدنية.","options":[{"text":"أعلن الجمهورية وسلّم الصلاحيات لمجلس قيادة الثورة","historical":true,"effects":{"stability":4,"army":4,"diplomacy":2},"outcome":"الجمهورية اتعلنت، والسلطة الفعلية فضلت في إيد مجلس قيادة الثورة، والحكومة المدنية بقت تنفّذ."},{"text":"خلّي الملكية شكلية وسيب ولي العهد على العرش","historical":false,"effects":{"stability":-6,"diplomacy":4,"divergence":1},"outcome":"ملكية بلا سلطة كانت هتخلي البلد في حالة غموض دستوري، وكل طرف كان هيتكئ على التاج في صراعه."},{"text":"أعلن الجمهورية وادّي الحكومة المدنية الصلاحيات","historical":false,"effects":{"stability":2,"diplomacy":6,"army":-4,"divergence":1},"outcome":"ده كان أقرب لنموذج مدني، لكنه كان هيدخل الجيش في صراع مباشر مع الأحزاب من أول يوم."}],"what_happened":"في ١٨ يونيو ١٩٥٣ أُعلنت الجمهورية، ومحمد نجيب بقى رئيس الجمهورية ورئيس الوزراء. الخلاف بين نجيب ومجلس قيادة الثورة اتطور بعد كده لأزمة مارس ١٩٥٤، واتحل بتثبيت عبد الناصر في السلطة.","sources":[{"label":"Wikipedia — Egyptian revolution of 1952","url":"https://en.wikipedia.org/wiki/Egyptian_revolution_of_1952"}],"front":null},{"historical_option_index":0,"date":"١٩ أكتوبر ١٩٥٤","title":"اتفاقية الجلاء","body":"بعد سنة من المفاوضات وقّعت مصر وبريطانيا اتفاقية في ١٩ أكتوبر ١٩٥٤: جلاء القوات البريطانية من منطقة القناة خلال ٢٠ شهرًا، ومصر تلتزم بصيانة القاعدة وتسمح بعودتها لو اتعرضت دولة عربية أو تركيا لهجوم في حرب.","options":[{"text":"وقّع الاتفاق وابدأ في بناء الجيش بعد الجلاء","historical":true,"effects":{"diplomacy":8,"stability":4,"army":2},"outcome":"الاتفاقية اتوقعت، وآخر جندي بريطاني خرج من منطقة القناة في يونيو ١٩٥٦."},{"text":"ارفض الاتفاق وطالب بجلاء فوري من غير شروط","historical":false,"effects":{"diplomacy":-6,"stability":4,"influence":2,"divergence":1},"outcome":"الشروط كانت في صالح بريطانيا، لكن رفضها كان هيطوّل الجلاء سنين، ومصر كانت هتفضل قاعدة محتلة."},{"text":"سيب المفاوضات للجامعة العربية","historical":false,"effects":{"diplomacy":-4,"stability":-2,"divergence":1},"outcome":"ملف زي ده بيتحل بين دولتين، والوسيط بيفضل وسيط؛ القاعدة كانت هتفضل في إيد بريطانيا أكتر."}],"what_happened":"اتفاقية ١٩ أكتوبر ١٩٥٤ نصّت على جلاء القوات البريطانية من منطقة القناة خلال ٢٠ شهرًا. الجلاء اكتمل في يونيو ١٩٥٦، والقاعدة اللي كانت أكبر قاعدة عسكرية بريطانية بره الجزر البريطانية خرجت من إيد لندن.","sources":[{"label":"Hansard, مجلس العموم، ٢٥ أكتوبر ١٩٥٤ — Suez Canal Zone Base (Agreement)","url":"https://api.parliament.uk/historic-hansard/commons/1954/oct/25/suez-canal-zone-base-agreement"},{"label":"National Army Museum — Suez Canal Zone","url":"https://www.nam.ac.uk/explore/suez-canal-zone"}],"front":null},{"historical_option_index":0,"date":"٢٤ فبراير ١٩٥٥","title":"حلف بغداد والضغط على مصر","body":"العراق وتركيا وقّعوا حلفًا في بغداد في ٢٤ فبراير ١٩٥٥، وبريطانيا وباكستان وإيران انضموا بعدهم. الحلف ده كان جزء من سلسلة تحالفات غربية على حدود الاتحاد السوفييتي، ومصر اتضغط عليها تنضم وهي لسه بتتفاوض على الجلاء والسلاح.","options":[{"text":"ارفض الحلف واربط نفسك بالسعودية وسوريا","historical":true,"effects":{"diplomacy":6,"stability":2,"influence":3},"outcome":"الرفض ده بنى سياسة مصرية: تحالفات عربية بدل تحالفات غربية، ومصر بقت رأس معسكر في المنطقة."},{"text":"انضم للحلف وخُد سلاح وتمويل من الغرب","historical":false,"effects":{"diplomacy":-8,"economy":6,"army":4,"divergence":1},"outcome":"الانضمام كان هيدخل مصر في الحلف الغربي، والشارع المصري كان بيرفضه، وده كان هيحوّل الجيش لقوة تحت قيادة أجنبية."},{"text":"سيب القرار للحكومة المدنية وقف على الحياد","historical":false,"effects":{"stability":-2,"diplomacy":2,"influence":-2,"divergence":1},"outcome":"الحياد في ملف زي ده معناه إن القرار هيتاخد من غيرك، والبلد هتلاقي نفسها في حلف وهي مش عارفة."}],"what_happened":"حلف بغداد اتوقّع في ٢٤ فبراير ١٩٥٥ بين العراق وتركيا، وبريطانيا وباكستان وإيران انضموا في الشهور اللي بعدها. مصر رفضت الانضمام، والحلف بقى اسمه بعد ١٩٥٩ منظمة المعاهدة المركزية (CENTO) بعد ما العراق خرج منه.","sources":[{"label":"Wikipedia — Baghdad Pact / CENTO","url":"https://en.wikipedia.org/wiki/Baghdad_Pact"}],"front":null},{"historical_option_index":0,"date":"١٨ أبريل ١٩٥٥","title":"باندونغ: عالم تاني بيتكلم","body":"في باندونغ بإندونيسيا اتجمعت ٢٩ دولة آسيوية وأفريقية من ١٨ لـ ٢٤ أبريل ١٩٥٥، ومصر كانت من اللي دعت للمؤتمر. القاعة كلها كانت بتتكلم عن الاستعمار وحق تقرير المصير، ورفض الانضمام للتحالفات العسكرية الكبيرة.","options":[{"text":"روح باندونغ واربط مصر بحركة الحياد الإيجابي","historical":true,"effects":{"diplomacy":8,"influence":4,"stability":2},"outcome":"المؤتمر خرج بإعلان ضد الاستعمار ودعم الحياد، ومصر طلعت منه صوت في العالم النامي، وباب للسلاح والتمويل من غير شروط غربية."},{"text":"روح المؤتمر بس دافع عن التزاماتك مع الغرب","historical":false,"effects":{"diplomacy":2,"economy":2,"influence":-2},"outcome":"القاعة كانت بتقرأ الحياد بجدية، والدفاع عن الغرب جواها كان هيضعف موقفك ويخسّرك أصوات كنت محتاجها."},{"text":"اعتذر ومتبعتش حد","historical":false,"effects":{"diplomacy":-6,"influence":-3,"divergence":1},"outcome":"مؤتمر بحجم ده كان فرصة تتكلم فيها لدول مش بتسمعك في مجلس الأمن، والغياب معناه إن غيرك هيتكلم باسمك."}],"what_happened":"مؤتمر باندونغ اتعقد من ١٨ لـ ٢٤ أبريل ١٩٥٥ بمشاركة ٢٩ دولة، وخرج بإعلان عن حق تقرير المصير ورفض الاستعمار والتحالفات العسكرية. من المؤتمر ده خرجت بعد سنين حركة عدم الانحياز في بلغراد ١٩٦١.","sources":[{"label":"Wikipedia — Bandung Conference","url":"https://en.wikipedia.org/wiki/Bandung_Conference"}],"front":null},{"historical_option_index":0,"date":"٢٧ سبتمبر ١٩٥٥","title":"صفقة السلاح","body":"بعد سنين من الرفض الغربي لتسليح مصر بشروط مقبولة، أعلنت الحكومة في ٢٧ سبتمبر ١٩٥٥ عن صفقة أسلحة مع تشيكوسلوفاكيا: دبابات وطيارات ومدفعية بالتقسيط. الصفقة كانت أول كسر لاحتكار السلاح الغربي على المنطقة.","options":[{"text":"امضي الصفقة الشرقية وابنِ الجيش على سلاح جديد","historical":true,"effects":{"army":12,"diplomacy":-6,"capital":-6},"outcome":"الصفقة اتعلنت، والجيش بدأ يستلم سلاح مختلف، وبريطانيا وفرنسا بقوا بيتعاملوا مع مصر كتهديد لمصالحهم في القناة."},{"text":"استنى عرض غربي أفضل بشروط سياسية","historical":false,"effects":{"diplomacy":4,"army":-2},"outcome":"العروض الغربية كانت مربوطة بشروط سياسية وقيود على استخدام السلاح، وانتظارها كان بيخلي الجيش زي ما هو."},{"text":"وزّع الصفقة على أكتر من مصدر ولو أغلى","historical":false,"effects":{"army":6,"economy":-4,"diplomacy":2,"divergence":1},"outcome":"تنويع المصادر بيمنع التبعية، لكنه بيكلّف أكتر ويطوّل مواعيد التسليم في وقت الجيش محتاج سلاح بسرعة."}],"what_happened":"في ٢٧ سبتمبر ١٩٥٥ أعلن عبد الناصر صفقة أسلحة مع تشيكوسلوفاكيا. الصفقة كسرت احتكار السلاح الغربي، وبقت من أسباب توتر العلاقة مع واشنطن ولندن في السنة اللي بعدها.","sources":[{"label":"Wikipedia — History of republican Egypt","url":"https://en.wikipedia.org/wiki/History_of_republican_Egypt"}],"front":null},{"historical_option_index":0,"date":"١٩ يوليو ١٩٥٦","title":"سحب تمويل السد العالي","body":"الولايات المتحدة وبريطانيا سحبوا عرضهم لتمويل السد العالي في ١٩ يوليو ١٩٥٦، والبنك الدولي سحب عرضه بعدهم بأيام. السبب المعلن كان اقتصاد مصر، والسبب الحقيقي عند كتير من المراقبين إن مصر بتشتري سلاح من الشرق واعترفت بالصين.","options":[{"text":"دوّر على تمويل بديل وكمّل السد بالمصريين","historical":false,"effects":{"economy":4,"stability":2,"influence":2},"outcome":"التمويل البديل معناه سد أبطأ وأغلى، لكنه سد من غير شروط، وده اللي حصل فعلًا بعد ١٩٦٠ بتمويل سوفييتي."},{"text":"فاوض على شروط جديدة مع البنك الدولي","historical":false,"effects":{"diplomacy":4,"stability":-4,"capital":4},"outcome":"الرجوع للطاولة كان معناه قبول إشراف على الاقتصاد المصري، وده كان هيتقري في الشارع كتراجع كبير."},{"text":"سيب السد دلوقتي وركّز على الجيش","historical":false,"effects":{"army":4,"economy":-6,"stability":-4,"divergence":1},"outcome":"تأجيل السد معناه تأجيل الكهرباء والأرض الزراعية الجديدة، والبلد كانت محتاجة الاتنين مش الجيش بس."}],"what_happened":"في ١٩ يوليو ١٩٥٦ سحبت الولايات المتحدة وبريطانيا عرض تمويل السد العالي، والبنك الدولي سحب عرضه بعدهم. مصر ردت بعد أسبوع بتأميم شركة قناة السويس، والسد اتبنى بعد كده بتمويل سوفييتي واكتمل في ١٩٧٠.","sources":[{"label":"Wikipedia — Aswan High Dam","url":"https://en.wikipedia.org/wiki/Aswan_Dam"}],"front":null},{"historical_option_index":0,"date":"٢٦ يوليو ١٩٥٦","title":"تأميم قناة السويس","body":"في خطاب الإسكندرية في ٢٦ يوليو ١٩٥٦ أعلن عبد الناصر تأميم شركة قناة السويس العالمية، وإن رسوم القناة هتموّل السد العالي. بريطانيا وفرنسا شافوا في القرار ضربة لمصالحهم، ومصر شافت إن القناة على أرضها وحق سيادي.","options":[{"text":"أمّم القناة وأعلنها في الخطاب","historical":true,"effects":{"influence":6,"stability":8,"diplomacy":-8,"capital":10,"economy":2},"outcome":"التأميم اتعلن، ورسوم القناة بقت تدخل خزينة الدولة، والعالم اتقسم على القرار، وأسهم الشركة اتجمّدت في بورصات لندن وباريس."},{"text":"فاوض على شراكة دولية في إدارة القناة","historical":false,"effects":{"diplomacy":6,"stability":-6,"influence":-4,"capital":4},"outcome":"شراكة دولية كانت هتخلي القناة تحت إشراف أجنبي جزئيًا، وده كان هيتقري في الشارع المصري كتراجع عن السيادة."},{"text":"أجّل القرار لحد ما السد يخلص","historical":false,"effects":{"stability":-2,"diplomacy":2,"capital":-2,"divergence":1},"outcome":"التأجيل معناه إن تمويل السد يفضل ملف مفتوح في إيد لندن وواشنطن، والقناة تفضل شركة أجنبية على أرض مصرية."}],"what_happened":"في ٢٦ يوليو ١٩٥٦ أعلن عبد الناصر تأميم شركة قناة السويس في خطاب الإسكندرية. بريطانيا وفرنسا بدأوا التحضير للتدخل العسكري، ومصر ردت على سحب تمويل السد برسوم القناة.","sources":[{"label":"BBC — Timeline: The Suez Crisis","url":"http://news.bbc.co.uk/2/hi/middle_east/5194576.stm"},{"label":"Wikipedia — Suez Crisis","url":"https://en.wikipedia.org/wiki/Suez_Crisis"}],"front":null},{"historical_option_index":0,"date":"٢٩ أكتوبر ١٩٥٦","title":"العدوان الثلاثي: سيناء","body":"في ٢٩ أكتوبر ١٩٥٦ نزلت قوات إسرائيلية في سيناء وهاجمت المواقع المصرية، وبريطانيا وفرنسا بعتوا إنذارًا لمصر. الجيش المصري قاتل في سيناء، والقرار الصعب كان إزاي يوازن بين القتال والانسحاب للقناة قبل ما يتقطع عليه الطريق.","options":[{"text":"قاتل في سيناء واسحب للقناة في نفس الوقت","historical":true,"effects":{"army":6,"stability":2,"diplomacy":-2},"outcome":"الوحدات قاتلت في أم كتف ورفح، والانسحاب المنظم أنقذ جزء كبير من الجيش للدفاع عن القناة."},{"text":"ثبّت الجيش في سيناء لحد آخر طلقة","historical":false,"effects":{"army":-8,"stability":4,"influence":3,"divergence":1},"outcome":"التثبيت بلا خط انسحاب معناه خسارة الوحدات كلها، والقناة كانت هتفضل من غير جيش يدافع عنها."},{"text":"اسحب كل القوات للقناة من أول يوم","historical":false,"effects":{"army":2,"stability":-4,"diplomacy":2,"divergence":1},"outcome":"الانسحاب من غير قتال بيحفظ الوحدات، لكنه بيسيب سيناء من غير مقاومة وبيدّي المهاجم وقت أكتر."}],"what_happened":"في ٢٩ أكتوبر ١٩٥٦ هاجمت إسرائيل سيناء، وأخذت أم كتف وأبو عجيلة ورفح والعريش، ووصلت للقناة. والجيش المصري انسحب بمعظم وحداته للقناة وقاتل في مواقع ثابتة.","sources":[{"label":"Steven's Balagan — Timeline for the 1956 Arab-Israeli War","url":"https://balagan.info/timeline-for-the-1956-arab-israeli-war"},{"label":"UN Peacekeeping — UNEF I background","url":"https://peacekeeping.un.org/sites/default/files/past/unef1backgr1.html"}],"front":34.05},{"historical_option_index":0,"date":"٥ نوفمبر ١٩٥٦","title":"بورسعيد: الإنزال","body":"في فجر ٥ نوفمبر ١٩٥٦ نزلت قوات بريطانية وفرنسية في بورسعيد: نحو ٦٦٨ مظلي بريطاني في مطار الجَميل و٤٧٠ مظلي فرنسي على كوبري الرسوة. المدينة ملهاش حامية كبيرة، واللي وقف في وش الإنزال كان الجيش والمقاومة الشعبية والمدنيين.","options":[{"text":"سلّح المقاومة الشعبية في الأحياء","historical":true,"effects":{"stability":6,"capital":-6,"influence":4},"outcome":"المقاومة الشعبية قاتلت في الشوارع، والمدينة ما سلمتش بسرعة، والخسائر المدنية كانت غالية."},{"text":"أخلِ المدنيين من المدينة الأول","historical":false,"effects":{"stability":4,"capital":-4,"army":2},"outcome":"الإخلاء بيقلل الخسائر، لكنه بيسيب المدينة فاضية في وش الإنزال وبيدّي صورة إن الناس سابت البلد."},{"text":"اطلب وقف نار فوري من مجلس الأمن","historical":false,"effects":{"diplomacy":6,"stability":-2,"influence":-2,"divergence":1},"outcome":"مجلس الأمن كان معطّل بالفيتو البريطاني والفرنسي، والملف راح للجمعية العامة، ووقف النار جالهم من هناك مش من المجلس."}],"what_happened":"الإنزال في بورسعيد بدأ في ٥ نوفمبر ١٩٥٦، والمدينة وقعت، ووقف إطلاق النار دخل حيز التنفيذ في ٧ نوفمبر. قوات الطوارئ الدولية وصلت أول وحداتها في ٢١ نوفمبر.","sources":[{"label":"BBC — Timeline: The Suez Crisis","url":"http://news.bbc.co.uk/2/hi/middle_east/5194576.stm"}],"front":32.3},{"historical_option_index":0,"date":"٧ نوفمبر ١٩٥٦","title":"وقف النار والانسحاب","body":"وقف إطلاق النار دخل حيز التنفيذ في ٧ نوفمبر ١٩٥٦، وبريطانيا وفرنسا بدأوا الانسحاب تحت ضغط أمريكي وسوفييتي. إسرائيل فضلت في سيناء وغزة، والانسحاب منها اتربط بقوات طوارئ دولية على الحدود.","options":[{"text":"اقبل قوات الطوارئ على الحدود واسحب الجيش للقناة","historical":true,"effects":{"diplomacy":8,"stability":4},"outcome":"قوات الطوارئ الدولية (UNEF) انتشرت على الحدود، والانسحاب الإسرائيلي اكتمل في ٨ مارس ١٩٥٧."},{"text":"ارفض أي قوات أجنبية على الأرض المصرية","historical":false,"effects":{"diplomacy":-6,"stability":6,"influence":4,"divergence":1},"outcome":"الرفض مبدئي ومنطقي، لكنه كان هيطوّل وجود القوات الإسرائيلية في سيناء وغزة من غير حاجز بينها وبين القناة."},{"text":"سلّم الملف للجامعة العربية","historical":false,"effects":{"diplomacy":2,"stability":-2,"influence":-2,"divergence":1},"outcome":"الملف ده كان في إيد الأمم المتحدة، والجامعة العربية مكانت هتقدر تفرض انسحاب على دولة محتلة."}],"what_happened":"وقف إطلاق النار في ٧ نوفمبر ١٩٥٦، والقوات البريطانية والفرنسية خرجت من القناة في ديسمبر ١٩٥٦، وقوات الطوارئ الدولية انتشرت في يناير وفبراير ١٩٥٧، والانسحاب الإسرائيلي من سيناء وغزة اكتمل في ٨ مارس ١٩٥٧.","sources":[{"label":"UN Peacekeeping — UNEF I background","url":"https://peacekeeping.un.org/sites/default/files/past/unef1backgr1.html"},{"label":"BBC — Timeline: The Suez Crisis","url":"http://news.bbc.co.uk/2/hi/middle_east/5194576.stm"}],"front":null}]};
 
 </script>
 <script>
-window.DATA=window.DATA||{};window.DATA['map_cities']={"bounds":{"lon0":30.5,"lon1":35.9,"lat0":26.6,"lat1":33.6},"projection":"web mercator, longitude linear, latitude mercator","cities":[{"name":"القاهرة","lat":30.04,"lon":31.24,"label_size":18},{"name":"الإسماعيلية","lat":30.6,"lon":32.27,"label_size":12,"side":"left","dx":-6,"dy":-14},{"name":"بورسعيد","lat":31.26,"lon":32.3,"label_size":13,"side":"left","dx":-4},{"name":"السويس","lat":29.97,"lon":32.55,"label_size":12,"side":"right","dx":22,"dy":34},{"name":"القنطرة","lat":30.85,"lon":32.32,"label_size":12,"side":"left"},{"name":"العريش","lat":31.13,"lon":33.8,"label_size":13},{"name":"رفح","lat":31.29,"lon":34.25,"label_size":12},{"name":"أم كتف","lat":30.85,"lon":34.05,"label_size":12},{"name":"الطور","lat":28.24,"lon":33.62,"label_size":11},{"name":"شرم الشيخ","lat":27.86,"lon":34.33,"label_size":12},{"name":"رأس سدر","lat":29.6,"lon":32.7,"label_size":11},{"name":"أبو زنيمة","lat":29.05,"lon":33.1,"label_size":11}],"coast_road_order":["رفح","العريش","القنطرة","الإسماعيلية","القاهرة"],"note":"حملة ١٩٥٦: إطار القناة وسيناء على نفس الكود ونفس خط الساحل."};
+window.DATA=window.DATA||{};window.DATA['map_cities']={"bounds":{"lon0":30.5,"lon1":35.9,"lat0":26.6,"lat1":33.6},"projection":"web mercator, longitude linear, latitude mercator","cities":[{"name":"القاهرة","lat":30.04,"lon":31.24,"label_size":20,"side":"left","dx":-10,"dy":4},{"name":"الإسماعيلية","lat":30.6,"lon":32.27,"label_size":17,"side":"left","dx":-8,"dy":-16},{"name":"بورسعيد","lat":31.26,"lon":32.3,"label_size":17,"side":"left","dx":-6,"dy":6},{"name":"السويس","lat":29.97,"lon":32.55,"label_size":17,"side":"right","dx":14,"dy":20,"ink":"light"},{"name":"القنطرة","lat":30.85,"lon":32.32,"label_size":16,"side":"left","dx":-6,"dy":-4},{"name":"العريش","lat":31.13,"lon":33.8,"label_size":17,"side":"right","dx":6,"dy":8},{"name":"رفح","lat":31.29,"lon":34.25,"label_size":16,"side":"right","dx":6,"dy":6},{"name":"أم كتف","lat":30.85,"lon":34.05,"label_size":16,"side":"right","dx":8,"dy":-6},{"name":"الطور","lat":28.24,"lon":33.62,"label_size":15,"side":"right","dx":8,"dy":4},{"name":"شرم الشيخ","lat":27.86,"lon":34.33,"label_size":17,"side":"left","dx":-8,"dy":10,"ink":"light"},{"name":"رأس سدر","lat":29.6,"lon":32.7,"label_size":15,"side":"right","dx":8,"dy":0},{"name":"أبو زنيمة","lat":29.05,"lon":33.1,"label_size":15,"side":"right","dx":8,"dy":-2}],"coast_road_order":["رفح","العريش","القنطرة","الإسماعيلية","القاهرة"],"note":"حملة ١٩٥٦: إطار القناة وسيناء على نفس الكود ونفس خط الساحل."};
 
 </script>
 <script>
@@ -437,13 +427,10 @@ window.DATA=window.DATA||{};window.DATA['progression']={"ranks":["ملازم","�
 
 </script>
 <script>
-window.DATA=window.DATA||{};window.DATA['coast']={"bounds":{"lon0":29.5,"lon1":35.9,"lat0":26.6,"lat1":33.6},"source":"Natural Earth 1:10m coastline (public domain) + خطوط الخلجان والقناة مرسومة للإطار","lines":[[[30.9,31.42],[31.15,31.38],[31.45,31.36],[31.75,31.28],[32.05,31.22],[32.3,31.26],[32.6,31.22],[33.0,31.15],[33.4,31.1],[33.8,31.13],[34.05,31.2],[34.25,31.29],[34.6,31.36],[34.95,31.52],[35.2,31.75],[35.45,32.05],[35.65,32.45],[35.85,32.85]]],"seas":[[[32.56,29.95],[32.62,29.78],[32.78,29.58],[33.02,29.4],[33.22,29.05],[33.42,28.65],[33.56,28.25],[33.66,27.85],[33.8,27.92],[33.74,28.22],[33.6,28.62],[33.44,29.02],[33.24,29.42],[33.04,29.62],[32.88,29.8],[32.64,29.98]],[[34.62,29.55],[34.57,29.25],[34.52,28.85],[34.47,28.45],[34.37,28.08],[34.22,27.9],[34.05,27.86],[34.18,28.12],[34.28,28.48],[34.38,28.88],[34.43,29.25],[34.48,29.52]],[[32.95,26.6],[35.9,26.6],[35.9,28.0],[35.3,27.98],[34.9,27.95],[34.62,27.95],[34.4,27.9],[34.25,27.73],[34.05,27.72],[33.85,27.78],[33.66,27.85],[33.4,27.6],[33.15,27.25],[32.98,26.9]]],"canal":[{"name":"قناة السويس","pts":[[32.3,31.26],[32.27,30.85],[32.27,30.6],[32.42,30.3],[32.55,29.97]]}],"canal_label":"قناة السويس","passes":[{"name":"متلا","lon":32.55,"lat":30.02,"side":"left","dy":-18},{"name":"الجدي","lon":32.9,"lat":29.99,"side":"right","dy":-12},{"name":"","lon":32.95,"lat":29.87}],"passes_label":"ممر","roads":[["السويس","رأس سدر","أبو زنيمة","الطور","شرم الشيخ"]],"coast_label_lat":31.05,"label_rows":[86,144],"front_label":false};
+window.DATA=window.DATA||{};window.DATA['coast']={"bounds":{"lon0":29.5,"lon1":35.9,"lat0":26.6,"lat1":33.6},"source":"Natural Earth 1:10m coastline (public domain) + خطوط الخلجان والقناة مرسومة للإطار","lines":[[[30.9,31.42],[31.15,31.38],[31.45,31.36],[31.75,31.28],[32.05,31.22],[32.3,31.26],[32.6,31.22],[33.0,31.15],[33.4,31.1],[33.8,31.13],[34.05,31.2],[34.25,31.29],[34.6,31.36],[34.95,31.52],[35.2,31.75],[35.45,32.05],[35.65,32.45],[35.85,32.85]]],"seas":[[[32.56,29.95],[32.62,29.78],[32.78,29.58],[33.02,29.4],[33.22,29.05],[33.42,28.65],[33.56,28.25],[33.66,27.85],[33.8,27.92],[33.74,28.22],[33.6,28.62],[33.44,29.02],[33.24,29.42],[33.04,29.62],[32.88,29.8],[32.64,29.98]],[[34.62,29.55],[34.57,29.25],[34.52,28.85],[34.47,28.45],[34.37,28.08],[34.22,27.9],[34.05,27.86],[34.18,28.12],[34.28,28.48],[34.38,28.88],[34.43,29.25],[34.48,29.52]],[[32.95,26.6],[35.9,26.6],[35.9,28.0],[35.3,27.98],[34.9,27.95],[34.62,27.95],[34.4,27.9],[34.25,27.73],[34.05,27.72],[33.85,27.78],[33.66,27.85],[33.4,27.6],[33.15,27.25],[32.98,26.9]]],"canal":[{"name":"قناة السويس","pts":[[32.3,31.26],[32.27,30.85],[32.27,30.6],[32.42,30.3],[32.55,29.97]]}],"canal_label":"قناة السويس","passes":[{"name":"متلا","lon":32.55,"lat":30.02,"side":"left","dy":-18},{"name":"الجدي","lon":32.9,"lat":29.99,"side":"right","dy":-12},{"name":"","lon":32.95,"lat":29.87}],"passes_label":"ممر","roads":[["السويس","رأس سدر","أبو زنيمة","الطور","شرم الشيخ"]],"coast_label_lat":31.05,"label_rows":[86,144],"front_label":false,"height":720};
 
 </script>
 <script>
-/* المعارك: نفس الساحل الحقيقي ونفس العدادات الستة.
-الأرقام التاريخية هنا من سجل الحملة نفسه (data/campaign.js) ومصادره.
-أرقام القوة والإمداد مؤشرات لعب من ٠ إلى ١٠٠، مش خسائر. */
 window.DATA = window.DATA || {};
 window.DATA['battles'] = [{"turn":8,"title":"أم كتف وأبو عجيلة","date":"٣١ أكتوبر ١٩٥٦","lon0":33.5,"lon1":34.8,"lat0":30.1,"lat1":31.6,"front":34.05,"axis":{"name":"الفرقة المدرعة السابعة الإسرائيلية","strength":100,"supply":72},"allied":{"name":"اللواء الثاني المصري","strength":62,"supply":58},"rounds":3,"historical":0,"axis_drain":12,"stall_at":22,"win_at":70,"collapse_at":14,"orders":[{"text":"ثبّت الدفاعات في أم كتف","supply":14,"state":{"capital":-4,"stability":-2}},{"text":"ادعم بالمدفعية من العريش","supply":9,"state":{"capital":-6,"army":-2}},{"text":"اسحب الكتيبة قبل ما يتقفل الطريق","supply":-8,"state":{"army":2,"stability":-2}}],"win":{"head":"الموقع صمد أكتر من المتوقع","body":"أم كتف قاومت يومين، والهجوم اضطر يلتف حولها ويستهلك وقت. الوحدات اللي انسحبت منظمة وصلت القناة وعملت خط دفاع تاني."},"lose":{"head":"الطريق اتقفل على اللواء","body":"الوحدات اتحاصرت في الموقع، والانسحاب بقى متأخر، والطريق للقناة بقى مفتوح من غير حاجز."}},{"turn":9,"title":"إنزال بورسعيد","date":"٥ نوفمبر ١٩٥٦","lon0":31.9,"lon1":32.8,"lat0":30.9,"lat1":31.7,"front":32.3,"axis":{"name":"قوة الإنزال البريطانية والفرنسية","strength":100,"supply":84},"allied":{"name":"حامية بورسعيد والمقاومة الشعبية","strength":46,"supply":52},"rounds":3,"historical":0,"axis_drain":10,"stall_at":24,"win_at":68,"collapse_at":15,"orders":[{"text":"سلّح المقاومة الشعبية في الأحياء","supply":12,"state":{"capital":-5,"stability":4}},{"text":"انقل الحامية على كوبري الرسوة","supply":8,"state":{"capital":-3,"army":2}},{"text":"أخلِ المدنيين من شارع الجمهورية","supply":-6,"state":{"stability":4,"capital":-4}}],"win":{"head":"المدينة ما سلمتش بسرعة","body":"الإنزال خد وقت أطول من المتوقع، والمقاومة في الشوارع خلت السيطرة على المدينة مسألة أيام، وجات قوات الطوارئ الدولية بعد كده."},"lose":{"head":"بورسعيد وقعت في يوم","body":"القوات المهاجمة سيطرت على المدينة بسرعة، والمقاومة اتحاصرت في أحياء قليلة، والخسائر المدنية كانت كبيرة."}}]
 DATA['news'] = {"main":[{"h":"الجيش يتحرك في ليلة واحدة","s":"بيان محمد نجيب الأول: الجيش بيتصرف لمصلحة البلاد","b":"في ليلة ٢٢-٢٣ يوليو ١٩٥٢ سيطَر ضباط من الجيش على القيادة العامة ومقرات الجيش في القاهرة، وصدر البيان الأول صباح ٢٣ يوليو بصوت محمد نجيب. الحركة ما لاقتش مقاومة من الجيش نفسه، والملك فاروق خرج من مصر في ٢٦ يوليو على اليخت المحروسة.","bh":"الشارع","bb":"الناس خرجت في شوارع القاهرة تهلل، والحركة اتقابلت بتأييد شعبي واسع."},{"h":"الجمهورية بدل الملكية","s":"إلغاء الملكية وإعلان محمد نجيب رئيسًا للجمهورية","b":"في ١٨ يونيو ١٩٥٣ أُلغيت الملكية في مصر وأُعلنت الجمهورية، وبقى محمد نجيب رئيسًا. القوات البريطانية كانت لسه في منطقة القناة، والاتفاق على الجلاء ما كانش اتوقّع بعد.","bh":"اللافتة","bb":"أسماء الشوارع والميادين اللي كانت باسم الملك اتغيّرت في القاهرة والإسكندرية."},{"h":"اتفاقية الجلاء: بريطانيا تخرج من القناة","s":"توقيع في القاهرة، والجلاء الكامل بعد عشرين شهرًا","b":"اتفاقية ١٩ أكتوبر ١٩٥٤ نصّت على إلغاء معاهدة ١٩٣٦ وجلاء القوات البريطانية من منطقة القناة خلال ٢٠ شهرًا، ووقّعها عبد الناصر من الجانب المصري. الجلاء اكتمل في يونيو ١٩٥٦، وآخر جندي بريطاني خرج من بورسعيد.","bh":"آخر كتيبة","bb":"بعد ٧٤ سنة من الاحتلال، القناة بقت بإدارة مصرية بالكامل."},{"h":"حلف بغداد: ومصر تقول لأ","s":"العراق وتركيا يوقّعان، والقاهرة ترفض الانضمام","b":"في ٢٤ فبراير ١٩٥٥ وُقّع الحلف بين العراق وتركيا، وانضمّت له بعدها بريطانيا وباكستان وإيران. مصر رفضت الانضمام وشافت فيه استمرار للوصاية العسكرية على المنطقة.","bh":"الرد المصري","bb":"القاهرة فضّلت تقوّي جيشها باتفاق سلاح بديل بدل ما تدخل الحلف."},{"h":"باندونغ: آسيا وأفريقيا تتكلم بصوت واحد","s":"٢٩ دولة من غير الغرب، ومصر في الصف الأول","b":"مؤتمر باندونغ عُقد في إندونيسيا من ١٨ لـ ٢٤ أبريل ١٩٥٥ بمشاركة ٢٩ دولة. عبد الناصر كان من أبرز الوجوه، والمؤتمر خرج بقرارات ضد الاستعمار وبحق تقرير المصير.","bh":"الصورة","bb":"صورة ناصر بين نهرو وسوكارنو لفتت نظر الصحافة العالمية."},{"h":"صفقة السلاح: مصر تشتري من الشرق","s":"إعلان عبد الناصر من الإسكندرية: أسلحة مقابل قطن","b":"في ٢٧ سبتمبر ١٩٥٥ أعلن عبد الناصر صفقة أسلحة مع تشيكوسلوفاكيا، اتدفعت بالقطن والأرز على دفعات. الصفقة كسرت احتكار السلاح الغربي على المنطقة.","bh":"التمويل","bb":"مصر ما دفعتش نقدًا من الخزينة، والقطن هو اللي شال تمن السلاح."},{"h":"أمريكا تسحب تمويل السد العالي","s":"واشنطن تلغي عرضها، والرد المصري جه بعد أسبوع","b":"في ١٩ يوليو ١٩٥٦ سحبت الولايات المتحدة عرضها بتمويل السد العالي، وبريطانيا عملت نفس الشيء بعدها. السد كان المشروع اللي مصر بتحوّل بيه النيل لكهرباء وأرض زراعية.","bh":"البنك الدولي","bb":"البنك الدولي كان مربوط بالعرض الأمريكي، وانسحب معه."},{"h":"تأميم قناة السويس","s":"عبد الناصر يعلن من الإسكندرية: القناة بقت مصرية","b":"في خطاب ٢٦ يوليو ١٩٥٦ في الإسكندرية أعلن عبد الناصر تأميم شركة قناة السويس، وتجمّدت أسهم الشركة في بورصات لندن وباريس. بريطانيا وفرنسا شافوا الخطوة تهديد لمصالحهم.","bh":"العائد","bb":"رسوم القناة كانت أهم مصدر عملة صعبة لمصر في الخمسينيات."},{"h":"العدوان الثلاثي: إسرائيل تضرب سيناء","s":"إنزال بالمظلات، وقوات بتتقدم ناحية القناة","b":"في ٢٩ أكتوبر ١٩٥٦ هاجمت إسرائيل سيناء، وبعدها بيومين بدأت بريطانيا وفرنسا ضربات جوية على مطارات مصر. القوات المصرية في سيناء انسحبت ناحية القناة بأوامر من القيادة.","bh":"الأمم المتحدة","bb":"مجلس الأمن اتجمّد بالفيتو، والقضية راحت للجمعية العامة."},{"h":"بورسعيد: إنزال على المدينة","s":"مقاومة شعبية في الشوارع، والمدينة في وش الأسطول","b":"الإنزال في بورسعيد بدأ في ٥ نوفمبر ١٩٥٦ بمظليين بريطانيين وفرنسيين، والمدينة قاومت بمدنيين مسلحين. آلاف الأهالي سابوا المدينة ناحية الإسماعيلية والقاهرة.","bh":"الوقف","bb":"وقف إطلاق النار جه في ٧ نوفمبر بعد ضغط دولي وأممي."},{"h":"وقف النار وقوات الطوارئ","s":"قرار أممي بنشر قوات، والانسحاب على مراحل","b":"في ٧ نوفمبر ١٩٥٦ وقف إطلاق النار، وقرار الجمعية العامة شكّل قوة طوارئ أممية. الانسحاب البريطاني والفرنسي اكتمل في ديسمبر ١٩٥٦، وإسرائيل انسحبت من سيناء في مارس ١٩٥٧.","bh":"الخسارة","bb":"أهالي بورسعيد دفعوا التمن الأكبر، وأجزاء من المدينة اتدمّرت."}],"side":[["البيان","البيان الأول صدر صباح ٢٣ يوليو ١٩٥٢ بصوت محمد نجيب."],["الأسر","الملك فاروق خرج من مصر في ٢٦ يوليو ١٩٥٢، ومات في المنفى سنة ١٩٦٥."],["المدة","الجلاء الكامل كان بعد ٢٠ شهرًا من توقيع الاتفاقية."],["الأعضاء","الحلف ضمّ العراق وتركيا وبريطانيا وباكستان وإيران، ومقرّه بغداد."],["الدول","٢٩ دولة شاركت في مؤتمر باندونغ، أغلبها لسه خارجة من استعمار."],["الدفع","الأسلحة اتدفعت بالقطن والأرز على دفعات من نهاية ١٩٥٥."],["البنك","البنك الدولي انسحب مع العرض الأمريكي، والسد وقف على تمويله."],["البورصة","أسهم شركة القناة تجمّدت في بورصات لندن وباريس بعد التأميم."],["سيناء","القوات المصرية انسحبت من سيناء بأوامر من القيادة، والدفاع اتركّز على القناة."],["التاريخ","الإنزال في بورسعيد بدأ في ٥ نوفمبر ١٩٥٦."],["القرار","قرار الجمعية العامة ١٠٠١ (ES-I) في ٥ نوفمبر ١٩٥٦ أسّس قوة الطوارئ."]],"extra":[]};;
@@ -467,8 +454,6 @@ influence: 0, capital: START.capital, turn: 0
 var choice = null, causes = [], lastDelta = null;
 var META = (C && C.meta) || {};
 var SAVE_KEY = "masarat_run_" + (META.save_key || "v1"), SAVE_TAG = "MASARAT:";
-/* الهوست بيشغّل اللعبة في إطار sandbox من غير allow-same-origin، فالتخزين بيتقفل.
-بنحاول localStorage وبعده sessionStorage وبعده window.name (ده اللي بيفضل شغال) */
 function storeWrite(s) {
 try { localStorage.setItem(SAVE_KEY, s); return; } catch (e) {}
 try { sessionStorage.setItem(SAVE_KEY, s); return; } catch (e) {}
@@ -523,7 +508,6 @@ st.influence = Math.max(0, st.influence);
 function svg(tag, a, t) { var n = document.createElementNS(NS, tag); for (var k in a) n.setAttribute(k, a[k]); if (t != null) n.textContent = t; return n; }
 function show(id) { ["desk", "room", "mapTable", "battle", "notebook", "street", "report"].forEach(function (s) { document.getElementById(s).classList.toggle("hidden", s !== id); }); window.scrollTo(0, 0); }
 
-/* ---------- drawn pieces ---------- */
 function cityBlock(x, y, w, h, tone) {
 var g = svg("g", {});
 g.appendChild(svg("rect", { x: x, y: y, width: w, height: h, fill: tone, stroke: "#2A2320", "stroke-width": 2 }));
@@ -533,9 +517,6 @@ g.appendChild(svg("rect", { x: x + 8 + c * 26, y: y + 12 + r * 34, width: 12, he
 return g;
 }
 
-/* ---------- ١ المكتب ---------- */
-/* المكتب بيتقصّر على قد محتواه: الورقة، وبعدها كارت الملف، وبعدها الدفاتر —
-عشان زرار البدء يبان في أول شاشة من غير سكرول */
 function layoutDesk() {
 var desk = document.getElementById("desk");
 if (!desk || desk.classList.contains("hidden")) return;
@@ -580,8 +561,6 @@ show("desk");
 layoutDesk();
 }
 
-/* ---------- ٢ الغرفة ---------- */
-/* الخبر بصيغة الصحافة: لكل دور نسخة إخبارية مستقلة عن نسخة الرواية */
 var NEWS_D = [{"h": "مصر وبريطانيا توقّعان معاهدة الصداقة والتحالف في لندن", "s": "المعاهدة تنهي الاحتلال رسميًا وتحتفظ لبريطانيا بقوات في منطقة القناة", "b": "وقّعت مصر وبريطانيا في لندن معاهدة صداقة وتحالف، تعترف فيها بريطانيا باستقلال مصر وتُنهي الاحتلال رسميًا. وتحتفظ بريطانيا بقوات في منطقة قناة السويس لا تزيد على عشرة آلاف جندي وأربعمئة طيار في وقت السلم، وبحق إعادة قواتها إذا نشبت حرب. وتلتزم مصر بتقديم التسهيلات والمواصلات والموانئ.", "bh": "العرش", "bb": "توفي الملك فؤاد في أبريل الماضي، وجلس على العرش ابنه فاروق، وعاد الوفد إلى الحكم."}, {"h": "اتفاق مونترو يلغي الامتيازات الأجنبية", "s": "المحاكم المختلطة تُلغى تدريجيًا، ومصر تتولى القضاء لكل من على أرضها", "b": "وُقّع في مونترو بسويسرا اتفاق إلغاء الامتيازات الأجنبية في مصر. وتُلغى المحاكم المختلطة التي كانت تحكم الأجانب على أرض مصر تدريجيًا، وتصبح مصر لأول مرة مسؤولة عن القضاء لكل من يقيم على أرضها. ويدخل الاتفاق حيز التنفيذ في أكتوبر ١٩٣٧.", "bh": "ملف قديم", "bb": "المحاكم المختلطة استمرت في العمل خلال فترة انتقالية، ولم تنتهِ إلا سنة ١٩٤٩."}, {"h": "الحرب في أوروبا... ومصر تقطع علاقاتها بألمانيا دون إعلان حرب", "s": "الحكومة تصادر أملاك الألمان تحت حراسة قضائية وتتمسك بالحياد العسكري", "b": "أعلنت بريطانيا وفرنسا الحرب على ألمانيا. وقطعت الحكومة المصرية علاقاتها بألمانيا وصادرت أملاك الألمان تحت حراسة قضائية، ولم تعلن حربًا. وتلتزم مصر بمعاهدة ١٩٣٦ بتقديم التسهيلات، لكنها غير ملزمة بإرسال جيشها خارج أرضها.", "bh": "الموقف الرسمي", "bb": "القاهرة تصف موقفها بالحياد، وبريطانيا تطلب التسهيلات لا الجنود."}, {"h": "قوات إيطالية تعبر الحدود إلى الأراضي المصرية", "s": "سلوّم تسقط، وسيدي براني في ١٦ سبتمبر، والقاهرة تقترب من الجبهة", "b": "عبرت قوات إيطالية من ليبيا إلى الأراضي المصرية في ١٣ سبتمبر، وأخذت سلوّم، ووصلت سيدي براني في ١٦ سبتمبر. وتقدمت القوات في الصحراء الغربية قبل أن يتوقف هجومها. والجيش المصري لم يدخل القتال.", "bh": "من لندن", "bb": "الجيش البريطاني في مصر يستعد للرد، والهجوم الإيطالي توقف قبل الدلتا."}, {"h": "دبابات بريطانية تحاصر قصر عابدين", "s": "إنذار السفير البريطاني: حكومة النحاس أو التنازل عن العرش", "b": "قبل الفجر حاصرت دبابات ومشاة بريطانية قصر عابدين، وسلّم السفير البريطاني للملك فاروق إنذارًا: يعيّن النحاس باشا رئيسًا للوزراء أو يتنازل عن العرش. وسمع سكان القاهرة دبابات في الشوارع. ورضخ الملك في اليوم نفسه، وعيّن النحاس باشا.", "bh": "القصر", "bb": "الملك بقي على العرش، لكنه خرج من الأزمة أضعف مما دخلها."}, {"h": "طبرق تسقط في يوم واحد", "s": "نحو ٢٥ ألف أسير، والمحور يقف على الحدود المصرية", "b": "سقطت طبرق في ٢١ يونيو بعد قتال يوم واحد، ووقع في الأسر نحو ٢٥ ألف جندي. ووقف المحور على الحدود المصرية، وعاشت القاهرة أيامًا من القلق: سفارات تحرق أوراقها، وقطارات مزدحمة إلى فلسطين.", "bh": "في الأسبوع نفسه", "bb": "الجيش الثامن ينسحب إلى خط العلمين ويستعد للدفاع عليه."}, {"h": "الجبهة تثبت عند العلمين", "s": "تقدم المحور يتوقف على أرض مصرية بعد شهر من القتال", "b": "ثبّت البريطانيون خطًا عند العلمين بين البحر شمالًا ومنخفض القطارة جنوبًا. وانتهت المعركة الأولى بوقف تقدم المحور، وبقيت الجبهة على أرض مصرية.", "bh": "الخط", "bb": "الخط يمتد من البحر إلى المنخفض، ولا يمكن الالتفاف حوله من الجنوب."}, {"h": "٩٠٠ مدفع تفتح النار في العلمين", "s": "الهجوم بدأ في التاسعة وأربعين دقيقة مساءً", "b": "فتحت نحو ٩٠٠ مدفع نيرانها في اللحظة نفسها عند التاسعة وأربعين دقيقة مساءً، وبدأت المشاة بعدها تفتح ممرات في حقول الألغام. واستمر القتال من ٢٣ أكتوبر إلى ٤ نوفمبر.", "bh": "القادة", "bb": "الجيش الثامن بقيادة مونتجمري، وقوات المحور بقيادة رومل."}, {"h": "المحور ينسحب من العلمين ومصر تخرج من خطر الاحتلال", "s": "١٢ يومًا من القتال تنتهي بانسحاب المحور غربًا", "b": "بعد ١٢ يومًا من القتال انسحب المحور من العلمين غربًا، وخرجت مصر من خطر الاحتلال المباشر. وخسائر الجيش الثامن نحو ١٣٥٦٠ جنديًا، وخسائر المحور أضعاف ذلك ومعها أسرى بالآلاف. والجيش المصري لم يقاتل في المعركة.", "bh": "بعد المعركة", "bb": "القاهرة بقيت قاعدة خلفية للجيش الثامن حتى آخر الحرب."}, {"h": "مصر تعلن الحرب على ألمانيا واليابان", "s": "مجلس النواب يوافق في جلسة مغلقة، ورئيس الوزراء يُغتال في ممر البرلمان", "b": "عرض رئيس الوزراء أحمد ماهر باشا على مجلس النواب إعلان الحرب على ألمانيا واليابان، ووافق المجلس في جلسة مغلقة. وبينما كان يخرج إلى مجلس الشيوخ في ممر البرلمان أُطلق عليه الرصاص ومات. وأعلنت الحكومة التي بعده الحرب في ٢٦ فبراير.", "bh": "من الأسبوع نفسه", "bb": "في ٢٢ مارس وُقّع ميثاق جامعة الدول العربية في القاهرة."}]
 var NEWS = (window.DATA['news'] && DATA['news'].main) || NEWS_D;;
 
@@ -713,20 +692,16 @@ saveGame();
 renderMap();
 }
 
-/* ---------- ٣ طاولة الخريطة ---------- */
-var B = M.bounds, W = 1000, H = 520;
+var B = M.bounds, W = 1000, H = (CO && CO.height) || 520;
 function merc(lat) { var r = lat * Math.PI / 180; return Math.log(Math.tan(Math.PI / 4 + r / 2)); }
 var m0 = merc(B.lat1), m1 = merc(B.lat0);
 function px(lon) { return (lon - B.lon0) / (B.lon1 - B.lon0) * W; }
 function py(lat) { return (merc(lat) - m0) / (m1 - m0) * H; }
 
-/* إطار الخريطة: الشرق هو الإطار الحالي. الإطار الغربي (طبرق - بنغازي - درنة)
-محجوز لفصول الصحراء، وبيشتغل بنفس العدادات الستة من غير أي تغيير في التصميم. */
 var MAP_FRAMES = (META.frames && META.frames.length) ? META.frames : [
 { id: "east", label: "مصر", lon0: 23.0, lon1: 34.0, names: { "طبرق": 1, "السلوم": 1, "العلمين": 1, "الإسكندرية": 1, "بورسعيد": 1, "القاهرة": 1 } },
 { id: "west", label: "برقة وليبيا", lon0: 18.0, lon1: 26.0, names: { "طبرق": 1, "درنة": 1, "بنغازي": 1, "البردية": 1, "السلوم": 1 } }
 ];
-/* زراير الإطارات بتتبني من البيانات: حملة بإطار واحد بيبقى عندها زرار واحد */
 (function () {
 var box = document.getElementById("m-frames");
 if (!box) return;
@@ -775,7 +750,11 @@ var lines = CO.lines || [];
 lines.forEach(function (ln) {
 var pts = ln.slice().sort(function (a, b) { return a[0] - b[0]; });
 if (pts.length < 2) return;
-if (pts[pts.length - 1][0] - pts[0][0] < 0.4) return;
+var lonSpan = pts[pts.length - 1][0] - pts[0][0];
+if (lonSpan < 0.4) return;
+var la = 90, lb = -90;
+ln.forEach(function (q) { if (q[1] < la) la = q[1]; if (q[1] > lb) lb = q[1]; });
+if (lb - la > lonSpan) return;
 var d = "M " + px(pts[0][0]).toFixed(1) + " " + py(pts[0][1]).toFixed(1);
 pts.forEach(function (p) { d += " L " + px(p[0]).toFixed(1) + " " + py(p[1]).toFixed(1); });
 d += " L " + px(pts[pts.length - 1][0]).toFixed(1) + " 0 L " + px(pts[0][0]).toFixed(1) + " 0 Z";
@@ -818,6 +797,52 @@ if (ftxt.getBBox().x < vx + 6) { ftxt.setAttribute("x", fx + 16); ftxt.setAttrib
 }
 }
 var KEEP = F.names;
+var placedRects = [];
+function rectHits(r) {
+for (var i = 0; i < placedRects.length; i++) {
+var q = placedRects[i];
+if (r.x0 < q.x1 + 5 && r.x1 > q.x0 - 5 && r.y0 < q.y1 + 3 && r.y1 > q.y0 - 3) return true;
+}
+return false;
+}
+var measCtx = (function () { try { var cv = document.createElement("canvas"); return cv.getContext("2d"); } catch (e) { return null; } })();
+function textW(txt, fs) {
+if (measCtx) { measCtx.font = fs + "px Amiri, serif"; return measCtx.measureText(txt).width; }
+return txt.length * fs * 0.5;
+}
+function placeLabel(txt, x, y, fs, pref) {
+var w = textW(txt, fs), hh = fs * 1.55;
+var dx = (pref && pref.dx) || 0, dy = (pref && pref.dy) || 0;
+var base = y + fs * 0.35;
+var c = [];
+if (pref && pref.side === "left") {
+c.push({ x: x - 12 + dx, y: base + dy, a: "start" });
+c.push({ x: x + 12 + dx, y: base + dy, a: "end" });
+} else {
+c.push({ x: x + 12 + dx, y: base + dy, a: "end" });
+c.push({ x: x - 12 + dx, y: base + dy, a: "start" });
+}
+c.push({ x: x, y: y - 10 + dy, a: "middle" });
+c.push({ x: x, y: y + 14 + fs + dy, a: "middle" });
+c.push({ x: x - 10, y: y - 8 + dy, a: "start" });
+c.push({ x: x + 10, y: y - 8 + dy, a: "end" });
+c.push({ x: x - 10, y: y + 12 + fs + dy, a: "start" });
+c.push({ x: x + 10, y: y + 12 + fs + dy, a: "end" });
+c.push({ x: x, y: y - 22 - fs * 0.5 + dy, a: "middle" });
+c.push({ x: x, y: y + 26 + fs * 1.5 + dy, a: "middle" });
+c.push({ x: x - 28, y: base + dy, a: "start" });
+c.push({ x: x + 28, y: base + dy, a: "end" });
+var best = null, bestD = 1e9;
+for (var i = 0; i < c.length; i++) {
+var cand = c[i];
+var x0 = cand.a === "end" ? cand.x : (cand.a === "start" ? cand.x - w : cand.x - w / 2);
+var r = { x0: x0, x1: x0 + w, y0: cand.y - hh * 0.78, y1: cand.y + hh * 0.24 };
+if (!rectHits(r)) { placedRects.push(r); return cand; }
+if (i < bestD) { bestD = i; best = { cand: cand, r: r }; }
+}
+placedRects.push(best.r);
+return best.cand;
+}
 var inView = M.cities.filter(function (c) { return c.lon >= VIEW0 - 0.05 && c.lon <= VIEW1 + 0.05 && KEEP[c.name]; })
 .sort(function (a, b) { return a.lon - b.lon; });
 var ROWS = CO.label_rows || [44, 100], rowEnd = [-1e9, -1e9];
@@ -838,10 +863,10 @@ else if (x - w / 2 < vx + 8) { anchor = "start"; cx2 = Math.max(x + 8, vx + 6); 
 s.appendChild(svg("line", { x1: x, y1: y - 7, x2: cx2, y2: ly + 7, stroke: "#E8D9BE", "stroke-width": 1.5, "stroke-dasharray": "3 4", opacity: 0.5 }));
 s.appendChild(svg("text", { x: cx2, y: ly, "text-anchor": anchor, fill: "#E8D9BE", "font-size": fs, "font-family": "Amiri,serif", "paint-order": "stroke", stroke: "#1E2A45", "stroke-width": 4, "stroke-linejoin": "round" }, c.name));
 } else {
-var left = (c.side === "left");
-var lx = x + (left ? -12 : 12) + (c.dx || 0);
-var ly2 = y + fs * 0.35 + (c.dy || 0);
-s.appendChild(svg("text", { x: lx, y: ly2, "text-anchor": left ? "end" : "start", fill: "#2A2320", "font-size": Math.round(fs * 1.2), "font-family": "Amiri,serif", "paint-order": "stroke", stroke: "#E8D9BE", "stroke-width": 5.5, "stroke-linejoin": "round" }, c.name));
+var dfz = Math.round(fs * 1.2);
+var at = placeLabel(c.name, x, y, dfz, c);
+var light = (c.ink === "light");
+s.appendChild(svg("text", { x: at.x, y: at.y, "text-anchor": at.a, fill: light ? "#EFE2C6" : "#2A2320", "font-size": dfz, "font-family": "Amiri,serif", "paint-order": "stroke", stroke: light ? "#1E2A45" : "#E8D9BE", "stroke-width": light ? 6 : 5.5, "stroke-linejoin": "round" }, c.name));
 }
 });
 M.cities.forEach(function (c) {
@@ -854,8 +879,8 @@ s.appendChild(svg("circle", { cx: x, cy: y, r: big ? 5.5 : 3.5, fill: "#2A2320",
 var x = px(p2.lon), y = py(p2.lat);
 s.appendChild(svg("path", { d: "M " + x + " " + (y - 8) + " L " + (x + 7) + " " + (y + 5) + " L " + (x - 7) + " " + (y + 5) + " Z", fill: "#2A2320", stroke: "#E8D9BE", "stroke-width": 2 }));
 if (!p2.name) return;
-var pl = (p2.side === "left");
-s.appendChild(svg("text", { x: x + (pl ? -13 : 13) + (p2.dx || 0), y: y + 8 + (p2.dy || 0), "text-anchor": pl ? "end" : "start", fill: "#2A2320", "font-size": 22, "font-family": "Amiri,serif", "paint-order": "stroke", stroke: "#E8D9BE", "stroke-width": 5.5, "stroke-linejoin": "round" }, p2.name));
+var pat = placeLabel(p2.name, x, y, 22, p2);
+s.appendChild(svg("text", { x: pat.x, y: pat.y, "text-anchor": pat.a, fill: "#2A2320", "font-size": 22, "font-family": "Amiri,serif", "paint-order": "stroke", stroke: "#E8D9BE", "stroke-width": 5.5, "stroke-linejoin": "round" }, p2.name));
 });
 var lg = document.getElementById("m-legend");
 if (lg && !lg.querySelector(".lg-extra")) {
@@ -895,13 +920,11 @@ statCells(nums, null, "num");
 show("mapTable");
 }
 
-/* ---------- ٤ المعركة ---------- */
 var BAT = (window.DATA && DATA.battles) || [];
 function battleIndex(t) { for (var i = 0; i < BAT.length; i++) if (BAT[i].turn === t) return i; return -1; }
 function battlesFor(t) { var out = []; for (var i = 0; i < BAT.length; i++) if (BAT[i].turn === t) out.push(i); return out; }
 function playedBattle(i) { for (var k = 0; k < hist.b.length; k++) if (hist.b[k].i === i) return true; return false; }
 function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
-/* القرارات المقفولة: القرار محتاج حد أدنى في عداد، والقرار التاريخي مفتوح دايمًا */
 function gateOf(o) {
 if (o.historical) return null;
 var g = o.requires;
@@ -915,9 +938,7 @@ return { key: ck, min: o.cost[ck], why: "قرار زي ده بيتدفع من ر
 return null;
 }
 var CORE = { economy: 1, army: 1, stability: 1, diplomacy: 1 };
-/* مقياس كل عداد: الأربعة الأساسية من ١٠٠، ونفوذ من ٢٠، والخزينة من ٣٠ */
 var SCALE = { economy: 100, army: 100, stability: 100, diplomacy: 100, influence: 20, capital: 30 };
-/* أيقونة لكل عداد، مرسومة بنفس الخط، عشان الستة يتقروا كعيلة واحدة */
 var ICONS = {
 economy: "<path d='M1.5 9.6 L4.5 5.9 L6.4 7.7 L10.4 2.9 M7.9 2.9 H10.4 V5.4'/>",
 army: "<path d='M1.4 2.2 H10.6 V6.1 C10.6 8.5 8.7 10.3 6 10.9 C3.3 10.3 1.4 8.5 1.4 6.1 Z'/>",
@@ -929,9 +950,7 @@ capital: "<path d='M1.6 3.5 H10.4 V8.6 H1.6 Z M6 4.6 A1.3 1.3 0 1 1 6 7.2 A1.3 1
 function icIcon(k) {
 return "<svg viewBox='0 0 12 12' fill='none' stroke='currentColor' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'>" + (ICONS[k] || "") + "</svg>";
 }
-/* مال بيدخل كل دور من الاقتصاد: الحرب بقت مقاولات وتموين وضرايب على أرض مصر */
 function incomeNow() { var e = st.economy || 0; return e >= 70 ? 4 : e >= 55 ? 3 : e >= 40 ? 2 : 1; }
-/* الأربعة الأساسية من ٠ إلى ١٠٠ فبتتعرض بمقياس؛ نفوذ ومال عدّادات فبتفضل أرقام */
 function statCells(box, gateKeys, base) {
 box.innerHTML = "";
 [["economy", "اقتصاد", st.economy], ["army", "جيش", st.army], ["stability", "استقرار", st.stability], ["diplomacy", "دبلوماسية", st.diplomacy], ["influence", "نفوذ", st.influence], ["capital", "مال", st.capital]].forEach(function (p) {
@@ -984,7 +1003,6 @@ bg2.appendChild(svg("stop", { offset: "1", "stop-color": "#DAC5A0" }));
 bdefs.appendChild(bg2);
 s.appendChild(bdefs);
 
-/* الأرض، والبحر فوق الساحل، كله مقصوص على الإطار */
 s.appendChild(svg("rect", { x: x0, y: y0, width: w, height: h, fill: "url(#bland)" }));
 var clip = svg("clipPath", { id: "bclip" });
 clip.appendChild(svg("rect", { x: x0, y: y0, width: w, height: h }));
@@ -1029,7 +1047,6 @@ s.appendChild(svg("text", { x: bx + barW / 2, y: ply + 8.5 * u, "text-anchor": "
 
 var by = {}; M.cities.forEach(function (c) { by[c.name] = c; });
 
-/* الطريق الساحلي داخل الإطار */
 var road = M.coast_road_order.map(function (n) { return by[n]; })
 .filter(function (c) { return c && c.lat > 30.4 && c.lon > b.lon0 - 0.05 && c.lon < b.lon1 + 0.05; });
 if (road.length > 1) {
@@ -1039,7 +1056,6 @@ fill: "none", stroke: "#C08A3E", "stroke-width": 2.4 * u, "stroke-dasharray": (4
 }));
 }
 
-/* المدن: نقطة على الساحل واسمها في البحر */
 var placed = [];
 M.coast_road_order.forEach(function (n) {
 var c = by[n];
@@ -1054,13 +1070,11 @@ s.appendChild(svg("line", { x1: cx, y1: cy2 - 5 * u, x2: lx, y2: ly + 5 * u, str
 s.appendChild(svg("text", { x: lx, y: ly, "text-anchor": "middle", fill: "#E8D9BE", "font-size": 13 * u, "font-family": "Amiri,serif", "paint-order": "stroke", stroke: "#1E2A45", "stroke-width": 2.6 * u, "stroke-linejoin": "round" }, c.name));
 });
 
-/* خط المواجهة */
 var total = (bt.axis.strength + bt.allied.strength) || 1;
 var fx = x0 + w * (0.25 + 0.5 * (bt.axis.strength / total));
 s.appendChild(svg("line", { x1: fx, y1: y0 + h * 0.42, x2: fx, y2: y0 + h * 0.74 + 27 * u, stroke: "#A63A2E", "stroke-width": 11 * u, opacity: 0.13, "stroke-linecap": "round" }));
 s.appendChild(svg("line", { x1: fx, y1: y0 + h * 0.42, x2: fx, y2: y0 + h * 0.74 + 27 * u, stroke: "#A63A2E", "stroke-width": 3.4 * u }));
 
-/* القوتان */
 var cy = y0 + h * 0.74, bw = 54 * u, bh = 34 * u;
 function unitChip(left, fill, strength, name) {
 s.appendChild(svg("rect", { x: left, y: cy - bh / 2, width: bw, height: bh, rx: 3 * u, fill: fill, stroke: "#241E1B", "stroke-width": 1.6 * u }));
@@ -1141,7 +1155,6 @@ function battleOrder(k) {
 var bt = st.bt, b = BAT[bt.i], o = b.orders[k];
 if (orderBlocked(k)) { renderBattle(); return; }
 bt.allied.supply = clamp(bt.allied.supply + (o.supply || 0), 5, 100);
-/* الأمر بيأثر على العدادات مرة واحدة في المعركة، والإمداد بس هو اللي بيتكرر كل جولة */
 bt.used = bt.used || {};
 var pr = orderPrice(o);
 if (pr) {
@@ -1176,7 +1189,6 @@ recordBattle();
 renderBattle();
 }
 
-/* ---------- ٤ الدفتر ---------- */
 function renderNotebook() {
 var t = C.turns[st.turn];
 document.getElementById("n-real").textContent = t.what_happened;
@@ -1208,7 +1220,6 @@ ruleEl.classList.remove("hide");
 var src = document.getElementById("n-srcs");
 src.innerHTML = "";
 t.sources.forEach(function (x) { var a = document.createElement("a"); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = x.label; src.appendChild(a); });
-/* سجل قراراتك: المسار اللي مشيته لحد الدور الحالي، وعلامة ≠ على اللي خرج عن اللي حصل فعلًا */
 var logBox = document.getElementById("n-logbox"), logEl = document.getElementById("n-log");
 logEl.innerHTML = "";
 var rows = [];
@@ -1242,7 +1253,6 @@ logEl.appendChild(li);
 show("notebook");
 }
 
-/* ---------- ٥ الرتبة وتقرير الحملة ---------- */
 function scoreNow() {
 var avg = (st.economy + st.army + st.stability + st.diplomacy) / 4;
 var w = hist.b.filter(function (x) { return x.won; }).length;
@@ -1325,7 +1335,6 @@ for (var fbi = 0; fbi < FBS.length; fbi++) {
 FBS[fbi].onclick = function () { st.frame = parseInt(this.getAttribute("data-f"), 10) || 0; renderMap(); };
 }
 
-/* ---------- ٥ الشارع ---------- */
 function renderStreet() {
 var t = C.turns[st.turn];
 var n = NEWS[st.turn] || NEWS[0];
@@ -1369,7 +1378,6 @@ document.getElementById("s-bb3").textContent = n3[1];
 document.getElementById("s-next").textContent = (st.turn < C.turns.length - 1) ? "الدور اللي بعده ←" : "تقرير الحملة ←";
 show("street");
 
-/* كل القياس بعد ما الخطوط تتحمل، عشان الأرقام ما تتغيرش من مرة للتانية */
 function fit() {
 var capEl = document.getElementById("s-cap");
 var briefsEl = document.getElementById("s-briefs");
@@ -1397,7 +1405,6 @@ var tallest = capEl.getBoundingClientRect().height;
 ccols.forEach(function (c) { tallest = Math.max(tallest, c.getBoundingClientRect().height); });
 var lines = Math.round(tallest / lh) * (ccols.length || 1);
 
-/* نكبر نوع العمود، وبعدها نضيف الخبر التالت */
 var size = parseFloat(getComputedStyle(capEl).fontSize), steps = 0;
 while (airNow() > 40 && !over() && steps < 3) { size += 1.4; capEl.style.fontSize = size + "px"; steps++; }
 if (over()) { capEl.style.fontSize = ""; }
@@ -1442,4 +1449,4 @@ else if (q === "street") { renderRoom(); pick(0); document.getElementById("m-nex
 </script>
 
 </body>
-                                                                                                                                                                                                                                                         </html>
+</html>
