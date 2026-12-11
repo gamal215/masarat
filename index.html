@@ -900,7 +900,7 @@ s.appendChild(svg("circle", { cx: x, cy: y, r: big ? 5.5 : 3.5, fill: "#2A2320",
 (CO.passes || []).forEach(function (p2) {
 var x = px(p2.lon), y = py(p2.lat);
 s.appendChild(svg("path", { d: "M " + x + " " + (y - 8) + " L " + (x + 7) + " " + (y + 5) + " L " + (x - 7) + " " + (y + 5) + " Z", fill: "#2A2320", stroke: "#E8D9BE", "stroke-width": 2 }));
-if (!p2.name) return;
+if (!p2.name || p2.label === false) return;
 var pat = placeLabel(p2.name, x, y, 22, p2);
 s.appendChild(svg("text", { x: pat.x, y: pat.y, "text-anchor": pat.a, fill: "#2A2320", "font-size": 22, "font-family": "Amiri,serif", "white-space": "nowrap", "paint-order": "stroke", stroke: "#E8D9BE", "stroke-width": 5.5, "stroke-linejoin": "round" }, p2.name));
 });
@@ -1546,4 +1546,4 @@ else if (q === "street") { renderRoom(); pick(0); document.getElementById("m-nex
 </script>
 
 </body>
-  </html>
+    </html>
