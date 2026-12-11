@@ -151,6 +151,8 @@ h2,h3,.headline,.masthead,.file-title,.board-in{font-family:'Amiri',"Noto Naskh 
 .book .mine p.empty{color:var(--smoke);font-style:italic}
 
 .book .lbl{font-size:10.5px;letter-spacing:1.5px;color:var(--smoke);border-top:1px solid rgba(42,35,32,.35);padding-top:6px;margin-top:10px}
+.rule{margin-top:12px;font-size:10.5px;line-height:1.6;color:var(--smoke);border-top:1px dotted rgba(42,35,32,.3);padding-top:6px}
+.rule.hide{display:none}
 .log{margin-top:14px;min-width:0;max-width:100%}
 .log.hide{display:none}
 .log ol{list-style:none;margin:0;padding:0;min-width:0;font-size:11px;line-height:1.45;color:#4a4038}
@@ -243,6 +245,7 @@ h2,h3,.headline,.masthead,.file-title,.board-in{font-family:'Amiri',"Noto Naskh 
 .legend{margin:7px 0 0;font-size:10.5px;line-height:1.6;color:#7a6f63}
 .legend b{color:var(--crown);font-weight:700}
 .warn{margin:8px 0 0;font-size:11.5px;line-height:1.6;color:var(--crown);border-right:2px solid var(--crown);padding-right:8px}
+.warn.calm{color:#6b6157;border-right-color:#b9a77f}
 .warn.hide{display:none}
 b i.dv{font-style:normal;font-size:9.5px;margin-right:4px;vertical-align:middle}
 .dv.up{color:var(--nile)}
@@ -351,6 +354,7 @@ h2,h3{text-wrap:balance}
           <div class="lbl">النتيجة</div>
           <p class="delta" id="n-delta"></p>
           <div class="fx" id="n-fx"></div>
+          <div class="rule hide" id="n-rule"></div>
           <div class="log hide" id="n-logbox">
             <div class="lbl">سجل قراراتك</div>
             <ol id="n-log"></ol>
@@ -605,15 +609,20 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
     if (warn) {
       var pend = battlesFor(st.turn), totalP = 0;
       pend.forEach(function (bi) {
-        var mx = 0;
-        (BAT[bi].orders || []).forEach(function (o) { mx = Math.max(mx, orderPrice(o)); });
-        totalP += mx * (BAT[bi].rounds || 1);
+        (BAT[bi].orders || []).forEach(function (o) { totalP += orderPrice(o); });
       });
-      if (pend.length && totalP && st.capital < totalP) {
-        warn.textContent = "بعد قرارك فيه معركة: كل أمر بيتصرف من الخزينة كل جولة، فلو كررت الأوامر الغالية ممكن تتصرف لحد " +
-          totalP + " وعندك " + Math.round(st.capital) + " — أي أمر مش هتقدر عليه هيبقى مقفول.";
+      var cap = Math.round(st.capital);
+      if (pend.length && totalP) {
+        if (cap < totalP) {
+          warn.textContent = "بعد قرارك فيه معركة: أوامرها بتكلف " + totalP + " من الخزينة وعندك " + cap +
+            " — مش هتكفي، وبعض الأوامر هتتقفل.";
+          warn.className = "warn";
+        } else {
+          warn.textContent = "بعد قرارك فيه معركة: أوامرها بتكلف " + totalP + " من الخزينة، وهيفضل معاك " + (cap - totalP) + ".";
+          warn.className = "warn calm";
+        }
         warn.classList.remove("hide");
-      } else { warn.textContent = ""; warn.classList.add("hide"); }
+      } else { warn.textContent = ""; warn.className = "warn hide"; }
     }
     var box = document.getElementById("r-options");
     box.innerHTML = "";
@@ -814,6 +823,8 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
     return null;
   }
   var CORE = { economy: 1, army: 1, stability: 1, diplomacy: 1 };
+  /* مقياس كل عداد: الأربعة الأساسية من ١٠٠، ونفوذ من ٢٠، والخزينة من ٣٠ */
+  var SCALE = { economy: 100, army: 100, stability: 100, diplomacy: 100, influence: 20, capital: 30 };
   /* الأربعة الأساسية من ٠ إلى ١٠٠ فبتتعرض بمقياس؛ نفوذ ومال عدّادات فبتفضل أرقام */
   function statCells(box, gateKeys, base) {
     box.innerHTML = "";
@@ -827,7 +838,8 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
       var dv = (lastDelta && lastDelta[p[0]]) ? lastDelta[p[0]] : 0;
       var chip = dv ? "<i class='dv " + (dv > 0 ? "up" : "dn") + "'>" + (dv > 0 ? "+" : "") + dv + "</i>" : "";
       var out = p[1] + "<b>" + p[2] + chip + "</b>";
-      if (CORE[p[0]]) out += "<span class='bar'><span class='fill' style='width:" + clamp(Math.round(p[2] || 0), 0, 100) + "%'></span></span>";
+      var sc = SCALE[p[0]] || 100;
+      out += "<span class='bar'><span class='fill' style='width:" + clamp(Math.round((p[2] || 0) / sc * 100), 0, 100) + "%'></span></span>";
       d.innerHTML = out;
       box.appendChild(d);
     });
@@ -1075,6 +1087,13 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
         i.textContent = lab(k) + " " + (choice.effects[k] > 0 ? "+" : "") + choice.effects[k];
         fxEl.appendChild(i);
       });
+    }
+    var ruleEl = document.getElementById("n-rule");
+    if (ruleEl) {
+      if (battlesFor(st.turn).length) {
+        ruleEl.textContent = "أوامر المعركة بتتصرف من الخزينة كل مرة تستخدمها، وتأثيرها على باقي العدادات مرة واحدة في المعركة.";
+        ruleEl.classList.remove("hide");
+      } else { ruleEl.textContent = ""; ruleEl.classList.add("hide"); }
     }
     var src = document.getElementById("n-srcs");
     src.innerHTML = "";
