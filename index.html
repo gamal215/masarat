@@ -199,6 +199,7 @@ h2,h3,.headline,.masthead,.file-title,.board-in{font-family:'Amiri',"Noto Naskh 
 .rp-rank span{font-size:11px;letter-spacing:1px;color:#5d544b}
 .rp-rank b{font-family:'Amiri',serif;font-size:23px;color:var(--crown)}
 .rp-rank i{font-style:normal;font-size:12px;color:var(--smoke);margin-right:auto}
+.rp-money{margin:2px 0 10px;font-size:12px;line-height:1.6;color:#5d544b}
 .rp-stats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 9px;border:0;padding:0}
 .rp-stats div{flex:1 1 28%;border:1px solid rgba(42,35,32,.35);border-radius:2px;padding:5px 3px;text-align:center;font-size:10.5px;color:#5d544b}
 .rp-stats b{display:block;font-family:'Amiri',serif;font-size:17px;color:var(--ink);margin-top:2px}
@@ -241,6 +242,9 @@ h2,h3,.headline,.masthead,.file-title,.board-in{font-family:'Amiri',"Noto Naskh 
 .brief-stats div.gate b{color:var(--crown)}
 .legend{margin:7px 0 0;font-size:10.5px;line-height:1.6;color:#7a6f63}
 .legend b{color:var(--crown);font-weight:700}
+b i.dv{font-style:normal;font-size:9.5px;margin-right:4px;vertical-align:middle}
+.dv.up{color:var(--nile)}
+.dv.dn{color:var(--crown)}
 #m-numbers .num .bar{display:block;height:3px;width:82%;margin:4px auto 0;background:rgba(42,35,32,.16);border-radius:2px;overflow:hidden}
 #m-numbers .num .bar .fill{display:block;height:100%;background:#6b6157;border-radius:2px}
 #m-numbers .num.low b{color:var(--crown)}
@@ -376,6 +380,7 @@ h2,h3{text-wrap:balance}
       <div class="b-top"><span>قيادة الجبهة · تقرير الحملة</span><span>١٩٣٦ — ١٩٤٥</span></div>
       <h2 class="b-title">١٩٤٥: مصر خرجت من الحرب</h2>
       <div class="rp-rank"><span>رتبتك في آخر الحرب</span><b id="p-rank">ملازم</b><i id="p-score">٠ / ١٠٠</i></div>
+      <p class="rp-money" id="p-money"></p>
       <div class="rp-stats" id="p-stats"></div>
       <div class="rp-hist" id="p-hist"><div><b id="p-h1">0</b><span>زي التاريخ</span></div><div><b id="p-h2">0</b><span>خالفت</span></div><div><b id="p-h3">0</b><span>قرار حر</span></div></div>
       <div class="lbl">المعارك اللي دخلتها</div>
@@ -441,7 +446,7 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
     return (tt && typeof tt.front === "number") ? tt.front : null;
   }
   var st = { economy: 45, army: 42, stability: 50, diplomacy: 40, influence: 0, capital: 24, turn: 0 };
-  var choice = null, causes = [];
+  var choice = null, causes = [], lastDelta = null;
   var SAVE_KEY = "masarat_run_v1", SAVE_TAG = "MASARAT:";
   /* الهوست بيشغّل اللعبة في إطار sandbox من غير allow-same-origin، فالتخزين بيتقفل.
      بنحاول localStorage وبعده sessionStorage وبعده window.name (ده اللي بيفضل شغال) */
@@ -619,9 +624,11 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
     st.picks = st.picks || [];
     st.picks[st.turn] = i;
     var moved = [];
+    lastDelta = {};
     Object.keys(o.effects).forEach(function (k) {
       if (k === "divergence") return;
       st[k] = (st[k] || 0) + o.effects[k];
+      lastDelta[k] = (lastDelta[k] || 0) + o.effects[k];
       moved.push(k + " " + (o.effects[k] > 0 ? "+" : "") + o.effects[k]);
     });
     st.influence += Math.round((o.effects.army || 0) / 3);
@@ -779,7 +786,9 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
       if (CORE[p[0]] && (p[2] || 0) < 35) cn.push("low");
       if (p[0] === "capital" && (p[2] || 0) < 5) cn.push("low");
       if (cn.length) d.className = cn.join(" ");
-      var out = p[1] + "<b>" + p[2] + "</b>";
+      var dv = (lastDelta && lastDelta[p[0]]) ? lastDelta[p[0]] : 0;
+      var chip = dv ? "<i class='dv " + (dv > 0 ? "up" : "dn") + "'>" + (dv > 0 ? "+" : "") + dv + "</i>" : "";
+      var out = p[1] + "<b>" + p[2] + chip + "</b>";
       if (CORE[p[0]]) out += "<span class='bar'><span class='fill' style='width:" + clamp(Math.round(p[2] || 0), 0, 100) + "%'></span></span>";
       d.innerHTML = out;
       box.appendChild(d);
@@ -935,8 +944,17 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
         var btn = document.createElement("button");
         btn.className = "opt";
         var fx = o.supply > 0 ? "إمداد +" + o.supply : (o.supply < 0 ? "إمداد " + o.supply : "بدون إمداد");
-        btn.innerHTML = "<span>" + o.text + "</span><span class='fx'>" + fx + "</span>";
-        btn.onclick = function () { battleOrder(k); };
+        var pr = orderPrice(o);
+        if (pr) fx += " · من الخزينة " + pr;
+        if (orderBlocked(k)) {
+          btn.className = "opt locked";
+          btn.disabled = true;
+          btn.innerHTML = "<span>" + o.text + "</span><span class='fx'>" + fx + "</span><span class='why'>" +
+            "مقفول · محتاج مال " + pr + " وعندك " + Math.round(st.capital) + " — الخزينة مش مكفية</span>";
+        } else {
+          btn.innerHTML = "<span>" + o.text + "</span><span class='fx'>" + fx + "</span>";
+          btn.onclick = function () { battleOrder(k); };
+        }
         ord.appendChild(btn);
       });
     }
@@ -952,14 +970,29 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
     if (bt.won) st.influence += 4; else st.influence = Math.max(0, st.influence - 3);
   }
 
+  function orderPrice(o) { return (o.state && o.state.capital < 0) ? -o.state.capital : 0; }
+  function orderBlocked(k) {
+    var bt = st.bt;
+    if (!bt) return false;
+    var o = BAT[bt.i].orders[k];
+    if (!o || !orderPrice(o)) return false;
+    if (bt.used && bt.used[k]) return false;
+    return st.capital < orderPrice(o);
+  }
+
   function battleOrder(k) {
     var bt = st.bt, b = BAT[bt.i], o = b.orders[k];
+    if (orderBlocked(k)) { renderBattle(); return; }
     bt.allied.supply = clamp(bt.allied.supply + (o.supply || 0), 5, 100);
     /* الأمر بيأثر على العدادات مرة واحدة في المعركة، والإمداد بس هو اللي بيتكرر كل جولة */
     bt.used = bt.used || {};
     if (o.state && !bt.used[k]) {
       bt.used[k] = 1;
-      Object.keys(o.state).forEach(function (key) { st[key] = (st[key] || 0) + o.state[key]; });
+      lastDelta = lastDelta || {};
+      Object.keys(o.state).forEach(function (key) {
+        st[key] = (st[key] || 0) + o.state[key];
+        lastDelta[key] = (lastDelta[key] || 0) + o.state[key];
+      });
     }
     norm();
     var dAxis = Math.round(bt.allied.strength * (0.35 + bt.allied.supply / 300) * 0.28 * (1 - bt.axis.supply / 250));
@@ -1058,6 +1091,11 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
       box6.appendChild(d);
     });
     document.getElementById("p-rank").textContent = rankName();
+    var moneyEl = document.getElementById("p-money");
+    if (moneyEl) {
+      moneyEl.textContent = "الخزينة خلصت الحملة على " + Math.round(st.capital) + "، وساهمت بـ " +
+        Math.round(Math.min(st.capital, 30) * 0.3) + " نقطة في رتبتك.";
+    }
     document.getElementById("p-score").textContent = scoreNow() + " من 100";
     document.getElementById("p-h1").textContent = hist.m;
     document.getElementById("p-h2").textContent = hist.d;
@@ -1226,4 +1264,4 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
 </script>
 
 </body>
-         </html>
+  </html>
