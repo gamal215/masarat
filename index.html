@@ -61,6 +61,8 @@ border:3px solid var(--crown);border-radius:4px;padding:2px 8px;font-size:15px;f
 #r-title{font-size:26px;line-height:1.34;margin:10px 0 10px}
 #r-goal{font-size:12.5px;line-height:1.7;color:var(--crown);margin:0 0 10px;padding-right:8px;border-right:2px solid rgba(166,58,46,.45)}
 #r-body{font-size:16px;line-height:1.85;margin:0 0 10px;color:#332a24}
+.drift-note{font-size:11px;color:#7a6f63;margin:6px 0 0;text-align:center}
+.drift-note b{color:var(--crown);font-weight:400}
 .brief-stats{display:flex;justify-content:space-between;gap:2px;margin:12px 0 0;padding:7px 2px;border-top:1px solid #b9a77f;border-bottom:1px solid #b9a77f}
 .brief-stats div{flex:1;text-align:center;font-size:9.5px;letter-spacing:.3px;color:#7a6f63}
 .brief-stats b{display:block;font-family:'Amiri',serif;font-size:15px;font-weight:400;color:#5d544b;margin-top:1px}
@@ -305,6 +307,7 @@ h2,h3{text-wrap:balance}
 <p id="r-goal">الهدف: مصر تخرج من الحرب بأرض سليمة وجيش سليم ومقعد في الأمم المتحدة.</p>
 <p id="r-body"></p>
 <div class="brief-stats" id="r-stats"></div>
+<div class="drift-note" id="r-drift"></div>
 <div class="legend">
 <div><b>نفوذ</b> من المعارك وتوسيع الجيش، بيرفع رتبتك آخر الحرب وبيفتح قرارات</div>
 <div id="r-malnote"><b>مال</b> خزينة الحرب، بتتصرف في أوامر المعارك، وبتنزل رتبتك لو خلصت</div>
@@ -599,6 +602,18 @@ lastDelta.capital = (lastDelta.capital || 0) + (st.capital - before);
 }
 saveGame();
 }
+st.drifted = st.drifted || {};
+if (!st.drifted[st.turn]) {
+var drf = (turnAt(st.turn) || {}).drift;
+st.drifted[st.turn] = 1;
+if (drf) {
+Object.keys(drf).forEach(function (k) {
+if (typeof st[k] !== "number" || k === "turn") return;
+st[k] = Math.max(0, Math.min(100, st[k] + drf[k]));
+});
+}
+saveGame();
+}
 var t = turnAt(st.turn);
 var goalEl = document.getElementById("r-goal");
 if (goalEl && META.goal) goalEl.textContent = META.goal;
@@ -612,6 +627,13 @@ stats.innerHTML = "";
 var gk = {};
 t.options.forEach(function (o) { if (o.requires && !o.historical) gk[o.requires.key] = true; });
 statCells(stats, gk);
+var drEl = document.getElementById("r-drift");
+if (drEl) {
+var dd0 = (turnAt(st.turn) || {}).drift, bits = [];
+if (dd0) Object.keys(dd0).forEach(function (k) { if (dd0[k]) bits.push("<b>" + lab(k) + "</b> " + (dd0[k] > 0 ? "+" : "−") + ar(Math.abs(dd0[k]))); });
+drEl.innerHTML = bits.length ? ("تدفّق الدور: " + bits.join("، ")) : "";
+drEl.style.display = bits.length ? "block" : "none";
+}
 var mn = document.getElementById("r-malnote");
 if (mn) mn.innerHTML = "<b>مال</b> خزينة الحرب، بتتصرف في الأوامر، وبتزيد " + incomeNow() + " كل دور من الاقتصاد";
 var warn = document.getElementById("r-warn");
@@ -1355,7 +1377,7 @@ show("report");
 document.getElementById("p-again").onclick = function () {
 var S = P.starting_state || { economy: 45, army: 42, stability: 50, diplomacy: 40, capital: 24 };
 st.economy = S.economy; st.army = S.army; st.stability = S.stability; st.diplomacy = S.diplomacy; st.capital = S.capital;
-st.influence = 0; st.turn = 0; st.bt = null; st.frame = 0;
+st.influence = 0; st.turn = 0; st.bt = null; st.frame = 0; st.drifted = {}; st.inc = {};
 choice = null; causes = []; hist = { m: 0, d: 0, f: 0, b: [] };
 clearGame();
 renderDesk();
@@ -1492,4 +1514,4 @@ else if (q === "street") { renderRoom(); pick(0); document.getElementById("m-nex
 </script>
 
 </body>
-</html>
+  </html>
