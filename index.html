@@ -390,9 +390,9 @@ h2,h3{text-wrap:balance}
   <!-- ٦ تقرير الحملة -->
   <section id="report" class="scene hidden">
     <div class="paper rp">
-      <div class="b-top"><span>قيادة الجبهة · تقرير الحملة</span><span>١٩٣٦ — ١٩٤٥</span></div>
-      <h2 class="b-title">١٩٤٥: مصر خرجت من الحرب</h2>
-      <div class="rp-rank"><span>رتبتك في آخر الحرب</span><b id="p-rank">ملازم</b><i id="p-score">٠ / ١٠٠</i></div>
+      <div class="b-top"><span>قيادة الجبهة · تقرير الحملة</span><span id="p-era">١٩٣٦ — ١٩٤٥</span></div>
+      <h2 class="b-title" id="p-title">١٩٤٥: مصر خرجت من الحرب</h2>
+      <div class="rp-rank"><span id="p-ranklab">رتبتك في آخر الحرب</span><b id="p-rank">ملازم</b><i id="p-score">٠ / ١٠٠</i></div>
       <p class="rp-money" id="p-money"></p>
       <div class="rp-stats" id="p-stats"></div>
       <div class="rp-hist" id="p-hist"><div><b id="p-h1">0</b><span>زي التاريخ</span></div><div><b id="p-h2">0</b><span>خالفت</span></div><div><b id="p-h3">0</b><span>قرار حر</span></div></div>
@@ -458,9 +458,14 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
     var tt = C.turns[Math.min(t, C.turns.length - 1)];
     return (tt && typeof tt.front === "number") ? tt.front : null;
   }
-  var st = { economy: 45, army: 42, stability: 50, diplomacy: 40, influence: 0, capital: 24, turn: 0 };
+  var START = (P && P.starting_state) || { economy: 45, army: 42, stability: 50, diplomacy: 40, capital: 24 };
+  var st = {
+    economy: START.economy, army: START.army, stability: START.stability, diplomacy: START.diplomacy,
+    influence: 0, capital: START.capital, turn: 0
+  };
   var choice = null, causes = [], lastDelta = null;
-  var SAVE_KEY = "masarat_run_v1", SAVE_TAG = "MASARAT:";
+  var META = (C && C.meta) || {};
+  var SAVE_KEY = "masarat_run_" + (META.save_key || "v1"), SAVE_TAG = "MASARAT:";
   /* الهوست بيشغّل اللعبة في إطار sandbox من غير allow-same-origin، فالتخزين بيتقفل.
      بنحاول localStorage وبعده sessionStorage وبعده window.name (ده اللي بيفضل شغال) */
   function storeWrite(s) {
@@ -612,6 +617,8 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
       saveGame();
     }
     var t = C.turns[st.turn];
+    var goalEl = document.getElementById("r-goal");
+    if (goalEl && META.goal) goalEl.textContent = META.goal;
     document.getElementById("r-date").textContent = t.date;
     document.getElementById("r-place").textContent = "الجبهة: " + nearestCity();
     document.getElementById("r-turnno").textContent = "الدور " + (st.turn + 1) + " من " + C.turns.length;
@@ -710,10 +717,28 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
 
     /* إطار الخريطة: الشرق هو الإطار الحالي. الإطار الغربي (طبرق - بنغازي - درنة)
      محجوز لفصول الصحراء، وبيشتغل بنفس العدادات الستة من غير أي تغيير في التصميم. */
-  var MAP_FRAMES = [
-    { id: "east", lon0: 23.0, lon1: 34.0, names: { "طبرق": 1, "السلوم": 1, "العلمين": 1, "الإسكندرية": 1, "بورسعيد": 1, "القاهرة": 1 } },
-    { id: "west", lon0: 18.0, lon1: 26.0, names: { "طبرق": 1, "درنة": 1, "بنغازي": 1, "البردية": 1, "السلوم": 1 } }
+  var MAP_FRAMES = (META.frames && META.frames.length) ? META.frames : [
+    { id: "east", label: "مصر", lon0: 23.0, lon1: 34.0, names: { "طبرق": 1, "السلوم": 1, "العلمين": 1, "الإسكندرية": 1, "بورسعيد": 1, "القاهرة": 1 } },
+    { id: "west", label: "برقة وليبيا", lon0: 18.0, lon1: 26.0, names: { "طبرق": 1, "درنة": 1, "بنغازي": 1, "البردية": 1, "السلوم": 1 } }
   ];
+  /* زراير الإطارات بتتبني من البيانات: حملة بإطار واحد بيبقى عندها زرار واحد */
+  (function () {
+    var box = document.getElementById("m-frames");
+    if (!box) return;
+    box.innerHTML = "";
+    MAP_FRAMES.forEach(function (f, i) {
+      var b = document.createElement("button");
+      b.className = "fr" + (i === 0 ? " on" : "");
+      b.type = "button";
+      b.setAttribute("data-f", i);
+      b.textContent = f.label || f.id || ("إطار " + (i + 1));
+      box.appendChild(b);
+    });
+    var btns = box.querySelectorAll(".fr");
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].onclick = function () { st.frame = parseInt(this.getAttribute("data-f"), 10) || 0; renderMap(); };
+    }
+  })();
   function frame() { return MAP_FRAMES[st.frame || 0]; }
 
   function renderMap() {
@@ -1211,10 +1236,14 @@ window.DATA['battles'] = [{"turn":3,"title":"الحدود الغربية","date"
       d.innerHTML = "<span><b>" + b.title + "</b><em>" + b.date + "</em></span><span>" + (rec ? (rec.won ? "انتصار" : "انكسار") : "ما اتلعبتش") + "</span>";
       bb.appendChild(d);
     });
-    document.getElementById("p-close").textContent = "مصر خرجت من الحرب بأرض سليمة، وجيشها ما قاتلش بره أرضه، وبمقعد في الأمم المتحدة: وفد مصر وقّع ميثاق الأمم المتحدة في سان فرانسيسكو في ٢٦ يونيو ١٩٤٥. والحرب خلّفت وراها سؤال مين بيحكم مصر، والجلاء البريطاني ما اتنفذش غير سنة ١٩٥٦.";
+    var eraEl = document.getElementById("p-era"), ttlEl = document.getElementById("p-title"), labEl = document.getElementById("p-ranklab");
+    if (eraEl && META.era) eraEl.textContent = META.era;
+    if (ttlEl && META.report_title) ttlEl.textContent = META.report_title;
+    if (labEl && META.rank_label) labEl.textContent = META.rank_label;
+    document.getElementById("p-close").textContent = META.close || "مصر خرجت من الحرب بأرض سليمة، وجيشها ما قاتلش بره أرضه، وبمقعد في الأمم المتحدة: وفد مصر وقّع ميثاق الأمم المتحدة في سان فرانسيسكو في ٢٦ يونيو ١٩٤٥. والحرب خلّفت وراها سؤال مين بيحكم مصر، والجلاء البريطاني ما اتنفذش غير سنة ١٩٥٦.";
     var src = document.getElementById("p-srcs");
     src.innerHTML = "";
-    [["UN — Egypt, founding member: charter signed in San Francisco, 26 June 1945", "https://research.un.org/en/unmembers/founders"], ["Wikipedia — Egypt in World War II", "https://en.wikipedia.org/wiki/Egypt_in_World_War_II"]].forEach(function (x) {
+    (META.sources || [["UN — Egypt, founding member: charter signed in San Francisco, 26 June 1945", "https://research.un.org/en/unmembers/founders"], ["Wikipedia — Egypt in World War II", "https://en.wikipedia.org/wiki/Egypt_in_World_War_II"]]).forEach(function (x) {
       var a = document.createElement("a");
       a.href = x[1]; a.target = "_blank"; a.rel = "noopener"; a.textContent = x[0];
       src.appendChild(a);
